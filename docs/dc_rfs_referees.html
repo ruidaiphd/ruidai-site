@@ -71,7 +71,9 @@ tr.lit td { background:#edece8 }
 .tag { display:inline-block; font-size:.64rem; letter-spacing:.08em; text-transform:uppercase;
   padding:.08rem .34rem; margin-left:.3rem; border-radius:2px }
 .tag.cite { background:#dfe3e8; color:#44515f }
-.tag.warn { background:#e9ddd6; color:#8a5438 }
+.caution { display:block; margin-top:.32rem; color:#8a5438; font-size:.8rem; line-height:1.45 }
+.caution::before { content:'Caution — '; font-weight:500 }
+.panel p.caution { margin:.3rem 0 }
 .memo { white-space:nowrap; color:var(--dim) }
 .route { color:var(--dim); max-width:34ch }
 .finds { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem }
@@ -116,8 +118,9 @@ a:focus-visible, .chip:focus-visible { outline:2px solid var(--accent); outline-
 <div class="sec"><div class="wrap">
   <h2>The slate</h2>
   <p class="lede">Fit is how directly the research speaks to the draft; plausibility is how likely that person is to be
-  asked and able to write a first-round report. Both come from the network memo. Frank's screen ranks by invite order
-  instead, so his names carry his slate position rather than a score.</p>
+  asked and able to write a first-round report. Both scores come from Rui's network list. Frank's screen ranks by
+  invite order instead, so his names carry his slate position rather than a score. The amber line under a route is
+  the reason that name needs a decision before anyone is invited.</p>
   <table>
     <thead><tr><th>Candidate</th><th>Covers</th><th>Fit</th><th>Plausible</th><th>Source</th><th>Route</th></tr></thead>
     <tbody id="tbody">
@@ -126,330 +129,377 @@ a:focus-visible, .chip:focus-visible { outline:2px solid var(--accent); outline-
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Ramadorai&#x27;s coauthor on housing taxation · named discussant on Gupta&#x27;s property-tax paper</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Ramadorai&#x27;s coauthor on housing taxation · named discussant on Gupta&#x27;s property-tax paper
+        </td></tr>
 <tr data-id="chen" class="r-rfs">
       <td class="who"><b>Huaizhi Chen</b><span class="inst">UT Dallas Jindal</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Warachka → Umit Gurun → Chen</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Warachka → Umit Gurun → Chen
+        </td></tr>
 <tr data-id="kim" class="r-both">
       <td class="who"><b>Hyunseob Kim</b><span class="inst">Federal Reserve Bank of Chicago</span></td>
       <td class="dims"><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
-      <td class="memo">In both memos<span class="tag cite">cited</span></td>
-      <td class="route">Discussant on Giroud–Mueller · Dai → Wei Jiang → Kim · Kim (JFE 2020) is cited for the near-winner design</td></tr>
+      <td class="memo">In both lists<span class="tag cite">cited</span></td>
+      <td class="route">Discussant on Giroud–Mueller · Dai → Wei Jiang → Kim · Kim (JFE 2020) is cited for the near-winner design
+        </td></tr>
 <tr data-id="singh" class="r-rfs">
       <td class="who"><b>Manpreet Singh</b><span class="inst">Georgia Tech Scheller</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
-      <td class="memo">Network memo<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">No editor tie · Chava, Malakar and Singh (RoF 2024) is cited</td></tr>
+      <td class="memo">Rui&#x27;s network<span class="tag cite">cited</span></td>
+      <td class="route">No editor tie · Chava, Malakar and Singh (RoF 2024) is cited
+        <span class="caution">Scored in Rui&#x27;s network list &#x27;independently of an editor connection&#x27; without noting he is a cited author. His coauthor Chava surfaced in Frank&#x27;s conflict pull.</span></td></tr>
 <tr data-id="giacoletti" class="r-both">
       <td class="who"><b>Marco Giacoletti</b><span class="inst">Notre Dame Mendoza</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
-      <td class="memo">In both memos<span class="tag cite">cited</span></td>
-      <td class="route">Ramadorai handled his RFS housing paper · coauthor of Gargano–Giacoletti on data-center incentives, cited p. 6</td></tr>
+      <td class="memo">In both lists<span class="tag cite">cited</span></td>
+      <td class="route">Ramadorai handled his RFS housing paper · coauthor of Gargano–Giacoletti on data-center incentives, cited p. 6
+        </td></tr>
 <tr data-id="howard" class="r-rfs">
       <td class="who"><b>Troup Howard</b><span class="inst">Utah Eccles</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
-      <td class="memo">Network memo<span class="tag warn">flag</span></td>
-      <td class="route">Sraer chaired his dissertation</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Sraer chaired his dissertation
+        <span class="caution">The tie cuts both ways: under a Sraer assignment an advisee is a conflict, not a credential.</span></td></tr>
 <tr data-id="slattery" class="r-both">
       <td class="who"><b>Cailin Slattery</b><span class="inst">UC Berkeley Haas</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">In both memos<span class="tag cite">cited</span></td>
-      <td class="route">Overlapped with Giroud at Columbia 2019–22 · Sraer&#x27;s Haas colleague · Slattery (JPE 2025) and Slattery–Zidar both cited</td></tr>
+      <td class="memo">In both lists<span class="tag cite">cited</span></td>
+      <td class="route">Overlapped with Giroud at Columbia 2019–22 · Sraer&#x27;s Haas colleague · Slattery (JPE 2025) and Slattery–Zidar both cited
+        </td></tr>
 <tr data-id="garrett" class="r-frank">
       <td class="who"><b>Daniel G. Garrett</b><span class="inst">Wharton</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Frank&#x27;s screen<span class="tag warn">flag</span></td>
-      <td class="route">No path to any editor and not cited</td></tr>
+      <td class="memo">Frank&#x27;s screen</td>
+      <td class="route">No path to any editor and not cited
+        <span class="caution">The clearest blind spot of the network method. Frank&#x27;s second invite is invisible to a search that starts from the editors.</span></td></tr>
 <tr data-id="qian" class="r-rfs">
       <td class="who"><b>Franklin Qian</b><span class="inst">UNC Kenan-Flagler</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Ramadorai → Giacoletti → Qian</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Ramadorai → Giacoletti → Qian
+        </td></tr>
 <tr data-id="coven" class="r-rfs">
       <td class="who"><b>Joshua Coven</b><span class="inst">Baruch Zicklin</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Gupta&#x27;s former advisee and coauthor on property taxes and housing allocation</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Gupta&#x27;s former advisee and coauthor on property taxes and housing allocation
+        </td></tr>
 <tr data-id="ahern" class="r-rfs">
       <td class="who"><b>Kenneth R. Ahern</b><span class="inst">USC Marshall</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Ramadorai → Giacoletti → Ahern (rent control and housing wealth)</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Ramadorai → Giacoletti → Ahern (rent control and housing wealth)
+        </td></tr>
 <tr data-id="maingi" class="r-rfs">
       <td class="who"><b>Quinn Maingi</b><span class="inst">USC Marshall</span></td>
       <td class="dims"><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag cite">cited</span></td>
-      <td class="route">Giroud&#x27;s coauthor on the cited Econometrica paper</td></tr>
+      <td class="memo">Rui&#x27;s network<span class="tag cite">cited</span></td>
+      <td class="route">Giroud&#x27;s coauthor on the cited Econometrica paper
+        </td></tr>
 <tr data-id="iverson" class="r-rfs">
       <td class="who"><b>Benjamin Iverson</b><span class="inst">BYU Marriott</span></td>
       <td class="dims"><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Dai → Wei Wang → Iverson · separately a Giroud coauthor on Bankruptcy Spillovers</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Dai → Wei Wang → Iverson · separately a Giroud coauthor on Bankruptcy Spillovers
+        </td></tr>
 <tr data-id="melzer" class="r-rfs">
       <td class="who"><b>Brian Melzer</b><span class="inst">Dartmouth Tuck</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Cronqvist → Previtero → Melzer</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Cronqvist → Previtero → Melzer
+        </td></tr>
 <tr data-id="severino" class="r-rfs">
       <td class="who"><b>Felipe Severino</b><span class="inst">Dartmouth Tuck</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Cronqvist → Previtero → Severino</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Cronqvist → Previtero → Severino
+        </td></tr>
 <tr data-id="benetton" class="r-both">
       <td class="who"><b>Matteo Benetton</b><span class="inst">UC Berkeley Haas</span></td>
       <td class="dims"><span class="dim" style="--c:#0d8a99">D3</span><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
-      <td class="memo">In both memos<span class="tag cite">cited</span></td>
-      <td class="route">Sraer&#x27;s Haas colleague · first author of the cryptomining paper cited on p. 6</td></tr>
+      <td class="memo">In both lists<span class="tag cite">cited</span></td>
+      <td class="route">Sraer&#x27;s Haas colleague · first author of the cryptomining paper cited on p. 6
+        </td></tr>
 <tr data-id="kontokosta" class="r-rfs">
       <td class="who"><b>Constantine Kontokosta</b><span class="inst">NYU Marron</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Gupta coauthor</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Gupta coauthor
+        </td></tr>
 <tr data-id="mueller" class="r-rfs">
       <td class="who"><b>Holger Mueller</b><span class="inst">NYU Stern</span></td>
       <td class="dims"><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag cite">cited</span></td>
-      <td class="route">Giroud coauthor</td></tr>
+      <td class="memo">Rui&#x27;s network<span class="tag cite">cited</span></td>
+      <td class="route">Giroud coauthor
+        </td></tr>
 <tr data-id="adelino" class="r-frank">
       <td class="who"><b>Manuel Adelino</b><span class="inst">Duke Fuqua</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
-      <td class="route">Adelino, Cunha and Ferreira (RFS 2017) is cited</td></tr>
+      <td class="route">Adelino, Cunha and Ferreira (RFS 2017) is cited
+        </td></tr>
 <tr data-id="zidar" class="r-rfs">
       <td class="who"><b>Owen Zidar</b><span class="inst">Princeton</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag cite">cited</span></td>
-      <td class="route">Giroud/Sraer → Slattery → Zidar</td></tr>
+      <td class="memo">Rui&#x27;s network<span class="tag cite">cited</span></td>
+      <td class="route">Giroud/Sraer → Slattery → Zidar
+        </td></tr>
 <tr data-id="krumholz" class="r-both">
       <td class="who"><b>Sam Krumholz</b><span class="inst">DOJ Antitrust</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">In both memos<span class="tag cite">cited</span></td>
-      <td class="route">No editor tie found · Fraenkel–Krumholz (JPE 2025) is the closest empirical precedent</td></tr>
+      <td class="memo">In both lists<span class="tag cite">cited</span></td>
+      <td class="route">No editor tie found · Fraenkel–Krumholz (JPE 2025) is the closest empirical precedent
+        </td></tr>
 <tr data-id="lenzu" class="r-rfs">
       <td class="who"><b>Simone Lenzu</b><span class="inst">Cambridge Judge · NY Fed</span></td>
       <td class="dims"><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag cite">cited</span></td>
-      <td class="route">Giroud coauthor</td></tr>
+      <td class="memo">Rui&#x27;s network<span class="tag cite">cited</span></td>
+      <td class="route">Giroud coauthor
+        </td></tr>
 <tr data-id="vann" class="r-both">
       <td class="who"><b>Stijn Van Nieuwerburgh</b><span class="inst">Columbia</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">In both memos<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">Gupta&#x27;s coauthor on infrastructure value capture · Financing the AI Buildout is the paper&#x27;s opening citation</td></tr>
+      <td class="memo">In both lists<span class="tag cite">cited</span></td>
+      <td class="route">Gupta&#x27;s coauthor on infrastructure value capture · Financing the AI Buildout is the paper&#x27;s opening citation
+        <span class="caution">If Gupta is the AE, this is the pairing Frank rules out — Gupta is his frequent coauthor. One of them, not both.</span></td></tr>
 <tr data-id="bernstein" class="r-frank">
       <td class="who"><b>Asaf Bernstein</b><span class="inst">Colorado Leeds</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
-      <td class="route">Bernstein, Gustafson and Lewis (JFE 2019) is cited</td></tr>
+      <td class="route">Bernstein, Gustafson and Lewis (JFE 2019) is cited
+        </td></tr>
 <tr data-id="nelson" class="r-rfs">
       <td class="who"><b>Ashlyn Aiko Nelson</b><span class="inst">Indiana O&#x27;Neill</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Dai → Wei Jiang → Nelson</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Dai → Wei Jiang → Nelson
+        </td></tr>
 <tr data-id="compiani" class="r-rfs">
       <td class="who"><b>Giovanni Compiani</b><span class="inst">Chicago Booth</span></td>
       <td class="dims"><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag cite">cited</span></td>
-      <td class="route">Sraer → Benetton → Compiani</td></tr>
+      <td class="memo">Rui&#x27;s network<span class="tag cite">cited</span></td>
+      <td class="route">Sraer → Benetton → Compiani
+        </td></tr>
 <tr data-id="favilukis" class="r-rfs">
       <td class="who"><b>Jack Favilukis</b><span class="inst">UBC Sauder</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Gupta → Van Nieuwerburgh → Favilukis</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Gupta → Van Nieuwerburgh → Favilukis
+        </td></tr>
 <tr data-id="marion" class="r-rfs">
       <td class="who"><b>Justin Marion</b><span class="inst">UC Santa Cruz</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Han → Baum-Snow → Marion</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Han → Baum-Snow → Marion
+        </td></tr>
 <tr data-id="sheedy" class="r-rfs">
       <td class="who"><b>Kevin Sheedy</b><span class="inst">LSE</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Han coauthor on transaction taxes</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Han coauthor on transaction taxes
+        </td></tr>
 <tr data-id="painter" class="r-frank">
       <td class="who"><b>Marcus Painter</b><span class="inst">Saint Louis University</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
-      <td class="route">Painter (JFE 2020) on climate risk and municipal bonds is cited</td></tr>
+      <td class="route">Painter (JFE 2020) on climate risk and municipal bonds is cited
+        </td></tr>
 <tr data-id="murphy" class="r-frank">
       <td class="who"><b>Dermot Murphy</b><span class="inst">UIC</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
-      <td class="route">Gao, Lee and Murphy (JFE 2020) is cited</td></tr>
+      <td class="route">Gao, Lee and Murphy (JFE 2020) is cited
+        </td></tr>
 <tr data-id="stroebel" class="r-rfs">
       <td class="who"><b>Johannes Stroebel</b><span class="inst">NYU Stern</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Giroud → Maingi → Stroebel</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Giroud → Maingi → Stroebel
+        </td></tr>
 <tr data-id="rauh" class="r-rfs">
       <td class="who"><b>Joshua Rauh</b><span class="inst">Stanford GSB</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Giroud coauthor on establishment taxation</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Giroud coauthor on establishment taxation
+        </td></tr>
 <tr data-id="baumsnow" class="r-rfs">
       <td class="who"><b>Nathaniel Baum-Snow</b><span class="inst">Johns Hopkins</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag cite">cited</span></td>
-      <td class="route">Han coauthor · Baum-Snow and Han (JPE 2024) is Table 8</td></tr>
+      <td class="memo">Rui&#x27;s network<span class="tag cite">cited</span></td>
+      <td class="route">Han coauthor · Baum-Snow and Han (JPE 2024) is Table 8
+        </td></tr>
 <tr data-id="fraenkel" class="r-both">
       <td class="who"><b>Rebecca Fraenkel</b><span class="inst">UC San Diego on NBER&#x27;s listing</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">In both memos<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">Same power-plant precedent</td></tr>
+      <td class="memo">In both lists<span class="tag cite">cited</span></td>
+      <td class="route">Same power-plant precedent
+        <span class="caution">NBER lists her at UCSD and Rady lists Warachka as a lecturer. Neither establishes an overlap; worth checking privately.</span></td></tr>
 <tr data-id="thesmar" class="r-rfs">
       <td class="who"><b>David Thesmar</b><span class="inst">MIT Sloan</span></td>
       <td class="dims"><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Sraer coauthor</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Sraer coauthor
+        </td></tr>
 <tr data-id="fillat" class="r-rfs">
       <td class="who"><b>José Fillat</b><span class="inst">Boston Fed</span></td>
       <td class="dims"><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag warn">flag</span></td>
-      <td class="route">Listed discussant of this paper at Boca; Warachka discussed his data-center credit paper</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Listed discussant of this paper at Boca; Warachka discussed his data-center credit paper
+        <span class="caution">Prior direct exposure to the manuscript. Separate category from the rest.</span></td></tr>
 <tr data-id="ngai" class="r-rfs">
       <td class="who"><b>L. Rachel Ngai</b><span class="inst">LSE</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Han coauthor</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Han coauthor
+        </td></tr>
 <tr data-id="kung" class="r-rfs">
       <td class="who"><b>Howard Kung</b><span class="inst">London Business School</span></td>
       <td class="dims"><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Giroud → Kim → Kung</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Giroud → Kim → Kung
+        </td></tr>
 <tr data-id="hatfield" class="r-rfs">
       <td class="who"><b>John William Hatfield</b><span class="inst">UT Austin McCombs</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Han: shared Stanford economics PhD year, 2005</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Han: shared Stanford economics PhD year, 2005
+        </td></tr>
 <tr data-id="piotrowski" class="r-rfs">
       <td class="who"><b>Samuel Piotrowski</b><span class="inst">Colorado State</span></td>
       <td class="dims"><span class="dim" style="--c:#c98500">D4</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo</td>
-      <td class="route">Yu → Yiming Qian → Piotrowski</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Yu → Yiming Qian → Piotrowski
+        </td></tr>
 <tr data-id="gargano" class="r-frank">
       <td class="who"><b>Antonio Gargano</b><span class="inst">Houston</span></td>
       <td class="dims"><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">Coauthor of the same data-center incentives paper as Giacoletti</td></tr>
+      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
+      <td class="route">Coauthor of the same data-center incentives paper as Giacoletti
+        <span class="caution">One referee per paper: Giacoletti or Gargano, not both. Giacoletti fits D2 better.</span></td></tr>
 <tr data-id="israelsen" class="r-rfs">
       <td class="who"><b>Ryan D. Israelsen</b><span class="inst">Michigan State Broad</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span><span class="dim" style="--c:#0d8a99">D3</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></td>
       <td class="sc"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Network memo<span class="tag warn">flag</span></td>
-      <td class="route">Warachka → Hayong Yun → Israelsen · Cronqvist → Yonker → Israelsen</td></tr>
+      <td class="memo">Rui&#x27;s network</td>
+      <td class="route">Warachka → Hayong Yun → Israelsen · Cronqvist → Yonker → Israelsen
+        <span class="caution">Concurrent competing paper with Yun on data-center abatements and county revenue, finding no revenue increase. Highest fit, lowest plausibility. Frank&#x27;s memo does not have this one.</span></td></tr>
 <tr data-id="ferreira" class="r-frank">
       <td class="who"><b>Fernando Ferreira</b><span class="inst">Wharton</span></td>
       <td class="dims"><span class="dim" style="--c:#2a78d6">D2</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">Cellini, Ferreira and Rothstein (QJE 2010) is cited</td></tr>
+      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
+      <td class="route">Cellini, Ferreira and Rothstein (QJE 2010) is cited
+        <span class="caution">Same school as Garrett, who is preferred.</span></td></tr>
 <tr data-id="cornaggia" class="r-frank">
       <td class="who"><b>Jess Cornaggia</b><span class="inst">Penn State</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">Chia, Cornaggia, Haushalter and Wang (2026), Capital without Labor, is cited</td></tr>
+      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
+      <td class="route">Chia, Cornaggia, Haushalter and Wang (2026), Capital without Labor, is cited
+        <span class="caution">Direct competing interest: his concurrent paper is on your topic.</span></td></tr>
 <tr data-id="gao" class="r-frank">
       <td class="who"><b>Pengjie Gao</b><span class="inst">Notre Dame</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">Gao, Lee and Murphy (JFE 2020) is cited</td></tr>
+      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
+      <td class="route">Gao, Lee and Murphy (JFE 2020) is cited
+        <span class="caution">Same school as Giacoletti.</span></td></tr>
 <tr data-id="chava" class="r-frank">
       <td class="who"><b>Sudheer Chava</b><span class="inst">Georgia Tech</span></td>
       <td class="dims"><span class="dim" style="--c:#4a3aa7">D1</span></td>
       <td class="sc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></td>
       <td class="sc"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td>
-      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span><span class="tag warn">flag</span></td>
-      <td class="route">Chava, Malakar and Singh (RoF 2024) is cited · surfaced in Frank&#x27;s OpenAlex conflict pull on a 27-name 2006 record, treated as an indexing error</td></tr>
+      <td class="memo">Frank&#x27;s screen<span class="tag cite">cited</span></td>
+      <td class="route">Chava, Malakar and Singh (RoF 2024) is cited · surfaced in Frank&#x27;s OpenAlex conflict pull on a 27-name 2006 record, treated as an indexing error
+        <span class="caution">Worth resolving: if the 2006 record is real it is an author-side tie, and his coauthor Singh is a 5/5 candidate.</span></td></tr>
     </tbody>
   </table>
 </div></div>
@@ -466,7 +516,7 @@ var d3=(()=>{var ht=Object.defineProperty;var Ze=Object.getOwnPropertyDescriptor
 </script>
 <script>
 const DIMS = {"D1":{"name":"Local public finance","c":"#4a3aa7","q":"Does a bigger tax base actually lower the property-tax rate?"},"D2":{"name":"Capitalization into prices","c":"#2a78d6","q":"Is the home-value effect real, and is it household wealth?"},"D3":{"name":"Data centers & the AI boom","c":"#0d8a99","q":"Is the facility database credible, and is the crypto split a fair risk test?"},"D4":{"name":"Identification","c":"#c98500","q":"Do the near-winner counties survive site selection?"}};
-const PEOPLE = [{"id":"giroud","n":"Xavier Giroud","k":"editor","inst":"Columbia \u00b7 sitting RFS editor","dims":["D4"],"cited":true,"why":"Preferred handling editor. His Econometrica plant-openings paper is the identification precedent Section VI.D builds on.","flag":"A sitting RFS editor cannot referee at RFS. Under JF or JFE he would be very senior for this paper."},{"id":"ramadorai","n":"Tarun Ramadorai","k":"editor","inst":"RFS executive editor","dims":["D2"],"why":"Assigns the paper. Handled Giacoletti's RFS housing-spillovers paper and has written on housing taxation."},{"id":"sraer","n":"David Sraer","k":"editor","inst":"UC Berkeley Haas \u00b7 RFS editor","dims":["D2","D4"],"why":"Real-estate collateral and corporate investment. Third choice: his mechanism runs the other way."},{"id":"gupta","n":"Arpit Gupta","k":"editor","inst":"NYU Stern \u00b7 RFS associate editor","dims":["D1","D2"],"why":"Infrastructure value capture and property-tax capitalization \u2014 the paper's central question."},{"id":"han","n":"Lu Han","k":"editor","inst":"RFS associate editor","dims":["D2"],"cited":true,"why":"Housing supply elasticities. Table 8 runs on Baum-Snow and Han.","flag":"Cited author and candidate AE at once: Table 8 is built from her own estimates."},{"id":"cronqvist","n":"Henrik Cronqvist","k":"author","inst":"Chapman"},{"id":"dai","n":"Rui Dai","k":"author","inst":"WRDS"},{"id":"warachka","n":"Mitch Warachka","k":"author","inst":"Chapman"},{"id":"yu","n":"Frank Yu","k":"author","inst":"CEIBS"},{"id":"wei-jiang","n":"Wei Jiang","k":"bridge","inst":"Dai coauthor","why":"Verified in papers.yml: Dai\u2013Jiang. Routes to Kim and Nelson."},{"id":"wei-wang","n":"Wei Wang","k":"bridge","inst":"Dai coauthor","why":"Verified in papers.yml: Dai\u2013Wang, Global Zombie Companies. Routes to Iverson."},{"id":"gurun","n":"Umit Gurun","k":"bridge","inst":"UT Dallas \u00b7 current RFS AE","why":"Warachka coauthor (Frog in the Pan) and a sitting RFS associate editor. Routes to Chen.","flag":"An author's coauthor sits on the RFS board. The editor decides, but it is worth knowing before the submission form asks about conflicts."},{"id":"yun","n":"Hayong Yun","k":"bridge","inst":"Warachka coauthor","why":"State lottery tax windfalls with Warachka; data-center abatements with Israelsen."},{"id":"previtero","n":"Alessandro Previtero","k":"bridge","inst":"Cronqvist coauthor","why":"Fetal Origins with Cronqvist. Routes to Melzer and Severino."},{"id":"yonker","n":"Scott Yonker","k":"bridge","inst":"Cronqvist coauthor","why":"Routes to Israelsen (Key Human Capital)."},{"id":"yiming-qian","n":"Yiming Qian","k":"bridge","inst":"Yu coauthor","why":"Entrusted-loans JFE paper with Yu. Routes to Piotrowski. Not Franklin Qian."},{"id":"morse","n":"Adair Morse","k":"bridge","inst":"UC Berkeley","cited":true,"why":"Third author of the cryptomining paper the draft cites."},{"id":"chi-wan","n":"Chi Wan","k":"conflict","inst":"San Diego State","why":"Coauthor of the contrary housing paper (Ao, Cao, Loch and Wan) AND Dai's coauthor on Creativity without Walls \u2014 verified in your own papers.yml.","flag":"Hard conflict. Under one-referee-per-paper it also rules out Ao, Cao and Loch, so the strongest dissenting view cannot be obtained from its own authors."},{"id":"giacoletti","n":"Marco Giacoletti","k":"cand","inst":"Notre Dame Mendoza","fit":5,"ref":5,"dims":["D2","D3"],"memo":"both","slate":"Frank #1","cited":true,"route":"Ramadorai handled his RFS housing paper \u00b7 coauthor of Gargano\u2013Giacoletti on data-center incentives, cited p. 6","why":"The consensus first choice. The only person who combines housing-price identification with data-center subsidies. RFS Referee of the Year 2026."},{"id":"kim","n":"Hyunseob Kim","k":"cand","inst":"Federal Reserve Bank of Chicago","fit":5,"ref":5,"dims":["D4"],"memo":"both","slate":"Frank substitute C","cited":true,"route":"Discussant on Giroud\u2013Mueller \u00b7 Dai \u2192 Wei Jiang \u2192 Kim \u00b7 Kim (JFE 2020) is cited for the near-winner design","why":"His runner-ups lost the same plant; your 12 near-winners lost a project that ended. He will ask whether the reasons projects died also predict housing demand."},{"id":"benetton","n":"Matteo Benetton","k":"cand","inst":"UC Berkeley Haas","fit":4,"ref":4,"dims":["D3","D2"],"memo":"both","slate":"Frank #3","cited":true,"route":"Sraer's Haas colleague \u00b7 first author of the cryptomining paper cited on p. 6","why":"The crypto split is his subject. He can say whether electricity costs, not tax-base durability, explain the flat crypto result."},{"id":"vann","n":"Stijn Van Nieuwerburgh","k":"cand","inst":"Columbia","fit":5,"ref":3,"dims":["D2","D3"],"memo":"both","slate":"Frank substitute E","cited":true,"route":"Gupta's coauthor on infrastructure value capture \u00b7 Financing the AI Buildout is the paper's opening citation","why":"The broadest fit of anyone here, and the natural reader of the $126bn number.","flag":"If Gupta is the AE, this is the pairing Frank rules out \u2014 Gupta is his frequent coauthor. One of them, not both."},{"id":"slattery","n":"Cailin Slattery","k":"cand","inst":"UC Berkeley Haas","fit":5,"ref":4,"dims":["D1","D3"],"memo":"both","slate":"Frank: considered, not proposed","cited":true,"route":"Overlapped with Giroud at Columbia 2019\u201322 \u00b7 Sraer's Haas colleague \u00b7 Slattery (JPE 2025) and Slattery\u2013Zidar both cited","why":"Bidding for firms is the price-of-consent argument. The memos disagree: 4/5 on the network side, dropped by Frank as an economics referee at Benetton's school."},{"id":"krumholz","n":"Sam Krumholz","k":"cand","inst":"DOJ Antitrust","fit":5,"ref":3,"dims":["D1"],"memo":"both","slate":"Frank: considered, not proposed","cited":true,"route":"No editor tie found \u00b7 Fraenkel\u2013Krumholz (JPE 2025) is the closest empirical precedent","why":"Already traced plants into the tax base, rates, spending and house prices. The report that asks what this paper adds."},{"id":"fraenkel","n":"Rebecca Fraenkel","k":"cand","inst":"UC San Diego on NBER's listing","fit":5,"ref":2,"dims":["D1"],"memo":"both","slate":"Frank: junior, not proposed","cited":true,"route":"Same power-plant precedent","flag":"NBER lists her at UCSD and Rady lists Warachka as a lecturer. Neither establishes an overlap; worth checking privately."},{"id":"badarinza","n":"Cristian Badarinza","k":"cand","inst":"Frankfurt School","fit":5,"ref":5,"dims":["D1","D2"],"memo":"rfs","route":"Ramadorai's coauthor on housing taxation \u00b7 named discussant on Gupta's property-tax paper","why":"Two independent routes into the same mechanism. 2024 RFS Distinguished Referee."},{"id":"chen","n":"Huaizhi Chen","k":"cand","inst":"UT Dallas Jindal","fit":5,"ref":5,"dims":["D2"],"memo":"rfs","route":"Warachka \u2192 Umit Gurun \u2192 Chen","why":"Assessing Assessors shows assessed values rising without market values. That is the hinge between your tax-base evidence and your house-price evidence."},{"id":"howard","n":"Troup Howard","k":"cand","inst":"Utah Eccles","fit":5,"ref":5,"dims":["D1"],"memo":"rfs","route":"Sraer chaired his dissertation","why":"Property-tax incidence and assessments. RFS reports in 2023, 2024 and 2025.","flag":"The tie cuts both ways: under a Sraer assignment an advisee is a conflict, not a credential."},{"id":"singh","n":"Manpreet Singh","k":"cand","inst":"Georgia Tech Scheller","fit":5,"ref":5,"dims":["D1"],"memo":"rfs","cited":true,"route":"No editor tie \u00b7 Chava, Malakar and Singh (RoF 2024) is cited","why":"What hosting a subsidized investment costs the local government \u2014 your D1 question, with a winner\u2013runner-up design.","flag":"Scored in the RFS memo 'independently of an editor connection' without noting he is a cited author. His coauthor Chava surfaced in Frank's conflict pull."},{"id":"qian","n":"Franklin Qian","k":"cand","inst":"UNC Kenan-Flagler","fit":5,"ref":4,"dims":["D2","D3"],"memo":"rfs","route":"Ramadorai \u2192 Giacoletti \u2192 Qian","why":"Follows incumbent residents after a big high-skilled employer arrives, separating wages, rents and amenities \u2014 your claim without the employment."},{"id":"coven","n":"Joshua Coven","k":"cand","inst":"Baruch Zicklin","fit":5,"ref":4,"dims":["D1","D2"],"memo":"rfs","route":"Gupta's former advisee and coauthor on property taxes and housing allocation","why":"How a recurring tax cut shows up in sale prices and who can still afford to buy \u2014 footnote 16 territory."},{"id":"ahern","n":"Kenneth R. Ahern","k":"cand","inst":"USC Marshall","fit":5,"ref":4,"dims":["D2"],"memo":"rfs","route":"Ramadorai \u2192 Giacoletti \u2192 Ahern (rent control and housing wealth)","why":"Measures how a local policy repriced property and who gained. The closest match to prices-up-rents-flat."},{"id":"maingi","n":"Quinn Maingi","k":"cand","inst":"USC Marshall","fit":5,"ref":4,"dims":["D4"],"memo":"rfs","cited":true,"route":"Giroud's coauthor on the cited Econometrica paper","why":"Can judge whether your neighbouring counties are partially treated."},{"id":"iverson","n":"Benjamin Iverson","k":"cand","inst":"BYU Marriott","fit":4,"ref":4,"dims":["D4"],"memo":"rfs","route":"Dai \u2192 Wei Wang \u2192 Iverson \u00b7 separately a Giroud coauthor on Bankruptcy Spillovers","why":"The only candidate with a documented route from both the author side and the editor side."},{"id":"melzer","n":"Brian Melzer","k":"cand","inst":"Dartmouth Tuck","fit":4,"ref":4,"dims":["D2"],"memo":"rfs","route":"Cronqvist \u2192 Previtero \u2192 Melzer","why":"Household finance and the housing effects of local shocks."},{"id":"severino","n":"Felipe Severino","k":"cand","inst":"Dartmouth Tuck","fit":4,"ref":4,"dims":["D2"],"memo":"rfs","route":"Cronqvist \u2192 Previtero \u2192 Severino","why":"Gains to incumbent owners versus affordability for new buyers."},{"id":"kontokosta","n":"Constantine Kontokosta","k":"cand","inst":"NYU Marron","fit":5,"ref":3,"dims":["D1","D2"],"memo":"rfs","route":"Gupta coauthor","why":"Measures the share of a property-value gain that the municipality recaptures in tax."},{"id":"mueller","n":"Holger Mueller","k":"cand","inst":"NYU Stern","fit":5,"ref":3,"dims":["D4"],"memo":"rfs","cited":true,"route":"Giroud coauthor","why":"Knows the design and the journal; RFS editor term ended 2025."},{"id":"zidar","n":"Owen Zidar","k":"cand","inst":"Princeton","fit":5,"ref":3,"dims":["D1"],"memo":"rfs","cited":true,"route":"Giroud/Sraer \u2192 Slattery \u2192 Zidar","why":"How much of the gross tax-base gain survives the incentives offered to the facility."},{"id":"lenzu","n":"Simone Lenzu","k":"cand","inst":"Cambridge Judge \u00b7 NY Fed","fit":5,"ref":3,"dims":["D4"],"memo":"rfs","cited":true,"route":"Giroud coauthor","why":"Co-wrote the identification precedent; three concurrent AE roles lower availability."},{"id":"nelson","n":"Ashlyn Aiko Nelson","k":"cand","inst":"Indiana O'Neill","fit":4,"ref":3,"dims":["D1"],"memo":"rfs","route":"Dai \u2192 Wei Jiang \u2192 Nelson","why":"Whether fiscal capacity accrues to homeowners, schools or other jurisdictions."},{"id":"compiani","n":"Giovanni Compiani","k":"cand","inst":"Chicago Booth","fit":4,"ref":3,"dims":["D3"],"memo":"rfs","cited":true,"route":"Sraer \u2192 Benetton \u2192 Compiani","why":"Electricity-market spillovers behind the crypto comparison."},{"id":"favilukis","n":"Jack Favilukis","k":"cand","inst":"UBC Sauder","fit":4,"ref":3,"dims":["D2"],"memo":"rfs","route":"Gupta \u2192 Van Nieuwerburgh \u2192 Favilukis","why":"Owners, future buyers and renters can diverge even when county housing value rises."},{"id":"marion","n":"Justin Marion","k":"cand","inst":"UC Santa Cruz","fit":4,"ref":3,"dims":["D1"],"memo":"rfs","route":"Han \u2192 Baum-Snow \u2192 Marion","why":"Whether the county is the right unit: a county-wide benefit can coexist with costs next door."},{"id":"sheedy","n":"Kevin Sheedy","k":"cand","inst":"LSE","fit":4,"ref":3,"dims":["D2"],"memo":"rfs","route":"Han coauthor on transaction taxes","why":"Own-versus-rent, if the flat-rent result is where the disagreement lands."},{"id":"stroebel","n":"Johannes Stroebel","k":"cand","inst":"NYU Stern","fit":5,"ref":2,"dims":["D2"],"memo":"rfs","route":"Giroud \u2192 Maingi \u2192 Stroebel","why":"Long-run discount rates for real-estate cash flows \u2014 the $126bn arithmetic in footnote 16."},{"id":"rauh","n":"Joshua Rauh","k":"cand","inst":"Stanford GSB","fit":5,"ref":2,"dims":["D1"],"memo":"rfs","route":"Giroud coauthor on establishment taxation","why":"Whether tax policy drives both placement and later revenue. Current JF AE."},{"id":"baumsnow","n":"Nathaniel Baum-Snow","k":"cand","inst":"Johns Hopkins","fit":5,"ref":2,"dims":["D2"],"memo":"rfs","cited":true,"route":"Han coauthor \u00b7 Baum-Snow and Han (JPE 2024) is Table 8","why":"Closest match to Table 8, but a sitting AEJ: Policy coeditor."},{"id":"thesmar","n":"David Thesmar","k":"cand","inst":"MIT Sloan","fit":4,"ref":2,"dims":["D4"],"memo":"rfs","route":"Sraer coauthor","why":"Local property-price variation as identification. Coeditor at JF: Insights."},{"id":"fillat","n":"Jos\u00e9 Fillat","k":"cand","inst":"Boston Fed","fit":4,"ref":2,"dims":["D3"],"memo":"rfs","route":"Listed discussant of this paper at Boca; Warachka discussed his data-center credit paper","flag":"Prior direct exposure to the manuscript. Separate category from the rest."},{"id":"ngai","n":"L. Rachel Ngai","k":"cand","inst":"LSE","fit":4,"ref":2,"dims":["D2"],"memo":"rfs","route":"Han coauthor","why":"Housing search and tenure choice; editor at Economica."},{"id":"kung","n":"Howard Kung","k":"cand","inst":"London Business School","fit":3,"ref":2,"dims":["D3"],"memo":"rfs","route":"Giroud \u2192 Kim \u2192 Kung","why":"Asset redeployability \u2014 what crypto equipment implies for tax-base durability."},{"id":"hatfield","n":"John William Hatfield","k":"cand","inst":"UT Austin McCombs","fit":3,"ref":2,"dims":["D1"],"memo":"rfs","route":"Han: shared Stanford economics PhD year, 2005","why":"Jurisdictional competition. The weakest link in the set."},{"id":"piotrowski","n":"Samuel Piotrowski","k":"cand","inst":"Colorado State","fit":3,"ref":2,"dims":["D4"],"memo":"rfs","route":"Yu \u2192 Yiming Qian \u2192 Piotrowski","why":"Establishment geography after mergers; junior for this tier."},{"id":"israelsen","n":"Ryan D. Israelsen","k":"cand","inst":"Michigan State Broad","fit":5,"ref":1,"dims":["D1","D3"],"memo":"rfs","route":"Warachka \u2192 Hayong Yun \u2192 Israelsen \u00b7 Cronqvist \u2192 Yonker \u2192 Israelsen","flag":"Concurrent competing paper with Yun on data-center abatements and county revenue, finding no revenue increase. Highest fit, lowest plausibility. Frank's memo does not have this one."},{"id":"garrett","n":"Daniel G. Garrett","k":"cand","inst":"Wharton","fit":5,"ref":4,"dims":["D1","D4"],"memo":"frank","slate":"Frank #2","route":"No path to any editor and not cited","why":"The public-finance economist inside a finance department: muni auctions (REStud 2023), muni advisor conflicts, depreciation incentives and local labour.","flag":"The clearest blind spot of the network method. Frank's second invite is invisible to a search that starts from the editors."},{"id":"adelino","n":"Manuel Adelino","k":"cand","inst":"Duke Fuqua","fit":5,"ref":3,"dims":["D1","D2"],"memo":"frank","slate":"Frank substitute A","cited":true,"route":"Adelino, Cunha and Ferreira (RFS 2017) is cited","why":"Covers D1 and D2 together. Sitting AE at both JF and JFE, which at those journals does not rule him out."},{"id":"bernstein","n":"Asaf Bernstein","k":"cand","inst":"Colorado Leeds","fit":4,"ref":3,"dims":["D2"],"memo":"frank","slate":"Frank substitute B","cited":true,"route":"Bernstein, Gustafson and Lewis (JFE 2019) is cited","why":"Sea-level-rise capitalization \u2014 the cleanest template for pricing a long-dated local shock into homes."},{"id":"painter","n":"Marcus Painter","k":"cand","inst":"Saint Louis University","fit":4,"ref":3,"dims":["D1"],"memo":"frank","slate":"Frank substitute D","cited":true,"route":"Painter (JFE 2020) on climate risk and municipal bonds is cited","why":"Covers the muni-spread outcome. Junior for top-3, tier-matched through that paper."},{"id":"murphy","n":"Dermot Murphy","k":"cand","inst":"UIC","fit":3,"ref":3,"dims":["D1"],"memo":"frank","slate":"Frank: muni alternative","cited":true,"route":"Gao, Lee and Murphy (JFE 2020) is cited","why":"The muni specialist if Painter is not wanted."},{"id":"gargano","n":"Antonio Gargano","k":"cand","inst":"Houston","fit":5,"ref":1,"dims":["D3"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Coauthor of the same data-center incentives paper as Giacoletti","flag":"One referee per paper: Giacoletti or Gargano, not both. Giacoletti fits D2 better."},{"id":"ferreira","n":"Fernando Ferreira","k":"cand","inst":"Wharton","fit":4,"ref":1,"dims":["D2"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Cellini, Ferreira and Rothstein (QJE 2010) is cited","flag":"Same school as Garrett, who is preferred."},{"id":"cornaggia","n":"Jess Cornaggia","k":"cand","inst":"Penn State","fit":4,"ref":1,"dims":["D1"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Chia, Cornaggia, Haushalter and Wang (2026), Capital without Labor, is cited","flag":"Direct competing interest: his concurrent paper is on your topic."},{"id":"gao","n":"Pengjie Gao","k":"cand","inst":"Notre Dame","fit":4,"ref":1,"dims":["D1"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Gao, Lee and Murphy (JFE 2020) is cited","flag":"Same school as Giacoletti."},{"id":"chava","n":"Sudheer Chava","k":"cand","inst":"Georgia Tech","fit":4,"ref":1,"dims":["D1"],"memo":"frank","slate":"Frank: not proposed","cited":true,"route":"Chava, Malakar and Singh (RoF 2024) is cited \u00b7 surfaced in Frank's OpenAlex conflict pull on a 27-name 2006 record, treated as an indexing error","flag":"Worth resolving: if the 2006 record is real it is an author-side tie, and his coauthor Singh is a 5/5 candidate."}];
+const PEOPLE = [{"id":"giroud","n":"Xavier Giroud","k":"editor","inst":"Columbia \u00b7 sitting RFS editor","dims":["D4"],"cited":true,"why":"Preferred handling editor. His Econometrica plant-openings paper is the identification precedent Section VI.D builds on.","flag":"A sitting RFS editor cannot referee at RFS. Under JF or JFE he would be very senior for this paper."},{"id":"ramadorai","n":"Tarun Ramadorai","k":"editor","inst":"RFS executive editor","dims":["D2"],"why":"Assigns the paper. Handled Giacoletti's RFS housing-spillovers paper and has written on housing taxation."},{"id":"sraer","n":"David Sraer","k":"editor","inst":"UC Berkeley Haas \u00b7 RFS editor","dims":["D2","D4"],"why":"Real-estate collateral and corporate investment. Third choice: his mechanism runs the other way."},{"id":"gupta","n":"Arpit Gupta","k":"editor","inst":"NYU Stern \u00b7 RFS associate editor","dims":["D1","D2"],"why":"Infrastructure value capture and property-tax capitalization \u2014 the paper's central question."},{"id":"han","n":"Lu Han","k":"editor","inst":"RFS associate editor","dims":["D2"],"cited":true,"why":"Housing supply elasticities. Table 8 runs on Baum-Snow and Han.","flag":"Cited author and candidate AE at once: Table 8 is built from her own estimates."},{"id":"cronqvist","n":"Henrik Cronqvist","k":"author","inst":"Chapman"},{"id":"dai","n":"Rui Dai","k":"author","inst":"WRDS"},{"id":"warachka","n":"Mitch Warachka","k":"author","inst":"Chapman"},{"id":"yu","n":"Frank Yu","k":"author","inst":"CEIBS"},{"id":"wei-jiang","n":"Wei Jiang","k":"bridge","inst":"Dai coauthor","why":"Verified in papers.yml: Dai\u2013Jiang. Routes to Kim and Nelson."},{"id":"wei-wang","n":"Wei Wang","k":"bridge","inst":"Dai coauthor","why":"Verified in papers.yml: Dai\u2013Wang, Global Zombie Companies. Routes to Iverson."},{"id":"gurun","n":"Umit Gurun","k":"bridge","inst":"UT Dallas \u00b7 current RFS AE","why":"Warachka coauthor (Frog in the Pan) and a sitting RFS associate editor. Routes to Chen.","flag":"An author's coauthor sits on the RFS board. The editor decides, but it is worth knowing before the submission form asks about conflicts."},{"id":"yun","n":"Hayong Yun","k":"bridge","inst":"Warachka coauthor","why":"State lottery tax windfalls with Warachka; data-center abatements with Israelsen."},{"id":"previtero","n":"Alessandro Previtero","k":"bridge","inst":"Cronqvist coauthor","why":"Fetal Origins with Cronqvist. Routes to Melzer and Severino."},{"id":"yonker","n":"Scott Yonker","k":"bridge","inst":"Cronqvist coauthor","why":"Routes to Israelsen (Key Human Capital)."},{"id":"yiming-qian","n":"Yiming Qian","k":"bridge","inst":"Yu coauthor","why":"Entrusted-loans JFE paper with Yu. Routes to Piotrowski. Not Franklin Qian."},{"id":"morse","n":"Adair Morse","k":"bridge","inst":"UC Berkeley","cited":true,"why":"Third author of the cryptomining paper the draft cites."},{"id":"chi-wan","n":"Chi Wan","k":"conflict","inst":"San Diego State","why":"Coauthor of the contrary housing paper (Ao, Cao, Loch and Wan) AND Dai's coauthor on Creativity without Walls \u2014 verified in your own papers.yml.","flag":"Hard conflict. Under one-referee-per-paper it also rules out Ao, Cao and Loch, so the strongest dissenting view cannot be obtained from its own authors."},{"id":"giacoletti","n":"Marco Giacoletti","k":"cand","inst":"Notre Dame Mendoza","fit":5,"ref":5,"dims":["D2","D3"],"memo":"both","slate":"Frank #1","cited":true,"route":"Ramadorai handled his RFS housing paper \u00b7 coauthor of Gargano\u2013Giacoletti on data-center incentives, cited p. 6","why":"The consensus first choice. The only person who combines housing-price identification with data-center subsidies. RFS Referee of the Year 2026."},{"id":"kim","n":"Hyunseob Kim","k":"cand","inst":"Federal Reserve Bank of Chicago","fit":5,"ref":5,"dims":["D4"],"memo":"both","slate":"Frank substitute C","cited":true,"route":"Discussant on Giroud\u2013Mueller \u00b7 Dai \u2192 Wei Jiang \u2192 Kim \u00b7 Kim (JFE 2020) is cited for the near-winner design","why":"His runner-ups lost the same plant; your 12 near-winners lost a project that ended. He will ask whether the reasons projects died also predict housing demand."},{"id":"benetton","n":"Matteo Benetton","k":"cand","inst":"UC Berkeley Haas","fit":4,"ref":4,"dims":["D3","D2"],"memo":"both","slate":"Frank #3","cited":true,"route":"Sraer's Haas colleague \u00b7 first author of the cryptomining paper cited on p. 6","why":"The crypto split is his subject. He can say whether electricity costs, not tax-base durability, explain the flat crypto result."},{"id":"vann","n":"Stijn Van Nieuwerburgh","k":"cand","inst":"Columbia","fit":5,"ref":3,"dims":["D2","D3"],"memo":"both","slate":"Frank substitute E","cited":true,"route":"Gupta's coauthor on infrastructure value capture \u00b7 Financing the AI Buildout is the paper's opening citation","why":"The broadest fit of anyone here, and the natural reader of the $126bn number.","flag":"If Gupta is the AE, this is the pairing Frank rules out \u2014 Gupta is his frequent coauthor. One of them, not both."},{"id":"slattery","n":"Cailin Slattery","k":"cand","inst":"UC Berkeley Haas","fit":5,"ref":4,"dims":["D1","D3"],"memo":"both","slate":"Frank: considered, not proposed","cited":true,"route":"Overlapped with Giroud at Columbia 2019\u201322 \u00b7 Sraer's Haas colleague \u00b7 Slattery (JPE 2025) and Slattery\u2013Zidar both cited","why":"Bidding for firms is the price-of-consent argument. The memos disagree: 4/5 on the network side, dropped by Frank as an economics referee at Benetton's school."},{"id":"krumholz","n":"Sam Krumholz","k":"cand","inst":"DOJ Antitrust","fit":5,"ref":3,"dims":["D1"],"memo":"both","slate":"Frank: considered, not proposed","cited":true,"route":"No editor tie found \u00b7 Fraenkel\u2013Krumholz (JPE 2025) is the closest empirical precedent","why":"Already traced plants into the tax base, rates, spending and house prices. The report that asks what this paper adds."},{"id":"fraenkel","n":"Rebecca Fraenkel","k":"cand","inst":"UC San Diego on NBER's listing","fit":5,"ref":2,"dims":["D1"],"memo":"both","slate":"Frank: junior, not proposed","cited":true,"route":"Same power-plant precedent","flag":"NBER lists her at UCSD and Rady lists Warachka as a lecturer. Neither establishes an overlap; worth checking privately."},{"id":"badarinza","n":"Cristian Badarinza","k":"cand","inst":"Frankfurt School","fit":5,"ref":5,"dims":["D1","D2"],"memo":"rfs","route":"Ramadorai's coauthor on housing taxation \u00b7 named discussant on Gupta's property-tax paper","why":"Two independent routes into the same mechanism. 2024 RFS Distinguished Referee."},{"id":"chen","n":"Huaizhi Chen","k":"cand","inst":"UT Dallas Jindal","fit":5,"ref":5,"dims":["D2"],"memo":"rfs","route":"Warachka \u2192 Umit Gurun \u2192 Chen","why":"Assessing Assessors shows assessed values rising without market values. That is the hinge between your tax-base evidence and your house-price evidence."},{"id":"howard","n":"Troup Howard","k":"cand","inst":"Utah Eccles","fit":5,"ref":5,"dims":["D1"],"memo":"rfs","route":"Sraer chaired his dissertation","why":"Property-tax incidence and assessments. RFS reports in 2023, 2024 and 2025.","flag":"The tie cuts both ways: under a Sraer assignment an advisee is a conflict, not a credential."},{"id":"singh","n":"Manpreet Singh","k":"cand","inst":"Georgia Tech Scheller","fit":5,"ref":5,"dims":["D1"],"memo":"rfs","cited":true,"route":"No editor tie \u00b7 Chava, Malakar and Singh (RoF 2024) is cited","why":"What hosting a subsidized investment costs the local government \u2014 your D1 question, with a winner\u2013runner-up design.","flag":"Scored in Rui's network list 'independently of an editor connection' without noting he is a cited author. His coauthor Chava surfaced in Frank's conflict pull."},{"id":"qian","n":"Franklin Qian","k":"cand","inst":"UNC Kenan-Flagler","fit":5,"ref":4,"dims":["D2","D3"],"memo":"rfs","route":"Ramadorai \u2192 Giacoletti \u2192 Qian","why":"Follows incumbent residents after a big high-skilled employer arrives, separating wages, rents and amenities \u2014 your claim without the employment."},{"id":"coven","n":"Joshua Coven","k":"cand","inst":"Baruch Zicklin","fit":5,"ref":4,"dims":["D1","D2"],"memo":"rfs","route":"Gupta's former advisee and coauthor on property taxes and housing allocation","why":"How a recurring tax cut shows up in sale prices and who can still afford to buy \u2014 footnote 16 territory."},{"id":"ahern","n":"Kenneth R. Ahern","k":"cand","inst":"USC Marshall","fit":5,"ref":4,"dims":["D2"],"memo":"rfs","route":"Ramadorai \u2192 Giacoletti \u2192 Ahern (rent control and housing wealth)","why":"Measures how a local policy repriced property and who gained. The closest match to prices-up-rents-flat."},{"id":"maingi","n":"Quinn Maingi","k":"cand","inst":"USC Marshall","fit":5,"ref":4,"dims":["D4"],"memo":"rfs","cited":true,"route":"Giroud's coauthor on the cited Econometrica paper","why":"Can judge whether your neighbouring counties are partially treated."},{"id":"iverson","n":"Benjamin Iverson","k":"cand","inst":"BYU Marriott","fit":4,"ref":4,"dims":["D4"],"memo":"rfs","route":"Dai \u2192 Wei Wang \u2192 Iverson \u00b7 separately a Giroud coauthor on Bankruptcy Spillovers","why":"The only candidate with a documented route from both the author side and the editor side."},{"id":"melzer","n":"Brian Melzer","k":"cand","inst":"Dartmouth Tuck","fit":4,"ref":4,"dims":["D2"],"memo":"rfs","route":"Cronqvist \u2192 Previtero \u2192 Melzer","why":"Household finance and the housing effects of local shocks."},{"id":"severino","n":"Felipe Severino","k":"cand","inst":"Dartmouth Tuck","fit":4,"ref":4,"dims":["D2"],"memo":"rfs","route":"Cronqvist \u2192 Previtero \u2192 Severino","why":"Gains to incumbent owners versus affordability for new buyers."},{"id":"kontokosta","n":"Constantine Kontokosta","k":"cand","inst":"NYU Marron","fit":5,"ref":3,"dims":["D1","D2"],"memo":"rfs","route":"Gupta coauthor","why":"Measures the share of a property-value gain that the municipality recaptures in tax."},{"id":"mueller","n":"Holger Mueller","k":"cand","inst":"NYU Stern","fit":5,"ref":3,"dims":["D4"],"memo":"rfs","cited":true,"route":"Giroud coauthor","why":"Knows the design and the journal; RFS editor term ended 2025."},{"id":"zidar","n":"Owen Zidar","k":"cand","inst":"Princeton","fit":5,"ref":3,"dims":["D1"],"memo":"rfs","cited":true,"route":"Giroud/Sraer \u2192 Slattery \u2192 Zidar","why":"How much of the gross tax-base gain survives the incentives offered to the facility."},{"id":"lenzu","n":"Simone Lenzu","k":"cand","inst":"Cambridge Judge \u00b7 NY Fed","fit":5,"ref":3,"dims":["D4"],"memo":"rfs","cited":true,"route":"Giroud coauthor","why":"Co-wrote the identification precedent; three concurrent AE roles lower availability."},{"id":"nelson","n":"Ashlyn Aiko Nelson","k":"cand","inst":"Indiana O'Neill","fit":4,"ref":3,"dims":["D1"],"memo":"rfs","route":"Dai \u2192 Wei Jiang \u2192 Nelson","why":"Whether fiscal capacity accrues to homeowners, schools or other jurisdictions."},{"id":"compiani","n":"Giovanni Compiani","k":"cand","inst":"Chicago Booth","fit":4,"ref":3,"dims":["D3"],"memo":"rfs","cited":true,"route":"Sraer \u2192 Benetton \u2192 Compiani","why":"Electricity-market spillovers behind the crypto comparison."},{"id":"favilukis","n":"Jack Favilukis","k":"cand","inst":"UBC Sauder","fit":4,"ref":3,"dims":["D2"],"memo":"rfs","route":"Gupta \u2192 Van Nieuwerburgh \u2192 Favilukis","why":"Owners, future buyers and renters can diverge even when county housing value rises."},{"id":"marion","n":"Justin Marion","k":"cand","inst":"UC Santa Cruz","fit":4,"ref":3,"dims":["D1"],"memo":"rfs","route":"Han \u2192 Baum-Snow \u2192 Marion","why":"Whether the county is the right unit: a county-wide benefit can coexist with costs next door."},{"id":"sheedy","n":"Kevin Sheedy","k":"cand","inst":"LSE","fit":4,"ref":3,"dims":["D2"],"memo":"rfs","route":"Han coauthor on transaction taxes","why":"Own-versus-rent, if the flat-rent result is where the disagreement lands."},{"id":"stroebel","n":"Johannes Stroebel","k":"cand","inst":"NYU Stern","fit":5,"ref":2,"dims":["D2"],"memo":"rfs","route":"Giroud \u2192 Maingi \u2192 Stroebel","why":"Long-run discount rates for real-estate cash flows \u2014 the $126bn arithmetic in footnote 16."},{"id":"rauh","n":"Joshua Rauh","k":"cand","inst":"Stanford GSB","fit":5,"ref":2,"dims":["D1"],"memo":"rfs","route":"Giroud coauthor on establishment taxation","why":"Whether tax policy drives both placement and later revenue. Current JF AE."},{"id":"baumsnow","n":"Nathaniel Baum-Snow","k":"cand","inst":"Johns Hopkins","fit":5,"ref":2,"dims":["D2"],"memo":"rfs","cited":true,"route":"Han coauthor \u00b7 Baum-Snow and Han (JPE 2024) is Table 8","why":"Closest match to Table 8, but a sitting AEJ: Policy coeditor."},{"id":"thesmar","n":"David Thesmar","k":"cand","inst":"MIT Sloan","fit":4,"ref":2,"dims":["D4"],"memo":"rfs","route":"Sraer coauthor","why":"Local property-price variation as identification. Coeditor at JF: Insights."},{"id":"fillat","n":"Jos\u00e9 Fillat","k":"cand","inst":"Boston Fed","fit":4,"ref":2,"dims":["D3"],"memo":"rfs","route":"Listed discussant of this paper at Boca; Warachka discussed his data-center credit paper","flag":"Prior direct exposure to the manuscript. Separate category from the rest."},{"id":"ngai","n":"L. Rachel Ngai","k":"cand","inst":"LSE","fit":4,"ref":2,"dims":["D2"],"memo":"rfs","route":"Han coauthor","why":"Housing search and tenure choice; editor at Economica."},{"id":"kung","n":"Howard Kung","k":"cand","inst":"London Business School","fit":3,"ref":2,"dims":["D3"],"memo":"rfs","route":"Giroud \u2192 Kim \u2192 Kung","why":"Asset redeployability \u2014 what crypto equipment implies for tax-base durability."},{"id":"hatfield","n":"John William Hatfield","k":"cand","inst":"UT Austin McCombs","fit":3,"ref":2,"dims":["D1"],"memo":"rfs","route":"Han: shared Stanford economics PhD year, 2005","why":"Jurisdictional competition. The weakest link in the set."},{"id":"piotrowski","n":"Samuel Piotrowski","k":"cand","inst":"Colorado State","fit":3,"ref":2,"dims":["D4"],"memo":"rfs","route":"Yu \u2192 Yiming Qian \u2192 Piotrowski","why":"Establishment geography after mergers; junior for this tier."},{"id":"israelsen","n":"Ryan D. Israelsen","k":"cand","inst":"Michigan State Broad","fit":5,"ref":1,"dims":["D1","D3"],"memo":"rfs","route":"Warachka \u2192 Hayong Yun \u2192 Israelsen \u00b7 Cronqvist \u2192 Yonker \u2192 Israelsen","flag":"Concurrent competing paper with Yun on data-center abatements and county revenue, finding no revenue increase. Highest fit, lowest plausibility. Frank's memo does not have this one."},{"id":"garrett","n":"Daniel G. Garrett","k":"cand","inst":"Wharton","fit":5,"ref":4,"dims":["D1","D4"],"memo":"frank","slate":"Frank #2","route":"No path to any editor and not cited","why":"The public-finance economist inside a finance department: muni auctions (REStud 2023), muni advisor conflicts, depreciation incentives and local labour.","flag":"The clearest blind spot of the network method. Frank's second invite is invisible to a search that starts from the editors."},{"id":"adelino","n":"Manuel Adelino","k":"cand","inst":"Duke Fuqua","fit":5,"ref":3,"dims":["D1","D2"],"memo":"frank","slate":"Frank substitute A","cited":true,"route":"Adelino, Cunha and Ferreira (RFS 2017) is cited","why":"Covers D1 and D2 together. Sitting AE at both JF and JFE, which at those journals does not rule him out."},{"id":"bernstein","n":"Asaf Bernstein","k":"cand","inst":"Colorado Leeds","fit":4,"ref":3,"dims":["D2"],"memo":"frank","slate":"Frank substitute B","cited":true,"route":"Bernstein, Gustafson and Lewis (JFE 2019) is cited","why":"Sea-level-rise capitalization \u2014 the cleanest template for pricing a long-dated local shock into homes."},{"id":"painter","n":"Marcus Painter","k":"cand","inst":"Saint Louis University","fit":4,"ref":3,"dims":["D1"],"memo":"frank","slate":"Frank substitute D","cited":true,"route":"Painter (JFE 2020) on climate risk and municipal bonds is cited","why":"Covers the muni-spread outcome. Junior for top-3, tier-matched through that paper."},{"id":"murphy","n":"Dermot Murphy","k":"cand","inst":"UIC","fit":3,"ref":3,"dims":["D1"],"memo":"frank","slate":"Frank: muni alternative","cited":true,"route":"Gao, Lee and Murphy (JFE 2020) is cited","why":"The muni specialist if Painter is not wanted."},{"id":"gargano","n":"Antonio Gargano","k":"cand","inst":"Houston","fit":5,"ref":1,"dims":["D3"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Coauthor of the same data-center incentives paper as Giacoletti","flag":"One referee per paper: Giacoletti or Gargano, not both. Giacoletti fits D2 better."},{"id":"ferreira","n":"Fernando Ferreira","k":"cand","inst":"Wharton","fit":4,"ref":1,"dims":["D2"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Cellini, Ferreira and Rothstein (QJE 2010) is cited","flag":"Same school as Garrett, who is preferred."},{"id":"cornaggia","n":"Jess Cornaggia","k":"cand","inst":"Penn State","fit":4,"ref":1,"dims":["D1"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Chia, Cornaggia, Haushalter and Wang (2026), Capital without Labor, is cited","flag":"Direct competing interest: his concurrent paper is on your topic."},{"id":"gao","n":"Pengjie Gao","k":"cand","inst":"Notre Dame","fit":4,"ref":1,"dims":["D1"],"memo":"frank","slate":"Frank: excluded","cited":true,"route":"Gao, Lee and Murphy (JFE 2020) is cited","flag":"Same school as Giacoletti."},{"id":"chava","n":"Sudheer Chava","k":"cand","inst":"Georgia Tech","fit":4,"ref":1,"dims":["D1"],"memo":"frank","slate":"Frank: not proposed","cited":true,"route":"Chava, Malakar and Singh (RoF 2024) is cited \u00b7 surfaced in Frank's OpenAlex conflict pull on a 27-name 2006 record, treated as an indexing error","flag":"Worth resolving: if the 2006 record is real it is an author-side tie, and his coauthor Singh is a 5/5 candidate."}];
 const LINKS = [{"s":"giroud","t":"kim","ty":"discussant"},{"s":"giroud","t":"lenzu","ty":"coauthor"},{"s":"giroud","t":"maingi","ty":"coauthor"},{"s":"giroud","t":"mueller","ty":"coauthor"},{"s":"giroud","t":"rauh","ty":"coauthor"},{"s":"giroud","t":"slattery","ty":"colleague"},{"s":"giroud","t":"iverson","ty":"coauthor"},{"s":"ramadorai","t":"badarinza","ty":"coauthor"},{"s":"ramadorai","t":"giacoletti","ty":"handled"},{"s":"sraer","t":"thesmar","ty":"coauthor"},{"s":"sraer","t":"benetton","ty":"colleague"},{"s":"sraer","t":"slattery","ty":"colleague"},{"s":"sraer","t":"howard","ty":"advisor"},{"s":"gupta","t":"vann","ty":"coauthor"},{"s":"gupta","t":"coven","ty":"advisor"},{"s":"gupta","t":"kontokosta","ty":"coauthor"},{"s":"gupta","t":"badarinza","ty":"discussant"},{"s":"han","t":"baumsnow","ty":"coauthor"},{"s":"han","t":"sheedy","ty":"coauthor"},{"s":"han","t":"ngai","ty":"coauthor"},{"s":"han","t":"hatfield","ty":"cohort"},{"s":"slattery","t":"zidar","ty":"coauthor"},{"s":"giacoletti","t":"qian","ty":"coauthor"},{"s":"giacoletti","t":"ahern","ty":"coauthor"},{"s":"giacoletti","t":"gargano","ty":"coauthor"},{"s":"maingi","t":"stroebel","ty":"coauthor"},{"s":"baumsnow","t":"marion","ty":"coauthor"},{"s":"vann","t":"favilukis","ty":"coauthor"},{"s":"benetton","t":"compiani","ty":"coauthor"},{"s":"benetton","t":"morse","ty":"coauthor"},{"s":"morse","t":"compiani","ty":"coauthor"},{"s":"kim","t":"kung","ty":"coauthor"},{"s":"krumholz","t":"fraenkel","ty":"coauthor"},{"s":"singh","t":"chava","ty":"coauthor"},{"s":"gao","t":"murphy","ty":"coauthor"},{"s":"bernstein","t":"painter","ty":"cited-with"},{"s":"adelino","t":"ferreira","ty":"coauthor"},{"s":"cornaggia","t":"chava","ty":"cited-with"},{"s":"dai","t":"wei-jiang","ty":"coauthor"},{"s":"dai","t":"wei-wang","ty":"coauthor"},{"s":"dai","t":"chi-wan","ty":"coauthor"},{"s":"wei-jiang","t":"kim","ty":"coauthor"},{"s":"wei-jiang","t":"nelson","ty":"coauthor"},{"s":"wei-wang","t":"iverson","ty":"coauthor"},{"s":"warachka","t":"gurun","ty":"coauthor"},{"s":"gurun","t":"chen","ty":"coauthor"},{"s":"warachka","t":"yun","ty":"coauthor"},{"s":"yun","t":"israelsen","ty":"coauthor"},{"s":"cronqvist","t":"previtero","ty":"coauthor"},{"s":"previtero","t":"melzer","ty":"coauthor"},{"s":"previtero","t":"severino","ty":"coauthor"},{"s":"cronqvist","t":"yonker","ty":"coauthor"},{"s":"yonker","t":"israelsen","ty":"coauthor"},{"s":"yu","t":"yiming-qian","ty":"coauthor"},{"s":"yiming-qian","t":"piotrowski","ty":"coauthor"},{"s":"warachka","t":"fillat","ty":"discussant"},{"s":"gurun","t":"ramadorai","ty":"board"},{"s":"fraenkel","t":"warachka","ty":"unverified"}];
 const KINDC = { editor:'#22242a', author:'#6b4f8a', bridge:'#8d9199', conflict:'#a4643f', cand:null };
 const byId = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
@@ -614,8 +664,8 @@ links.forEach(l => {
 
 let hover = null, pinned = null, filter = 'all';
 const FILTERS = [
-  ['all', 'Everyone'], ['both', 'In both memos'], ['rfs', 'Network memo'],
-  ['frank', "Frank's screen"], ['cited', 'Cited in the paper'], ['flag', 'Flagged']
+  ['all', 'Everyone'], ['both', 'In both lists'], ['rfs', "Rui's network"],
+  ['frank', "Frank's screen"], ['cited', 'Cited in the paper'], ['flag', 'Conflicts and cautions']
 ];
 const passes = d => {
   if (filter === 'all') return true;
@@ -681,7 +731,7 @@ function show(d) {
     ${d.route ? `<span class="lab">Route</span><p>${d.route}</p>` : ''}
     ${d.why ? `<p>${d.why}</p>` : ''}
     ${d.cited ? `<p class="hint">Cited in the draft.</p>` : ''}
-    ${d.flag ? `<span class="lab">Watch</span><p><b>${d.flag}</b></p>` : ''}`;
+    ${d.flag ? `<span class="lab">Decide before inviting</span><p class="caution">${d.flag}</p>` : ''}`;
 }
 
 document.querySelectorAll('#tbody tr').forEach(tr => {
