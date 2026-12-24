@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference trends — Rui Dai</title>
+<meta name="description" content="What the AFA, WFA and SFS Cavalcade put on the program since 2015: fields, methods, burst topics and the databases papers use. Updated after each meeting's program is out.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>__FONTS__</style>
+<style>
+:root {
+  --paper: #f4f3f0; --ink: #22242a; --dim: #5c6069; --faint: #92959d;
+  --accent: #3c4651; --accent-lt: #73879c; --rule: #d3d1cb; --card: #e7e6e2;
+  --disp: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Inter', -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 50px;
+  display: flex; align-items: center; justify-content: center; gap: 28px;
+  background: rgba(16,19,26,.9); backdrop-filter: blur(10px);
+  font-family: var(--disp); font-size: 15px; letter-spacing: .16em; text-transform: uppercase;
+}
+nav a { color: rgba(255,255,255,.76); text-decoration: none; }
+nav a:hover, nav a.on { color: var(--accent-lt); }
+
+.band { background: #10131a; padding: 94px 2rem 40px; text-align: center; }
+.band h1 {
+  margin: 0; font-family: var(--disp); font-weight: 200; color: #fff;
+  font-size: clamp(34px, 7vw, 68px); letter-spacing: .15em; text-transform: uppercase; padding-left: .15em;
+}
+.band p { margin: .5rem auto 0; color: #96958f; font-size: 14px; max-width: 62ch; }
+.band .asof { display: inline-block; margin-top: 1rem; font-family: var(--disp); font-size: 14px; letter-spacing: .12em;
+  text-transform: uppercase; color: #aeb3bc; border: 1px solid #3a3f49; border-radius: 2px; padding: 2px 10px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 2.2rem 1.6rem 3.4rem; }
+
+/* the dashboard markup was written against Claude's dashboard tokens; map them onto the site palette */
+.tp {
+  --font-anthropic-sans: var(--body); --font-anthropic-serif: var(--disp);
+  --color-fg: var(--ink); --color-fg-muted: var(--dim); --color-panel: #fbfaf8; --color-border-line: var(--rule);
+  --cds-text-secondary: var(--dim); --cds-border: var(--rule);
+  --cds-surface-popover: #fff; --cds-shadow-popover: 0 6px 18px rgba(16,19,26,.14);
+  --cds-chart-grid: #e4e2dd; --cds-chart-axis: #b4b2ac; --cds-chart-reference: #7d8089; --cds-chart-muted: #c3c1bb;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 22px;
+  --cds-radius: 3px; --cds-pad-lg: 1.25rem;
+  --cds-font-size-title: 34px; --cds-font-size-heading: 19px; --cds-font-size-body: 15.5px; --cds-font-size-caption: 12.5px;
+  --cds-font-weight-medium: 500;
+}
+.tp h2 { font-family: var(--disp); font-weight: 400; font-size: 24px !important; letter-spacing: .05em; text-transform: uppercase; color: #34373f; }
+.tp h2::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); margin-bottom: .55rem; }
+.tp .lede#takeaway { font-size: 17px; }
+.tp .dash-select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid #a1a5a8; border-radius: 3px; background: #fbfaf8; color: var(--ink); }
+.tp .tip[hidden] { display: none; }
+.tp details summary { cursor: pointer; font-family: var(--disp); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.tp .tp-table a { color: inherit; }
+
+.about { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--dim); }
+.about h3 { font-family: var(--disp); font-weight: 400; font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: #34373f; margin: 0 0 .4rem; }
+.about ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+
+footer { background: var(--card); border-top: 1px solid #d6d4ce; color: var(--dim); padding: 2.6rem 2rem; text-align: center; font-size: 13.5px; }
+footer a { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 640px) {
+  nav { gap: 14px; font-size: 12.5px; letter-spacing: .12em; }
+  .band { padding: 82px 1.1rem 30px; }
+  .wrap { padding: 1.6rem .8rem 2.6rem; }
+  .tp .card { padding: 1rem .8rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html">Home</a>
+  <a href="research.html">Research</a>
+  <a href="slides.html">Conferences</a>
+  <a href="#" class="on">Trends</a>
+</nav>
+
+<div class="band">
+  <h1>Conference trends</h1>
+  <p>What the AFA, WFA and SFS Cavalcade put on the program since 2015: fields, methods, topics that burst, and the databases the papers use.</p>
+  <span class="asof">__ASOF__</span>
+</div>
+
+<div class="wrap">
+__PAGE__
+
+  <section class="about" id="updates">
+    <h3>Updates</h3>
+    <p>The page is rebuilt after each meeting's program is out (AFA in December, SFS Cavalcade and WFA in the spring). Latest rebuild: __UPDATED__.</p>
+    <ul>__LOG__</ul>
+  </section>
+</div>
+
+<footer>Rui Dai__CREDF__ · <a href="mailto:rd55@usf.edu">rd55@usf.edu</a> · University of South Florida</footer>
+
+<script src="assets/d3.v7.min.js"></script>
+<script>
+window.__TRENDS_DATA__ = __DATA__;
+// a minimal stand-in for the dashboard runtime the charts were written for:
+// dash.data / dash.calc / dash.draw / dash.colors, all from the data embedded above
+window.dash = (() => {
+  const RAW = window.__TRENDS_DATA__, calcs = {}, cache = {}, draws = [];
+  let ready = false;
+  const data = (id) => {
+    if (RAW[id]) return { status: 'ok', data: RAW[id].rows, columns: RAW[id].columns, refreshing: false, truncated: false };
+    if (calcs[id]) {
+      if (!(id in cache)) { const c = calcs[id]; cache[id] = c.fn(...c.inputs.map((i) => data(i).data)); }
+      return { status: 'ok', data: cache[id], refreshing: false, truncated: false };
+    }
+    return { status: 'missing', data: [] };
+  };
+  const run = (id, fn) => document.querySelectorAll(`[data-draw="${id}"]`).forEach((el) => {
+    try { fn(el); } catch (e) { console.error('draw ' + id, e); }
+  });
+  const draw = (id, fn) => {
+    if (fn) { draws.push([id, fn]); if (ready) run(id, fn); return; }
+    draws.filter((d) => d[0] === id).forEach((d) => run(...d));
+  };
+  const all = () => draws.forEach((d) => run(...d));
+  document.addEventListener('DOMContentLoaded', () => { ready = true; all(); });
+  let w = window.innerWidth, t;
+  window.addEventListener('resize', () => {
+    clearTimeout(t);
+    t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; all(); } }, 150);
+  });
+  // sequential and diverging ramps in the site's Slate palette (paper -> topic blue -> ink)
+  window.tpSeq = d3.interpolateRgbBasis(['#f4f3f0', '#d3dcea', '#93b4dc', '#2a78d6', '#1f4f8c', '#1b2a44']);
+  window.tpDiv = d3.interpolateRgbBasis(['#1f4f8c', '#93b4dc', '#f4f3f0', '#eba887', '#b8461a']);
+  return {
+    data, draw,
+    calc: (id, spec) => { calcs[id] = spec; },
+    onData: (fn) => document.addEventListener('DOMContentLoaded', () => fn()),
+    colors: __COLORS__,
+    params: () => ({}), setParams() {}, resetParams() {}, refresh() {},
+  };
+})();
+</script>
+__SCRIPTS__
+</body>
+</html>

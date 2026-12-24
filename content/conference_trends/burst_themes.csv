@@ -1,0 +1,122 @@
+theme,year,n,share,ratio
+Climate & carbon,2016,1,0.0019,7.01
+Climate & carbon,2017,0,0.0,7.01
+Climate & carbon,2018,3,0.0057,7.01
+Climate & carbon,2019,4,0.0078,7.01
+Climate & carbon,2020,4,0.0077,7.01
+Climate & carbon,2021,10,0.0192,7.01
+Climate & carbon,2022,19,0.0365,7.01
+Climate & carbon,2023,22,0.0422,7.01
+Climate & carbon,2024,34,0.0638,7.01
+Climate & carbon,2025,32,0.0607,7.01
+Climate & carbon,2026,25,0.0462,7.01
+Pandemic,2016,0,0.0,2.78
+Pandemic,2017,1,0.002,2.78
+Pandemic,2018,0,0.0,2.78
+Pandemic,2019,1,0.0019,2.78
+Pandemic,2020,1,0.0019,2.78
+Pandemic,2021,34,0.0654,2.78
+Pandemic,2022,39,0.0749,2.78
+Pandemic,2023,21,0.0403,2.78
+Pandemic,2024,7,0.0131,2.78
+Pandemic,2025,13,0.0247,2.78
+Pandemic,2026,8,0.0148,2.78
+AI & LLMs,2016,1,0.0019,6.6
+AI & LLMs,2017,0,0.0,6.6
+AI & LLMs,2018,4,0.0076,6.6
+AI & LLMs,2019,2,0.0039,6.6
+AI & LLMs,2020,3,0.0058,6.6
+AI & LLMs,2021,4,0.0077,6.6
+AI & LLMs,2022,4,0.0077,6.6
+AI & LLMs,2023,4,0.0077,6.6
+AI & LLMs,2024,8,0.015,6.6
+AI & LLMs,2025,23,0.0436,6.6
+AI & LLMs,2026,40,0.0739,6.6
+Demand systems & inelastic markets,2016,0,0.0,4.2
+Demand systems & inelastic markets,2017,1,0.002,4.2
+Demand systems & inelastic markets,2018,3,0.0057,4.2
+Demand systems & inelastic markets,2019,6,0.0117,4.2
+Demand systems & inelastic markets,2020,6,0.0116,4.2
+Demand systems & inelastic markets,2021,6,0.0115,4.2
+Demand systems & inelastic markets,2022,15,0.0288,4.2
+Demand systems & inelastic markets,2023,16,0.0307,4.2
+Demand systems & inelastic markets,2024,22,0.0413,4.2
+Demand systems & inelastic markets,2025,12,0.0228,4.2
+Demand systems & inelastic markets,2026,14,0.0259,4.2
+Labor & discrimination,2016,3,0.0058,3.85
+Labor & discrimination,2017,0,0.0,3.85
+Labor & discrimination,2018,2,0.0038,3.85
+Labor & discrimination,2019,5,0.0097,3.85
+Labor & discrimination,2020,5,0.0097,3.85
+Labor & discrimination,2021,9,0.0173,3.85
+Labor & discrimination,2022,21,0.0403,3.85
+Labor & discrimination,2023,15,0.0288,3.85
+Labor & discrimination,2024,14,0.0263,3.85
+Labor & discrimination,2025,14,0.0266,3.85
+Labor & discrimination,2026,15,0.0277,3.85
+Retail trading & market structure,2016,4,0.0078,2.34
+Retail trading & market structure,2017,2,0.004,2.34
+Retail trading & market structure,2018,6,0.0115,2.34
+Retail trading & market structure,2019,8,0.0156,2.34
+Retail trading & market structure,2020,6,0.0116,2.34
+Retail trading & market structure,2021,13,0.025,2.34
+Retail trading & market structure,2022,18,0.0345,2.34
+Retail trading & market structure,2023,11,0.0211,2.34
+Retail trading & market structure,2024,13,0.0244,2.34
+Retail trading & market structure,2025,14,0.0266,2.34
+Retail trading & market structure,2026,22,0.0407,2.34
+Monetary tightening & rate risk,2016,2,0.0039,3.77
+Monetary tightening & rate risk,2017,5,0.01,3.77
+Monetary tightening & rate risk,2018,5,0.0095,3.77
+Monetary tightening & rate risk,2019,2,0.0039,3.77
+Monetary tightening & rate risk,2020,3,0.0058,3.77
+Monetary tightening & rate risk,2021,5,0.0096,3.77
+Monetary tightening & rate risk,2022,4,0.0077,3.77
+Monetary tightening & rate risk,2023,10,0.0192,3.77
+Monetary tightening & rate risk,2024,23,0.0432,3.77
+Monetary tightening & rate risk,2025,11,0.0209,3.77
+Monetary tightening & rate risk,2026,23,0.0425,3.77
+ESG & stewardship,2016,1,0.0019,2.65
+ESG & stewardship,2017,3,0.006,2.65
+ESG & stewardship,2018,2,0.0038,2.65
+ESG & stewardship,2019,3,0.0058,2.65
+ESG & stewardship,2020,7,0.0135,2.65
+ESG & stewardship,2021,14,0.0269,2.65
+ESG & stewardship,2022,20,0.0384,2.65
+ESG & stewardship,2023,16,0.0307,2.65
+ESG & stewardship,2024,18,0.0338,2.65
+ESG & stewardship,2025,7,0.0133,2.65
+ESG & stewardship,2026,7,0.0129,2.65
+"Crypto, DeFi & stablecoins",2016,0,0.0,7.6
+"Crypto, DeFi & stablecoins",2017,0,0.0,7.6
+"Crypto, DeFi & stablecoins",2018,1,0.0019,7.6
+"Crypto, DeFi & stablecoins",2019,1,0.0019,7.6
+"Crypto, DeFi & stablecoins",2020,4,0.0077,7.6
+"Crypto, DeFi & stablecoins",2021,2,0.0038,7.6
+"Crypto, DeFi & stablecoins",2022,9,0.0173,7.6
+"Crypto, DeFi & stablecoins",2023,8,0.0154,7.6
+"Crypto, DeFi & stablecoins",2024,15,0.0281,7.6
+"Crypto, DeFi & stablecoins",2025,11,0.0209,7.6
+"Crypto, DeFi & stablecoins",2026,9,0.0166,7.6
+Private markets,2016,1,0.0019,1.87
+Private markets,2017,2,0.004,1.87
+Private markets,2018,1,0.0019,1.87
+Private markets,2019,3,0.0058,1.87
+Private markets,2020,0,0.0,1.87
+Private markets,2021,8,0.0154,1.87
+Private markets,2022,1,0.0019,1.87
+Private markets,2023,5,0.0096,1.87
+Private markets,2024,7,0.0131,1.87
+Private markets,2025,6,0.0114,1.87
+Private markets,2026,5,0.0092,1.87
+"Data, privacy & open banking",2016,0,0.0,6.43
+"Data, privacy & open banking",2017,0,0.0,6.43
+"Data, privacy & open banking",2018,0,0.0,6.43
+"Data, privacy & open banking",2019,0,0.0,6.43
+"Data, privacy & open banking",2020,1,0.0019,6.43
+"Data, privacy & open banking",2021,3,0.0058,6.43
+"Data, privacy & open banking",2022,2,0.0038,6.43
+"Data, privacy & open banking",2023,5,0.0096,6.43
+"Data, privacy & open banking",2024,4,0.0075,6.43
+"Data, privacy & open banking",2025,7,0.0133,6.43
+"Data, privacy & open banking",2026,4,0.0074,6.43

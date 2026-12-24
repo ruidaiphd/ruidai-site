@@ -1,0 +1,901 @@
+theme,conference,year,share,n
+Machine learning / AI,AFA,2015,0.016666666666666666,1
+Machine learning / AI,AFA,2016,0.0,0
+Machine learning / AI,AFA,2017,0.00423728813559322,1
+Machine learning / AI,AFA,2018,0.008130081300813009,2
+Machine learning / AI,AFA,2019,0.02553191489361702,6
+Machine learning / AI,AFA,2020,0.03347280334728033,8
+Machine learning / AI,AFA,2021,0.04149377593360996,10
+Machine learning / AI,AFA,2022,0.02857142857142857,7
+Machine learning / AI,AFA,2023,0.028925619834710745,7
+Machine learning / AI,AFA,2024,0.0205761316872428,5
+Machine learning / AI,AFA,2025,0.05063291139240506,12
+Machine learning / AI,AFA,2026,0.0995850622406639,24
+Machine learning / AI,AFA,2027,0.14559386973180077,38
+Machine learning / AI,All,2015,0.003401360544217687,1
+Machine learning / AI,All,2016,0.0019455252918287938,1
+Machine learning / AI,All,2017,0.012,6
+Machine learning / AI,All,2018,0.007633587786259542,4
+Machine learning / AI,All,2019,0.02729044834307992,14
+Machine learning / AI,All,2020,0.025096525096525095,13
+Machine learning / AI,All,2021,0.03461538461538462,18
+Machine learning / AI,All,2022,0.04030710172744722,21
+Machine learning / AI,All,2023,0.023032629558541268,12
+Machine learning / AI,All,2024,0.03564727954971857,19
+Machine learning / AI,All,2025,0.06261859582542695,33
+Machine learning / AI,All,2026,0.07578558225508318,41
+Machine learning / AI,All,2027,0.14559386973180077,38
+Machine learning / AI,SFS,2015,0.0,0
+Machine learning / AI,SFS,2016,0.008620689655172414,1
+Machine learning / AI,SFS,2017,0.025,3
+Machine learning / AI,SFS,2018,0.007462686567164179,1
+Machine learning / AI,SFS,2019,0.029850746268656716,4
+Machine learning / AI,SFS,2020,0.014814814814814815,2
+Machine learning / AI,SFS,2021,0.02962962962962963,4
+Machine learning / AI,SFS,2022,0.07575757575757576,10
+Machine learning / AI,SFS,2023,0.007352941176470588,1
+Machine learning / AI,SFS,2024,0.04225352112676056,6
+Machine learning / AI,SFS,2025,0.09285714285714286,13
+Machine learning / AI,SFS,2026,0.0625,9
+Machine learning / AI,WFA,2015,0.0,0
+Machine learning / AI,WFA,2016,0.0,0
+Machine learning / AI,WFA,2017,0.013888888888888888,2
+Machine learning / AI,WFA,2018,0.006944444444444444,1
+Machine learning / AI,WFA,2019,0.027777777777777776,4
+Machine learning / AI,WFA,2020,0.020833333333333332,3
+Machine learning / AI,WFA,2021,0.027777777777777776,4
+Machine learning / AI,WFA,2022,0.027777777777777776,4
+Machine learning / AI,WFA,2023,0.027972027972027972,4
+Machine learning / AI,WFA,2024,0.05405405405405406,8
+Machine learning / AI,WFA,2025,0.05333333333333334,8
+Machine learning / AI,WFA,2026,0.05128205128205128,8
+Generative AI / LLMs,AFA,2015,0.0,0
+Generative AI / LLMs,AFA,2016,0.0,0
+Generative AI / LLMs,AFA,2017,0.0,0
+Generative AI / LLMs,AFA,2018,0.0,0
+Generative AI / LLMs,AFA,2019,0.0,0
+Generative AI / LLMs,AFA,2020,0.0,0
+Generative AI / LLMs,AFA,2021,0.0,0
+Generative AI / LLMs,AFA,2022,0.0,0
+Generative AI / LLMs,AFA,2023,0.0,0
+Generative AI / LLMs,AFA,2024,0.00411522633744856,1
+Generative AI / LLMs,AFA,2025,0.02109704641350211,5
+Generative AI / LLMs,AFA,2026,0.06224066390041494,15
+Generative AI / LLMs,AFA,2027,0.07662835249042145,20
+Generative AI / LLMs,All,2015,0.0,0
+Generative AI / LLMs,All,2016,0.0,0
+Generative AI / LLMs,All,2017,0.0,0
+Generative AI / LLMs,All,2018,0.0,0
+Generative AI / LLMs,All,2019,0.0,0
+Generative AI / LLMs,All,2020,0.0,0
+Generative AI / LLMs,All,2021,0.0,0
+Generative AI / LLMs,All,2022,0.0,0
+Generative AI / LLMs,All,2023,0.0,0
+Generative AI / LLMs,All,2024,0.00375234521575985,2
+Generative AI / LLMs,All,2025,0.018975332068311195,10
+Generative AI / LLMs,All,2026,0.04990757855822551,27
+Generative AI / LLMs,All,2027,0.07662835249042145,20
+Generative AI / LLMs,SFS,2015,0.0,0
+Generative AI / LLMs,SFS,2016,0.0,0
+Generative AI / LLMs,SFS,2017,0.0,0
+Generative AI / LLMs,SFS,2018,0.0,0
+Generative AI / LLMs,SFS,2019,0.0,0
+Generative AI / LLMs,SFS,2020,0.0,0
+Generative AI / LLMs,SFS,2021,0.0,0
+Generative AI / LLMs,SFS,2022,0.0,0
+Generative AI / LLMs,SFS,2023,0.0,0
+Generative AI / LLMs,SFS,2024,0.0,0
+Generative AI / LLMs,SFS,2025,0.02142857142857143,3
+Generative AI / LLMs,SFS,2026,0.041666666666666664,6
+Generative AI / LLMs,WFA,2015,0.0,0
+Generative AI / LLMs,WFA,2016,0.0,0
+Generative AI / LLMs,WFA,2017,0.0,0
+Generative AI / LLMs,WFA,2018,0.0,0
+Generative AI / LLMs,WFA,2019,0.0,0
+Generative AI / LLMs,WFA,2020,0.0,0
+Generative AI / LLMs,WFA,2021,0.0,0
+Generative AI / LLMs,WFA,2022,0.0,0
+Generative AI / LLMs,WFA,2023,0.0,0
+Generative AI / LLMs,WFA,2024,0.006756756756756757,1
+Generative AI / LLMs,WFA,2025,0.013333333333333334,2
+Generative AI / LLMs,WFA,2026,0.038461538461538464,6
+Textual analysis,AFA,2015,0.0,0
+Textual analysis,AFA,2016,0.007874015748031496,2
+Textual analysis,AFA,2017,0.00847457627118644,2
+Textual analysis,AFA,2018,0.0040650406504065045,1
+Textual analysis,AFA,2019,0.0,0
+Textual analysis,AFA,2020,0.008368200836820083,2
+Textual analysis,AFA,2021,0.016597510373443983,4
+Textual analysis,AFA,2022,0.024489795918367346,6
+Textual analysis,AFA,2023,0.008264462809917356,2
+Textual analysis,AFA,2024,0.01646090534979424,4
+Textual analysis,AFA,2025,0.02109704641350211,5
+Textual analysis,AFA,2026,0.02074688796680498,5
+Textual analysis,AFA,2027,0.022988505747126436,6
+Textual analysis,All,2015,0.01020408163265306,3
+Textual analysis,All,2016,0.0038910505836575876,2
+Textual analysis,All,2017,0.006,3
+Textual analysis,All,2018,0.0019083969465648854,1
+Textual analysis,All,2019,0.005847953216374269,3
+Textual analysis,All,2020,0.009652509652509652,5
+Textual analysis,All,2021,0.019230769230769232,10
+Textual analysis,All,2022,0.013435700575815739,7
+Textual analysis,All,2023,0.009596928982725527,5
+Textual analysis,All,2024,0.01125703564727955,6
+Textual analysis,All,2025,0.013282732447817837,7
+Textual analysis,All,2026,0.022181146025878003,12
+Textual analysis,All,2027,0.022988505747126436,6
+Textual analysis,SFS,2015,0.011111111111111112,1
+Textual analysis,SFS,2016,0.0,0
+Textual analysis,SFS,2017,0.0,0
+Textual analysis,SFS,2018,0.0,0
+Textual analysis,SFS,2019,0.0,0
+Textual analysis,SFS,2020,0.007407407407407408,1
+Textual analysis,SFS,2021,0.037037037037037035,5
+Textual analysis,SFS,2022,0.0,0
+Textual analysis,SFS,2023,0.022058823529411766,3
+Textual analysis,SFS,2024,0.014084507042253521,2
+Textual analysis,SFS,2025,0.0,0
+Textual analysis,SFS,2026,0.020833333333333332,3
+Textual analysis,WFA,2015,0.013888888888888888,2
+Textual analysis,WFA,2016,0.0,0
+Textual analysis,WFA,2017,0.006944444444444444,1
+Textual analysis,WFA,2018,0.0,0
+Textual analysis,WFA,2019,0.020833333333333332,3
+Textual analysis,WFA,2020,0.013888888888888888,2
+Textual analysis,WFA,2021,0.006944444444444444,1
+Textual analysis,WFA,2022,0.006944444444444444,1
+Textual analysis,WFA,2023,0.0,0
+Textual analysis,WFA,2024,0.0,0
+Textual analysis,WFA,2025,0.013333333333333334,2
+Textual analysis,WFA,2026,0.02564102564102564,4
+Crypto / blockchain / DeFi,AFA,2015,0.0,0
+Crypto / blockchain / DeFi,AFA,2016,0.0,0
+Crypto / blockchain / DeFi,AFA,2017,0.0,0
+Crypto / blockchain / DeFi,AFA,2018,0.0,0
+Crypto / blockchain / DeFi,AFA,2019,0.00851063829787234,2
+Crypto / blockchain / DeFi,AFA,2020,0.016736401673640166,4
+Crypto / blockchain / DeFi,AFA,2021,0.0,0
+Crypto / blockchain / DeFi,AFA,2022,0.012244897959183673,3
+Crypto / blockchain / DeFi,AFA,2023,0.024793388429752067,6
+Crypto / blockchain / DeFi,AFA,2024,0.0205761316872428,5
+Crypto / blockchain / DeFi,AFA,2025,0.04219409282700422,10
+Crypto / blockchain / DeFi,AFA,2026,0.04979253112033195,12
+Crypto / blockchain / DeFi,AFA,2027,0.0421455938697318,11
+Crypto / blockchain / DeFi,All,2015,0.0,0
+Crypto / blockchain / DeFi,All,2016,0.0,0
+Crypto / blockchain / DeFi,All,2017,0.0,0
+Crypto / blockchain / DeFi,All,2018,0.007633587786259542,4
+Crypto / blockchain / DeFi,All,2019,0.011695906432748537,6
+Crypto / blockchain / DeFi,All,2020,0.021235521235521235,11
+Crypto / blockchain / DeFi,All,2021,0.0019230769230769232,1
+Crypto / blockchain / DeFi,All,2022,0.019193857965451054,10
+Crypto / blockchain / DeFi,All,2023,0.01727447216890595,9
+Crypto / blockchain / DeFi,All,2024,0.02626641651031895,14
+Crypto / blockchain / DeFi,All,2025,0.024667931688804556,13
+Crypto / blockchain / DeFi,All,2026,0.033271719038817,18
+Crypto / blockchain / DeFi,All,2027,0.0421455938697318,11
+Crypto / blockchain / DeFi,SFS,2015,0.0,0
+Crypto / blockchain / DeFi,SFS,2016,0.0,0
+Crypto / blockchain / DeFi,SFS,2017,0.0,0
+Crypto / blockchain / DeFi,SFS,2018,0.0,0
+Crypto / blockchain / DeFi,SFS,2019,0.022388059701492536,3
+Crypto / blockchain / DeFi,SFS,2020,0.007407407407407408,1
+Crypto / blockchain / DeFi,SFS,2021,0.0,0
+Crypto / blockchain / DeFi,SFS,2022,0.030303030303030304,4
+Crypto / blockchain / DeFi,SFS,2023,0.014705882352941176,2
+Crypto / blockchain / DeFi,SFS,2024,0.028169014084507043,4
+Crypto / blockchain / DeFi,SFS,2025,0.007142857142857143,1
+Crypto / blockchain / DeFi,SFS,2026,0.027777777777777776,4
+Crypto / blockchain / DeFi,WFA,2015,0.0,0
+Crypto / blockchain / DeFi,WFA,2016,0.0,0
+Crypto / blockchain / DeFi,WFA,2017,0.0,0
+Crypto / blockchain / DeFi,WFA,2018,0.027777777777777776,4
+Crypto / blockchain / DeFi,WFA,2019,0.006944444444444444,1
+Crypto / blockchain / DeFi,WFA,2020,0.041666666666666664,6
+Crypto / blockchain / DeFi,WFA,2021,0.006944444444444444,1
+Crypto / blockchain / DeFi,WFA,2022,0.020833333333333332,3
+Crypto / blockchain / DeFi,WFA,2023,0.006993006993006993,1
+Crypto / blockchain / DeFi,WFA,2024,0.033783783783783786,5
+Crypto / blockchain / DeFi,WFA,2025,0.013333333333333334,2
+Crypto / blockchain / DeFi,WFA,2026,0.01282051282051282,2
+Climate / carbon,AFA,2015,0.0,0
+Climate / carbon,AFA,2016,0.015748031496062992,4
+Climate / carbon,AFA,2017,0.00423728813559322,1
+Climate / carbon,AFA,2018,0.008130081300813009,2
+Climate / carbon,AFA,2019,0.00425531914893617,1
+Climate / carbon,AFA,2020,0.008368200836820083,2
+Climate / carbon,AFA,2021,0.04564315352697095,11
+Climate / carbon,AFA,2022,0.04081632653061224,10
+Climate / carbon,AFA,2023,0.0371900826446281,9
+Climate / carbon,AFA,2024,0.07818930041152264,19
+Climate / carbon,AFA,2025,0.06751054852320675,16
+Climate / carbon,AFA,2026,0.06224066390041494,15
+Climate / carbon,AFA,2027,0.07662835249042145,20
+Climate / carbon,All,2015,0.006802721088435374,2
+Climate / carbon,All,2016,0.009727626459143969,5
+Climate / carbon,All,2017,0.008,4
+Climate / carbon,All,2018,0.013358778625954198,7
+Climate / carbon,All,2019,0.009746588693957114,5
+Climate / carbon,All,2020,0.017374517374517374,9
+Climate / carbon,All,2021,0.04230769230769231,22
+Climate / carbon,All,2022,0.04798464491362764,25
+Climate / carbon,All,2023,0.053742802303262956,28
+Climate / carbon,All,2024,0.08630393996247655,46
+Climate / carbon,All,2025,0.06451612903225806,34
+Climate / carbon,All,2026,0.066543438077634,36
+Climate / carbon,All,2027,0.07662835249042145,20
+Climate / carbon,SFS,2015,0.011111111111111112,1
+Climate / carbon,SFS,2016,0.0,0
+Climate / carbon,SFS,2017,0.016666666666666666,2
+Climate / carbon,SFS,2018,0.014925373134328358,2
+Climate / carbon,SFS,2019,0.007462686567164179,1
+Climate / carbon,SFS,2020,0.022222222222222223,3
+Climate / carbon,SFS,2021,0.06666666666666667,9
+Climate / carbon,SFS,2022,0.06060606060606061,8
+Climate / carbon,SFS,2023,0.058823529411764705,8
+Climate / carbon,SFS,2024,0.1056338028169014,15
+Climate / carbon,SFS,2025,0.07142857142857142,10
+Climate / carbon,SFS,2026,0.08333333333333333,12
+Climate / carbon,WFA,2015,0.006944444444444444,1
+Climate / carbon,WFA,2016,0.006944444444444444,1
+Climate / carbon,WFA,2017,0.006944444444444444,1
+Climate / carbon,WFA,2018,0.020833333333333332,3
+Climate / carbon,WFA,2019,0.020833333333333332,3
+Climate / carbon,WFA,2020,0.027777777777777776,4
+Climate / carbon,WFA,2021,0.013888888888888888,2
+Climate / carbon,WFA,2022,0.04861111111111111,7
+Climate / carbon,WFA,2023,0.07692307692307693,11
+Climate / carbon,WFA,2024,0.08108108108108109,12
+Climate / carbon,WFA,2025,0.05333333333333334,8
+Climate / carbon,WFA,2026,0.057692307692307696,9
+ESG / sustainability,AFA,2015,0.016666666666666666,1
+ESG / sustainability,AFA,2016,0.015748031496062992,4
+ESG / sustainability,AFA,2017,0.025423728813559324,6
+ESG / sustainability,AFA,2018,0.012195121951219513,3
+ESG / sustainability,AFA,2019,0.02127659574468085,5
+ESG / sustainability,AFA,2020,0.0041841004184100415,1
+ESG / sustainability,AFA,2021,0.03734439834024896,9
+ESG / sustainability,AFA,2022,0.07755102040816327,19
+ESG / sustainability,AFA,2023,0.05371900826446281,13
+ESG / sustainability,AFA,2024,0.06172839506172839,15
+ESG / sustainability,AFA,2025,0.05063291139240506,12
+ESG / sustainability,AFA,2026,0.04149377593360996,10
+ESG / sustainability,AFA,2027,0.06130268199233716,16
+ESG / sustainability,All,2015,0.01020408163265306,3
+ESG / sustainability,All,2016,0.009727626459143969,5
+ESG / sustainability,All,2017,0.02,10
+ESG / sustainability,All,2018,0.015267175572519083,8
+ESG / sustainability,All,2019,0.015594541910331383,8
+ESG / sustainability,All,2020,0.013513513513513514,7
+ESG / sustainability,All,2021,0.032692307692307694,17
+ESG / sustainability,All,2022,0.05950095969289827,31
+ESG / sustainability,All,2023,0.05950095969289827,31
+ESG / sustainability,All,2024,0.06378986866791744,34
+ESG / sustainability,All,2025,0.04174573055028463,22
+ESG / sustainability,All,2026,0.033271719038817,18
+ESG / sustainability,All,2027,0.06130268199233716,16
+ESG / sustainability,SFS,2015,0.0,0
+ESG / sustainability,SFS,2016,0.0,0
+ESG / sustainability,SFS,2017,0.025,3
+ESG / sustainability,SFS,2018,0.007462686567164179,1
+ESG / sustainability,SFS,2019,0.014925373134328358,2
+ESG / sustainability,SFS,2020,0.022222222222222223,3
+ESG / sustainability,SFS,2021,0.044444444444444446,6
+ESG / sustainability,SFS,2022,0.030303030303030304,4
+ESG / sustainability,SFS,2023,0.07352941176470588,10
+ESG / sustainability,SFS,2024,0.07746478873239436,11
+ESG / sustainability,SFS,2025,0.03571428571428571,5
+ESG / sustainability,SFS,2026,0.020833333333333332,3
+ESG / sustainability,WFA,2015,0.013888888888888888,2
+ESG / sustainability,WFA,2016,0.006944444444444444,1
+ESG / sustainability,WFA,2017,0.006944444444444444,1
+ESG / sustainability,WFA,2018,0.027777777777777776,4
+ESG / sustainability,WFA,2019,0.006944444444444444,1
+ESG / sustainability,WFA,2020,0.020833333333333332,3
+ESG / sustainability,WFA,2021,0.013888888888888888,2
+ESG / sustainability,WFA,2022,0.05555555555555555,8
+ESG / sustainability,WFA,2023,0.055944055944055944,8
+ESG / sustainability,WFA,2024,0.05405405405405406,8
+ESG / sustainability,WFA,2025,0.03333333333333333,5
+ESG / sustainability,WFA,2026,0.03205128205128205,5
+COVID-19 / pandemic,AFA,2015,0.0,0
+COVID-19 / pandemic,AFA,2016,0.0,0
+COVID-19 / pandemic,AFA,2017,0.0,0
+COVID-19 / pandemic,AFA,2018,0.0,0
+COVID-19 / pandemic,AFA,2019,0.00425531914893617,1
+COVID-19 / pandemic,AFA,2020,0.008368200836820083,2
+COVID-19 / pandemic,AFA,2021,0.04979253112033195,12
+COVID-19 / pandemic,AFA,2022,0.08979591836734693,22
+COVID-19 / pandemic,AFA,2023,0.06198347107438017,15
+COVID-19 / pandemic,AFA,2024,0.012345679012345678,3
+COVID-19 / pandemic,AFA,2025,0.016877637130801686,4
+COVID-19 / pandemic,AFA,2026,0.024896265560165973,6
+COVID-19 / pandemic,AFA,2027,0.019157088122605363,5
+COVID-19 / pandemic,All,2015,0.0,0
+COVID-19 / pandemic,All,2016,0.0,0
+COVID-19 / pandemic,All,2017,0.002,1
+COVID-19 / pandemic,All,2018,0.0,0
+COVID-19 / pandemic,All,2019,0.003898635477582846,2
+COVID-19 / pandemic,All,2020,0.005791505791505791,3
+COVID-19 / pandemic,All,2021,0.07307692307692308,38
+COVID-19 / pandemic,All,2022,0.0710172744721689,37
+COVID-19 / pandemic,All,2023,0.046065259117082535,24
+COVID-19 / pandemic,All,2024,0.013133208255159476,7
+COVID-19 / pandemic,All,2025,0.018975332068311195,10
+COVID-19 / pandemic,All,2026,0.024029574861367836,13
+COVID-19 / pandemic,All,2027,0.019157088122605363,5
+COVID-19 / pandemic,SFS,2015,0.0,0
+COVID-19 / pandemic,SFS,2016,0.0,0
+COVID-19 / pandemic,SFS,2017,0.0,0
+COVID-19 / pandemic,SFS,2018,0.0,0
+COVID-19 / pandemic,SFS,2019,0.0,0
+COVID-19 / pandemic,SFS,2020,0.007407407407407408,1
+COVID-19 / pandemic,SFS,2021,0.08148148148148149,11
+COVID-19 / pandemic,SFS,2022,0.05303030303030303,7
+COVID-19 / pandemic,SFS,2023,0.03676470588235294,5
+COVID-19 / pandemic,SFS,2024,0.014084507042253521,2
+COVID-19 / pandemic,SFS,2025,0.02857142857142857,4
+COVID-19 / pandemic,SFS,2026,0.027777777777777776,4
+COVID-19 / pandemic,WFA,2015,0.0,0
+COVID-19 / pandemic,WFA,2016,0.0,0
+COVID-19 / pandemic,WFA,2017,0.006944444444444444,1
+COVID-19 / pandemic,WFA,2018,0.0,0
+COVID-19 / pandemic,WFA,2019,0.006944444444444444,1
+COVID-19 / pandemic,WFA,2020,0.0,0
+COVID-19 / pandemic,WFA,2021,0.10416666666666667,15
+COVID-19 / pandemic,WFA,2022,0.05555555555555555,8
+COVID-19 / pandemic,WFA,2023,0.027972027972027972,4
+COVID-19 / pandemic,WFA,2024,0.013513513513513514,2
+COVID-19 / pandemic,WFA,2025,0.013333333333333334,2
+COVID-19 / pandemic,WFA,2026,0.019230769230769232,3
+FinTech / digital platforms,AFA,2015,0.0,0
+FinTech / digital platforms,AFA,2016,0.0,0
+FinTech / digital platforms,AFA,2017,0.0,0
+FinTech / digital platforms,AFA,2018,0.0,0
+FinTech / digital platforms,AFA,2019,0.02127659574468085,5
+FinTech / digital platforms,AFA,2020,0.02510460251046025,6
+FinTech / digital platforms,AFA,2021,0.029045643153526972,7
+FinTech / digital platforms,AFA,2022,0.0163265306122449,4
+FinTech / digital platforms,AFA,2023,0.028925619834710745,7
+FinTech / digital platforms,AFA,2024,0.02880658436213992,7
+FinTech / digital platforms,AFA,2025,0.0379746835443038,9
+FinTech / digital platforms,AFA,2026,0.016597510373443983,4
+FinTech / digital platforms,AFA,2027,0.019157088122605363,5
+FinTech / digital platforms,All,2015,0.0,0
+FinTech / digital platforms,All,2016,0.0,0
+FinTech / digital platforms,All,2017,0.0,0
+FinTech / digital platforms,All,2018,0.011450381679389313,6
+FinTech / digital platforms,All,2019,0.01949317738791423,10
+FinTech / digital platforms,All,2020,0.019305019305019305,10
+FinTech / digital platforms,All,2021,0.03076923076923077,16
+FinTech / digital platforms,All,2022,0.030710172744721688,16
+FinTech / digital platforms,All,2023,0.02111324376199616,11
+FinTech / digital platforms,All,2024,0.03377110694183865,18
+FinTech / digital platforms,All,2025,0.026565464895635674,14
+FinTech / digital platforms,All,2026,0.014787430683918669,8
+FinTech / digital platforms,All,2027,0.019157088122605363,5
+FinTech / digital platforms,SFS,2015,0.0,0
+FinTech / digital platforms,SFS,2016,0.0,0
+FinTech / digital platforms,SFS,2017,0.0,0
+FinTech / digital platforms,SFS,2018,0.014925373134328358,2
+FinTech / digital platforms,SFS,2019,0.014925373134328358,2
+FinTech / digital platforms,SFS,2020,0.014814814814814815,2
+FinTech / digital platforms,SFS,2021,0.02962962962962963,4
+FinTech / digital platforms,SFS,2022,0.05303030303030303,7
+FinTech / digital platforms,SFS,2023,0.022058823529411766,3
+FinTech / digital platforms,SFS,2024,0.04225352112676056,6
+FinTech / digital platforms,SFS,2025,0.02142857142857143,3
+FinTech / digital platforms,SFS,2026,0.006944444444444444,1
+FinTech / digital platforms,WFA,2015,0.0,0
+FinTech / digital platforms,WFA,2016,0.0,0
+FinTech / digital platforms,WFA,2017,0.0,0
+FinTech / digital platforms,WFA,2018,0.027777777777777776,4
+FinTech / digital platforms,WFA,2019,0.020833333333333332,3
+FinTech / digital platforms,WFA,2020,0.013888888888888888,2
+FinTech / digital platforms,WFA,2021,0.034722222222222224,5
+FinTech / digital platforms,WFA,2022,0.034722222222222224,5
+FinTech / digital platforms,WFA,2023,0.006993006993006993,1
+FinTech / digital platforms,WFA,2024,0.033783783783783786,5
+FinTech / digital platforms,WFA,2025,0.013333333333333334,2
+FinTech / digital platforms,WFA,2026,0.019230769230769232,3
+Gender / diversity,AFA,2015,0.016666666666666666,1
+Gender / diversity,AFA,2016,0.04330708661417323,11
+Gender / diversity,AFA,2017,0.038135593220338986,9
+Gender / diversity,AFA,2018,0.04878048780487805,12
+Gender / diversity,AFA,2019,0.03404255319148936,8
+Gender / diversity,AFA,2020,0.04184100418410042,10
+Gender / diversity,AFA,2021,0.04979253112033195,12
+Gender / diversity,AFA,2022,0.08571428571428572,21
+Gender / diversity,AFA,2023,0.07024793388429752,17
+Gender / diversity,AFA,2024,0.04938271604938271,12
+Gender / diversity,AFA,2025,0.0759493670886076,18
+Gender / diversity,AFA,2026,0.08713692946058091,21
+Gender / diversity,AFA,2027,0.06896551724137931,18
+Gender / diversity,All,2015,0.017006802721088437,5
+Gender / diversity,All,2016,0.0311284046692607,16
+Gender / diversity,All,2017,0.028,14
+Gender / diversity,All,2018,0.05152671755725191,27
+Gender / diversity,All,2019,0.03313840155945419,17
+Gender / diversity,All,2020,0.03667953667953668,19
+Gender / diversity,All,2021,0.05576923076923077,29
+Gender / diversity,All,2022,0.06333973128598848,33
+Gender / diversity,All,2023,0.05182341650671785,27
+Gender / diversity,All,2024,0.05065666041275797,27
+Gender / diversity,All,2025,0.056925996204933584,30
+Gender / diversity,All,2026,0.07208872458410351,39
+Gender / diversity,All,2027,0.06896551724137931,18
+Gender / diversity,SFS,2015,0.0,0
+Gender / diversity,SFS,2016,0.017241379310344827,2
+Gender / diversity,SFS,2017,0.016666666666666666,2
+Gender / diversity,SFS,2018,0.06716417910447761,9
+Gender / diversity,SFS,2019,0.029850746268656716,4
+Gender / diversity,SFS,2020,0.022222222222222223,3
+Gender / diversity,SFS,2021,0.05925925925925926,8
+Gender / diversity,SFS,2022,0.045454545454545456,6
+Gender / diversity,SFS,2023,0.04411764705882353,6
+Gender / diversity,SFS,2024,0.07042253521126761,10
+Gender / diversity,SFS,2025,0.02857142857142857,4
+Gender / diversity,SFS,2026,0.041666666666666664,6
+Gender / diversity,WFA,2015,0.027777777777777776,4
+Gender / diversity,WFA,2016,0.020833333333333332,3
+Gender / diversity,WFA,2017,0.020833333333333332,3
+Gender / diversity,WFA,2018,0.041666666666666664,6
+Gender / diversity,WFA,2019,0.034722222222222224,5
+Gender / diversity,WFA,2020,0.041666666666666664,6
+Gender / diversity,WFA,2021,0.0625,9
+Gender / diversity,WFA,2022,0.041666666666666664,6
+Gender / diversity,WFA,2023,0.027972027972027972,4
+Gender / diversity,WFA,2024,0.033783783783783786,5
+Gender / diversity,WFA,2025,0.05333333333333334,8
+Gender / diversity,WFA,2026,0.07692307692307693,12
+Inequality / households' wealth,AFA,2015,0.016666666666666666,1
+Inequality / households' wealth,AFA,2016,0.007874015748031496,2
+Inequality / households' wealth,AFA,2017,0.012711864406779662,3
+Inequality / households' wealth,AFA,2018,0.012195121951219513,3
+Inequality / households' wealth,AFA,2019,0.01276595744680851,3
+Inequality / households' wealth,AFA,2020,0.012552301255230125,3
+Inequality / households' wealth,AFA,2021,0.012448132780082987,3
+Inequality / households' wealth,AFA,2022,0.02040816326530612,5
+Inequality / households' wealth,AFA,2023,0.01652892561983471,4
+Inequality / households' wealth,AFA,2024,0.0205761316872428,5
+Inequality / households' wealth,AFA,2025,0.02531645569620253,6
+Inequality / households' wealth,AFA,2026,0.012448132780082987,3
+Inequality / households' wealth,AFA,2027,0.022988505747126436,6
+Inequality / households' wealth,All,2015,0.006802721088435374,2
+Inequality / households' wealth,All,2016,0.009727626459143969,5
+Inequality / households' wealth,All,2017,0.018,9
+Inequality / households' wealth,All,2018,0.013358778625954198,7
+Inequality / households' wealth,All,2019,0.017543859649122806,9
+Inequality / households' wealth,All,2020,0.015444015444015444,8
+Inequality / households' wealth,All,2021,0.019230769230769232,10
+Inequality / households' wealth,All,2022,0.015355086372360844,8
+Inequality / households' wealth,All,2023,0.028790786948176585,15
+Inequality / households' wealth,All,2024,0.024390243902439025,13
+Inequality / households' wealth,All,2025,0.030360531309297913,16
+Inequality / households' wealth,All,2026,0.018484288354898338,10
+Inequality / households' wealth,All,2027,0.022988505747126436,6
+Inequality / households' wealth,SFS,2015,0.0,0
+Inequality / households' wealth,SFS,2016,0.0,0
+Inequality / households' wealth,SFS,2017,0.016666666666666666,2
+Inequality / households' wealth,SFS,2018,0.014925373134328358,2
+Inequality / households' wealth,SFS,2019,0.014925373134328358,2
+Inequality / households' wealth,SFS,2020,0.007407407407407408,1
+Inequality / households' wealth,SFS,2021,0.022222222222222223,3
+Inequality / households' wealth,SFS,2022,0.015151515151515152,2
+Inequality / households' wealth,SFS,2023,0.029411764705882353,4
+Inequality / households' wealth,SFS,2024,0.02112676056338028,3
+Inequality / households' wealth,SFS,2025,0.04285714285714286,6
+Inequality / households' wealth,SFS,2026,0.013888888888888888,2
+Inequality / households' wealth,WFA,2015,0.006944444444444444,1
+Inequality / households' wealth,WFA,2016,0.020833333333333332,3
+Inequality / households' wealth,WFA,2017,0.027777777777777776,4
+Inequality / households' wealth,WFA,2018,0.013888888888888888,2
+Inequality / households' wealth,WFA,2019,0.027777777777777776,4
+Inequality / households' wealth,WFA,2020,0.027777777777777776,4
+Inequality / households' wealth,WFA,2021,0.027777777777777776,4
+Inequality / households' wealth,WFA,2022,0.006944444444444444,1
+Inequality / households' wealth,WFA,2023,0.04895104895104895,7
+Inequality / households' wealth,WFA,2024,0.033783783783783786,5
+Inequality / households' wealth,WFA,2025,0.02666666666666667,4
+Inequality / households' wealth,WFA,2026,0.03205128205128205,5
+China,AFA,2015,0.05,3
+China,AFA,2016,0.027559055118110236,7
+China,AFA,2017,0.038135593220338986,9
+China,AFA,2018,0.052845528455284556,13
+China,AFA,2019,0.06382978723404255,15
+China,AFA,2020,0.0502092050209205,12
+China,AFA,2021,0.016597510373443983,4
+China,AFA,2022,0.02857142857142857,7
+China,AFA,2023,0.012396694214876033,3
+China,AFA,2024,0.02880658436213992,7
+China,AFA,2025,0.0379746835443038,9
+China,AFA,2026,0.024896265560165973,6
+China,AFA,2027,0.03065134099616858,8
+China,All,2015,0.030612244897959183,9
+China,All,2016,0.0311284046692607,16
+China,All,2017,0.042,21
+China,All,2018,0.05343511450381679,28
+China,All,2019,0.06042884990253411,31
+China,All,2020,0.03474903474903475,18
+China,All,2021,0.028846153846153848,15
+China,All,2022,0.02111324376199616,11
+China,All,2023,0.019193857965451054,10
+China,All,2024,0.0225140712945591,12
+China,All,2025,0.024667931688804556,13
+China,All,2026,0.027726432532347505,15
+China,All,2027,0.03065134099616858,8
+China,SFS,2015,0.03333333333333333,3
+China,SFS,2016,0.02586206896551724,3
+China,SFS,2017,0.041666666666666664,5
+China,SFS,2018,0.06716417910447761,9
+China,SFS,2019,0.05970149253731343,8
+China,SFS,2020,0.02962962962962963,4
+China,SFS,2021,0.044444444444444446,6
+China,SFS,2022,0.015151515151515152,2
+China,SFS,2023,0.022058823529411766,3
+China,SFS,2024,0.014084507042253521,2
+China,SFS,2025,0.014285714285714285,2
+China,SFS,2026,0.027777777777777776,4
+China,WFA,2015,0.020833333333333332,3
+China,WFA,2016,0.041666666666666664,6
+China,WFA,2017,0.04861111111111111,7
+China,WFA,2018,0.041666666666666664,6
+China,WFA,2019,0.05555555555555555,8
+China,WFA,2020,0.013888888888888888,2
+China,WFA,2021,0.034722222222222224,5
+China,WFA,2022,0.013888888888888888,2
+China,WFA,2023,0.027972027972027972,4
+China,WFA,2024,0.02027027027027027,3
+China,WFA,2025,0.013333333333333334,2
+China,WFA,2026,0.03205128205128205,5
+Private markets (PE / VC / private credit),AFA,2015,0.08333333333333333,5
+Private markets (PE / VC / private credit),AFA,2016,0.031496062992125984,8
+Private markets (PE / VC / private credit),AFA,2017,0.0423728813559322,10
+Private markets (PE / VC / private credit),AFA,2018,0.04878048780487805,12
+Private markets (PE / VC / private credit),AFA,2019,0.02127659574468085,5
+Private markets (PE / VC / private credit),AFA,2020,0.012552301255230125,3
+Private markets (PE / VC / private credit),AFA,2021,0.04149377593360996,10
+Private markets (PE / VC / private credit),AFA,2022,0.0326530612244898,8
+Private markets (PE / VC / private credit),AFA,2023,0.03305785123966942,8
+Private markets (PE / VC / private credit),AFA,2024,0.024691358024691357,6
+Private markets (PE / VC / private credit),AFA,2025,0.029535864978902954,7
+Private markets (PE / VC / private credit),AFA,2026,0.03734439834024896,9
+Private markets (PE / VC / private credit),AFA,2027,0.08045977011494253,21
+Private markets (PE / VC / private credit),All,2015,0.05442176870748299,16
+Private markets (PE / VC / private credit),All,2016,0.033073929961089495,17
+Private markets (PE / VC / private credit),All,2017,0.038,19
+Private markets (PE / VC / private credit),All,2018,0.04198473282442748,22
+Private markets (PE / VC / private credit),All,2019,0.04483430799220273,23
+Private markets (PE / VC / private credit),All,2020,0.015444015444015444,8
+Private markets (PE / VC / private credit),All,2021,0.04230769230769231,22
+Private markets (PE / VC / private credit),All,2022,0.028790786948176585,15
+Private markets (PE / VC / private credit),All,2023,0.036468330134357005,19
+Private markets (PE / VC / private credit),All,2024,0.03377110694183865,18
+Private markets (PE / VC / private credit),All,2025,0.051233396584440226,27
+Private markets (PE / VC / private credit),All,2026,0.053604436229205174,29
+Private markets (PE / VC / private credit),All,2027,0.08045977011494253,21
+Private markets (PE / VC / private credit),SFS,2015,0.05555555555555555,5
+Private markets (PE / VC / private credit),SFS,2016,0.02586206896551724,3
+Private markets (PE / VC / private credit),SFS,2017,0.03333333333333333,4
+Private markets (PE / VC / private credit),SFS,2018,0.04477611940298507,6
+Private markets (PE / VC / private credit),SFS,2019,0.03731343283582089,5
+Private markets (PE / VC / private credit),SFS,2020,0.007407407407407408,1
+Private markets (PE / VC / private credit),SFS,2021,0.05185185185185185,7
+Private markets (PE / VC / private credit),SFS,2022,0.030303030303030304,4
+Private markets (PE / VC / private credit),SFS,2023,0.04411764705882353,6
+Private markets (PE / VC / private credit),SFS,2024,0.04929577464788732,7
+Private markets (PE / VC / private credit),SFS,2025,0.09285714285714286,13
+Private markets (PE / VC / private credit),SFS,2026,0.06944444444444445,10
+Private markets (PE / VC / private credit),WFA,2015,0.041666666666666664,6
+Private markets (PE / VC / private credit),WFA,2016,0.041666666666666664,6
+Private markets (PE / VC / private credit),WFA,2017,0.034722222222222224,5
+Private markets (PE / VC / private credit),WFA,2018,0.027777777777777776,4
+Private markets (PE / VC / private credit),WFA,2019,0.09027777777777778,13
+Private markets (PE / VC / private credit),WFA,2020,0.027777777777777776,4
+Private markets (PE / VC / private credit),WFA,2021,0.034722222222222224,5
+Private markets (PE / VC / private credit),WFA,2022,0.020833333333333332,3
+Private markets (PE / VC / private credit),WFA,2023,0.03496503496503497,5
+Private markets (PE / VC / private credit),WFA,2024,0.033783783783783786,5
+Private markets (PE / VC / private credit),WFA,2025,0.04666666666666667,7
+Private markets (PE / VC / private credit),WFA,2026,0.0641025641025641,10
+Nonbanks / shadow banking,AFA,2015,0.016666666666666666,1
+Nonbanks / shadow banking,AFA,2016,0.007874015748031496,2
+Nonbanks / shadow banking,AFA,2017,0.01694915254237288,4
+Nonbanks / shadow banking,AFA,2018,0.016260162601626018,4
+Nonbanks / shadow banking,AFA,2019,0.01702127659574468,4
+Nonbanks / shadow banking,AFA,2020,0.016736401673640166,4
+Nonbanks / shadow banking,AFA,2021,0.012448132780082987,3
+Nonbanks / shadow banking,AFA,2022,0.0326530612244898,8
+Nonbanks / shadow banking,AFA,2023,0.02066115702479339,5
+Nonbanks / shadow banking,AFA,2024,0.02880658436213992,7
+Nonbanks / shadow banking,AFA,2025,0.02531645569620253,6
+Nonbanks / shadow banking,AFA,2026,0.029045643153526972,7
+Nonbanks / shadow banking,AFA,2027,0.01532567049808429,4
+Nonbanks / shadow banking,All,2015,0.023809523809523808,7
+Nonbanks / shadow banking,All,2016,0.005836575875486381,3
+Nonbanks / shadow banking,All,2017,0.01,5
+Nonbanks / shadow banking,All,2018,0.013358778625954198,7
+Nonbanks / shadow banking,All,2019,0.01949317738791423,10
+Nonbanks / shadow banking,All,2020,0.015444015444015444,8
+Nonbanks / shadow banking,All,2021,0.021153846153846155,11
+Nonbanks / shadow banking,All,2022,0.026871401151631478,14
+Nonbanks / shadow banking,All,2023,0.013435700575815739,7
+Nonbanks / shadow banking,All,2024,0.028142589118198873,15
+Nonbanks / shadow banking,All,2025,0.03225806451612903,17
+Nonbanks / shadow banking,All,2026,0.018484288354898338,10
+Nonbanks / shadow banking,All,2027,0.01532567049808429,4
+Nonbanks / shadow banking,SFS,2015,0.011111111111111112,1
+Nonbanks / shadow banking,SFS,2016,0.0,0
+Nonbanks / shadow banking,SFS,2017,0.0,0
+Nonbanks / shadow banking,SFS,2018,0.014925373134328358,2
+Nonbanks / shadow banking,SFS,2019,0.014925373134328358,2
+Nonbanks / shadow banking,SFS,2020,0.0,0
+Nonbanks / shadow banking,SFS,2021,0.022222222222222223,3
+Nonbanks / shadow banking,SFS,2022,0.030303030303030304,4
+Nonbanks / shadow banking,SFS,2023,0.007352941176470588,1
+Nonbanks / shadow banking,SFS,2024,0.014084507042253521,2
+Nonbanks / shadow banking,SFS,2025,0.05,7
+Nonbanks / shadow banking,SFS,2026,0.006944444444444444,1
+Nonbanks / shadow banking,WFA,2015,0.034722222222222224,5
+Nonbanks / shadow banking,WFA,2016,0.006944444444444444,1
+Nonbanks / shadow banking,WFA,2017,0.006944444444444444,1
+Nonbanks / shadow banking,WFA,2018,0.006944444444444444,1
+Nonbanks / shadow banking,WFA,2019,0.027777777777777776,4
+Nonbanks / shadow banking,WFA,2020,0.027777777777777776,4
+Nonbanks / shadow banking,WFA,2021,0.034722222222222224,5
+Nonbanks / shadow banking,WFA,2022,0.013888888888888888,2
+Nonbanks / shadow banking,WFA,2023,0.006993006993006993,1
+Nonbanks / shadow banking,WFA,2024,0.04054054054054054,6
+Nonbanks / shadow banking,WFA,2025,0.02666666666666667,4
+Nonbanks / shadow banking,WFA,2026,0.01282051282051282,2
+Inflation,AFA,2015,0.016666666666666666,1
+Inflation,AFA,2016,0.011811023622047244,3
+Inflation,AFA,2017,0.01694915254237288,4
+Inflation,AFA,2018,0.012195121951219513,3
+Inflation,AFA,2019,0.01702127659574468,4
+Inflation,AFA,2020,0.0,0
+Inflation,AFA,2021,0.029045643153526972,7
+Inflation,AFA,2022,0.004081632653061225,1
+Inflation,AFA,2023,0.012396694214876033,3
+Inflation,AFA,2024,0.0205761316872428,5
+Inflation,AFA,2025,0.016877637130801686,4
+Inflation,AFA,2026,0.03319502074688797,8
+Inflation,AFA,2027,0.03065134099616858,8
+Inflation,All,2015,0.027210884353741496,8
+Inflation,All,2016,0.021400778210116732,11
+Inflation,All,2017,0.02,10
+Inflation,All,2018,0.011450381679389313,6
+Inflation,All,2019,0.01364522417153996,7
+Inflation,All,2020,0.011583011583011582,6
+Inflation,All,2021,0.025,13
+Inflation,All,2022,0.007677543186180422,4
+Inflation,All,2023,0.02111324376199616,11
+Inflation,All,2024,0.02626641651031895,14
+Inflation,All,2025,0.009487666034155597,5
+Inflation,All,2026,0.03512014787430684,19
+Inflation,All,2027,0.03065134099616858,8
+Inflation,SFS,2015,0.022222222222222223,2
+Inflation,SFS,2016,0.034482758620689655,4
+Inflation,SFS,2017,0.016666666666666666,2
+Inflation,SFS,2018,0.007462686567164179,1
+Inflation,SFS,2019,0.014925373134328358,2
+Inflation,SFS,2020,0.014814814814814815,2
+Inflation,SFS,2021,0.022222222222222223,3
+Inflation,SFS,2022,0.0,0
+Inflation,SFS,2023,0.029411764705882353,4
+Inflation,SFS,2024,0.035211267605633804,5
+Inflation,SFS,2025,0.0,0
+Inflation,SFS,2026,0.04861111111111111,7
+Inflation,WFA,2015,0.034722222222222224,5
+Inflation,WFA,2016,0.027777777777777776,4
+Inflation,WFA,2017,0.027777777777777776,4
+Inflation,WFA,2018,0.013888888888888888,2
+Inflation,WFA,2019,0.006944444444444444,1
+Inflation,WFA,2020,0.027777777777777776,4
+Inflation,WFA,2021,0.020833333333333332,3
+Inflation,WFA,2022,0.020833333333333332,3
+Inflation,WFA,2023,0.027972027972027972,4
+Inflation,WFA,2024,0.02702702702702703,4
+Inflation,WFA,2025,0.006666666666666667,1
+Inflation,WFA,2026,0.02564102564102564,4
+Monetary policy / central banks,AFA,2015,0.08333333333333333,5
+Monetary policy / central banks,AFA,2016,0.08267716535433071,21
+Monetary policy / central banks,AFA,2017,0.1228813559322034,29
+Monetary policy / central banks,AFA,2018,0.1016260162601626,25
+Monetary policy / central banks,AFA,2019,0.07659574468085106,18
+Monetary policy / central banks,AFA,2020,0.06694560669456066,16
+Monetary policy / central banks,AFA,2021,0.03734439834024896,9
+Monetary policy / central banks,AFA,2022,0.07346938775510205,18
+Monetary policy / central banks,AFA,2023,0.06198347107438017,15
+Monetary policy / central banks,AFA,2024,0.07818930041152264,19
+Monetary policy / central banks,AFA,2025,0.06751054852320675,16
+Monetary policy / central banks,AFA,2026,0.08713692946058091,21
+Monetary policy / central banks,AFA,2027,0.04980842911877394,13
+Monetary policy / central banks,All,2015,0.09523809523809523,28
+Monetary policy / central banks,All,2016,0.10116731517509728,52
+Monetary policy / central banks,All,2017,0.134,67
+Monetary policy / central banks,All,2018,0.07251908396946564,38
+Monetary policy / central banks,All,2019,0.08187134502923976,42
+Monetary policy / central banks,All,2020,0.07722007722007722,40
+Monetary policy / central banks,All,2021,0.06923076923076923,36
+Monetary policy / central banks,All,2022,0.08637236084452975,45
+Monetary policy / central banks,All,2023,0.0671785028790787,35
+Monetary policy / central banks,All,2024,0.1200750469043152,64
+Monetary policy / central banks,All,2025,0.1062618595825427,56
+Monetary policy / central banks,All,2026,0.10536044362292052,57
+Monetary policy / central banks,All,2027,0.04980842911877394,13
+Monetary policy / central banks,SFS,2015,0.1,9
+Monetary policy / central banks,SFS,2016,0.1206896551724138,14
+Monetary policy / central banks,SFS,2017,0.11666666666666667,14
+Monetary policy / central banks,SFS,2018,0.04477611940298507,6
+Monetary policy / central banks,SFS,2019,0.1044776119402985,14
+Monetary policy / central banks,SFS,2020,0.08888888888888889,12
+Monetary policy / central banks,SFS,2021,0.07407407407407407,10
+Monetary policy / central banks,SFS,2022,0.09848484848484848,13
+Monetary policy / central banks,SFS,2023,0.08088235294117647,11
+Monetary policy / central banks,SFS,2024,0.13380281690140844,19
+Monetary policy / central banks,SFS,2025,0.14285714285714285,20
+Monetary policy / central banks,SFS,2026,0.1111111111111111,16
+Monetary policy / central banks,WFA,2015,0.09722222222222222,14
+Monetary policy / central banks,WFA,2016,0.11805555555555555,17
+Monetary policy / central banks,WFA,2017,0.16666666666666666,24
+Monetary policy / central banks,WFA,2018,0.04861111111111111,7
+Monetary policy / central banks,WFA,2019,0.06944444444444445,10
+Monetary policy / central banks,WFA,2020,0.08333333333333333,12
+Monetary policy / central banks,WFA,2021,0.11805555555555555,17
+Monetary policy / central banks,WFA,2022,0.09722222222222222,14
+Monetary policy / central banks,WFA,2023,0.06293706293706294,9
+Monetary policy / central banks,WFA,2024,0.17567567567567569,26
+Monetary policy / central banks,WFA,2025,0.13333333333333333,20
+Monetary policy / central banks,WFA,2026,0.1282051282051282,20
+Survey & experiments,AFA,2015,0.03333333333333333,2
+Survey & experiments,AFA,2016,0.06692913385826772,17
+Survey & experiments,AFA,2017,0.046610169491525424,11
+Survey & experiments,AFA,2018,0.07317073170731707,18
+Survey & experiments,AFA,2019,0.05106382978723404,12
+Survey & experiments,AFA,2020,0.06694560669456066,16
+Survey & experiments,AFA,2021,0.04979253112033195,12
+Survey & experiments,AFA,2022,0.044897959183673466,11
+Survey & experiments,AFA,2023,0.03305785123966942,8
+Survey & experiments,AFA,2024,0.05761316872427984,14
+Survey & experiments,AFA,2025,0.10548523206751055,25
+Survey & experiments,AFA,2026,0.07883817427385892,19
+Survey & experiments,AFA,2027,0.08812260536398467,23
+Survey & experiments,All,2015,0.047619047619047616,14
+Survey & experiments,All,2016,0.058365758754863814,30
+Survey & experiments,All,2017,0.052,26
+Survey & experiments,All,2018,0.07442748091603053,39
+Survey & experiments,All,2019,0.05263157894736842,27
+Survey & experiments,All,2020,0.059845559845559844,31
+Survey & experiments,All,2021,0.051923076923076926,27
+Survey & experiments,All,2022,0.0671785028790787,35
+Survey & experiments,All,2023,0.04798464491362764,25
+Survey & experiments,All,2024,0.0600375234521576,32
+Survey & experiments,All,2025,0.07969639468690702,42
+Survey & experiments,All,2026,0.08872458410351201,48
+Survey & experiments,All,2027,0.08812260536398467,23
+Survey & experiments,SFS,2015,0.07777777777777778,7
+Survey & experiments,SFS,2016,0.04310344827586207,5
+Survey & experiments,SFS,2017,0.06666666666666667,8
+Survey & experiments,SFS,2018,0.07462686567164178,10
+Survey & experiments,SFS,2019,0.04477611940298507,6
+Survey & experiments,SFS,2020,0.05185185185185185,7
+Survey & experiments,SFS,2021,0.05925925925925926,8
+Survey & experiments,SFS,2022,0.07575757575757576,10
+Survey & experiments,SFS,2023,0.04411764705882353,6
+Survey & experiments,SFS,2024,0.056338028169014086,8
+Survey & experiments,SFS,2025,0.04285714285714286,6
+Survey & experiments,SFS,2026,0.09722222222222222,14
+Survey & experiments,WFA,2015,0.034722222222222224,5
+Survey & experiments,WFA,2016,0.05555555555555555,8
+Survey & experiments,WFA,2017,0.04861111111111111,7
+Survey & experiments,WFA,2018,0.0763888888888889,11
+Survey & experiments,WFA,2019,0.0625,9
+Survey & experiments,WFA,2020,0.05555555555555555,8
+Survey & experiments,WFA,2021,0.04861111111111111,7
+Survey & experiments,WFA,2022,0.09722222222222222,14
+Survey & experiments,WFA,2023,0.07692307692307693,11
+Survey & experiments,WFA,2024,0.06756756756756757,10
+Survey & experiments,WFA,2025,0.07333333333333333,11
+Survey & experiments,WFA,2026,0.09615384615384616,15
+Labor & workers,AFA,2015,0.1,6
+Labor & workers,AFA,2016,0.07086614173228346,18
+Labor & workers,AFA,2017,0.07203389830508475,17
+Labor & workers,AFA,2018,0.08536585365853659,21
+Labor & workers,AFA,2019,0.07659574468085106,18
+Labor & workers,AFA,2020,0.07112970711297072,17
+Labor & workers,AFA,2021,0.0912863070539419,22
+Labor & workers,AFA,2022,0.09795918367346938,24
+Labor & workers,AFA,2023,0.10330578512396695,25
+Labor & workers,AFA,2024,0.1111111111111111,27
+Labor & workers,AFA,2025,0.09282700421940929,22
+Labor & workers,AFA,2026,0.13692946058091288,33
+Labor & workers,AFA,2027,0.11877394636015326,31
+Labor & workers,All,2015,0.08503401360544217,25
+Labor & workers,All,2016,0.07782101167315175,40
+Labor & workers,All,2017,0.112,56
+Labor & workers,All,2018,0.0916030534351145,48
+Labor & workers,All,2019,0.08187134502923976,42
+Labor & workers,All,2020,0.07142857142857142,37
+Labor & workers,All,2021,0.08461538461538462,44
+Labor & workers,All,2022,0.08637236084452975,45
+Labor & workers,All,2023,0.09596928982725528,50
+Labor & workers,All,2024,0.11632270168855535,62
+Labor & workers,All,2025,0.09108159392789374,48
+Labor & workers,All,2026,0.11090573012939002,60
+Labor & workers,All,2027,0.11877394636015326,31
+Labor & workers,SFS,2015,0.07777777777777778,7
+Labor & workers,SFS,2016,0.08620689655172414,10
+Labor & workers,SFS,2017,0.14166666666666666,17
+Labor & workers,SFS,2018,0.11940298507462686,16
+Labor & workers,SFS,2019,0.08208955223880597,11
+Labor & workers,SFS,2020,0.07407407407407407,10
+Labor & workers,SFS,2021,0.08888888888888889,12
+Labor & workers,SFS,2022,0.08333333333333333,11
+Labor & workers,SFS,2023,0.08823529411764706,12
+Labor & workers,SFS,2024,0.13380281690140844,19
+Labor & workers,SFS,2025,0.08571428571428572,12
+Labor & workers,SFS,2026,0.06944444444444445,10
+Labor & workers,WFA,2015,0.08333333333333333,12
+Labor & workers,WFA,2016,0.08333333333333333,12
+Labor & workers,WFA,2017,0.1527777777777778,22
+Labor & workers,WFA,2018,0.0763888888888889,11
+Labor & workers,WFA,2019,0.09027777777777778,13
+Labor & workers,WFA,2020,0.06944444444444445,10
+Labor & workers,WFA,2021,0.06944444444444445,10
+Labor & workers,WFA,2022,0.06944444444444445,10
+Labor & workers,WFA,2023,0.09090909090909091,13
+Labor & workers,WFA,2024,0.10810810810810811,16
+Labor & workers,WFA,2025,0.09333333333333334,14
+Labor & workers,WFA,2026,0.10897435897435898,17
+Political economy,AFA,2015,0.0,0
+Political economy,AFA,2016,0.03543307086614173,9
+Political economy,AFA,2017,0.046610169491525424,11
+Political economy,AFA,2018,0.036585365853658534,9
+Political economy,AFA,2019,0.04680851063829787,11
+Political economy,AFA,2020,0.07112970711297072,17
+Political economy,AFA,2021,0.03319502074688797,8
+Political economy,AFA,2022,0.053061224489795916,13
+Political economy,AFA,2023,0.024793388429752067,6
+Political economy,AFA,2024,0.0411522633744856,10
+Political economy,AFA,2025,0.0379746835443038,9
+Political economy,AFA,2026,0.04149377593360996,10
+Political economy,AFA,2027,0.06130268199233716,16
+Political economy,All,2015,0.017006802721088437,5
+Political economy,All,2016,0.03501945525291829,18
+Political economy,All,2017,0.044,22
+Political economy,All,2018,0.03435114503816794,18
+Political economy,All,2019,0.03898635477582846,20
+Political economy,All,2020,0.03861003861003861,20
+Political economy,All,2021,0.038461538461538464,20
+Political economy,All,2022,0.0345489443378119,18
+Political economy,All,2023,0.030710172744721688,16
+Political economy,All,2024,0.04127579737335835,22
+Political economy,All,2025,0.03795066413662239,20
+Political economy,All,2026,0.03512014787430684,19
+Political economy,All,2027,0.06130268199233716,16
+Political economy,SFS,2015,0.03333333333333333,3
+Political economy,SFS,2016,0.02586206896551724,3
+Political economy,SFS,2017,0.025,3
+Political economy,SFS,2018,0.029850746268656716,4
+Political economy,SFS,2019,0.03731343283582089,5
+Political economy,SFS,2020,0.007407407407407408,1
+Political economy,SFS,2021,0.022222222222222223,3
+Political economy,SFS,2022,0.022727272727272728,3
+Political economy,SFS,2023,0.03676470588235294,5
+Political economy,SFS,2024,0.04225352112676056,6
+Political economy,SFS,2025,0.02857142857142857,4
+Political economy,SFS,2026,0.020833333333333332,3
+Political economy,WFA,2015,0.013888888888888888,2
+Political economy,WFA,2016,0.041666666666666664,6
+Political economy,WFA,2017,0.05555555555555555,8
+Political economy,WFA,2018,0.034722222222222224,5
+Political economy,WFA,2019,0.027777777777777776,4
+Political economy,WFA,2020,0.013888888888888888,2
+Political economy,WFA,2021,0.0625,9
+Political economy,WFA,2022,0.013888888888888888,2
+Political economy,WFA,2023,0.03496503496503497,5
+Political economy,WFA,2024,0.04054054054054054,6
+Political economy,WFA,2025,0.04666666666666667,7
+Political economy,WFA,2026,0.038461538461538464,6

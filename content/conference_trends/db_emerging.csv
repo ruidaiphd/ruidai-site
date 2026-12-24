@@ -1,0 +1,56 @@
+database,label,papers_any,papers_ner,papers_claude,recent_papers,early,recent,share_early_pct,share_recent_pct,ratio,ssrn_pre2019,ssrn_class
+linkedin (revelio labs),LinkedIn (Revelio Labs),116,101,84,68,35,82,1.29,3.4,2.64,88.0,established on SSRN
+american community survey,American Community Survey (ACS),97,95,12,62,36,71,1.32,2.94,2.22,170.0,established on SSRN
+pitchbook,PitchBook,82,61,70,49,20,59,0.74,2.45,3.32,32.0,accelerating on SSRN
+msci esg/kld,MSCI ESG/KLD,81,74,53,49,32,62,1.18,2.57,2.18,226.0,established on SSRN
+trucost,Trucost,44,40,32,35,5,43,0.18,1.78,9.69,9.0,accelerating on SSRN
+fr y-14,FR Y-14,47,31,44,34,13,45,0.48,1.87,3.9,7.0,accelerating on SSRN
+refinitiv esg,Refinitiv ESG,39,27,30,26,15,33,0.55,1.37,2.48,93.0,accelerating on SSRN
+lightcast/burning glass,Lightcast (Burning Glass),32,19,26,25,8,28,0.29,1.16,3.94,9.0,accelerating on SSRN
+ratewatch,Ratewatch,34,33,17,20,14,25,0.52,1.04,2.01,22.0,established on SSRN
+sustainalytics,Sustainalytics,30,26,24,19,12,26,0.44,1.08,2.44,22.0,accelerating on SSRN
+glassdoor (revelio labs),Glassdoor (Revelio Labs),26,19,19,18,7,21,0.26,0.87,3.38,21.0,accelerating on SSRN
+blockchain/on-chain data,Blockchain/on-chain data,27,8,25,17,5,19,0.18,0.79,4.28,19.0,accelerating on SSRN
+voter registration records,Voter registration records,19,18,4,16,2,18,0.07,0.75,10.14,0.0,new on SSRN
+wrds bond returns,WRDS Bond Returns,22,22,5,15,9,21,0.33,0.87,2.63,6.0,accelerating on SSRN
+epa toxics release inventory,EPA Toxics Release Inventory,21,18,10,14,9,17,0.33,0.7,2.13,25.0,accelerating on SSRN
+o*net,O*NET,20,15,10,13,3,16,0.11,0.66,6.01,13.0,established on SSRN
+msrb,MSRB,16,16,0,13,3,15,0.11,0.62,5.64,3.0,new on SSRN
+mit election data and science lab,Mit election data and science lab,16,16,4,13,3,14,0.11,0.58,5.26,0.0,new on SSRN
+reprisk,RepRisk,16,9,13,12,5,18,0.18,0.75,4.06,18.0,accelerating on SSRN
+fannie/freddie loan-level data,Fannie/freddie loan-level data,15,15,3,12,3,13,0.11,0.54,4.88,95.0,established on SSRN
+etf global,Etf global,17,16,8,10,7,13,0.26,0.54,2.09,13.0,established on SSRN
+credit bureau (experian),Credit bureau (experian),14,13,4,10,4,13,0.15,0.54,3.66,52.0,established on SSRN
+coinmarketcap,CoinMarketCap,13,12,5,10,1,10,0.04,0.42,11.27,39.0,established on SSRN
+fema,FEMA,12,11,3,9,4,10,0.15,0.42,2.82,12.0,accelerating on SSRN
+census bds,Census bds,11,11,4,8,4,9,0.15,0.37,2.54,79.0,established on SSRN
+statistics norway,Statistics norway,10,8,2,8,2,10,0.07,0.42,5.64,12.0,established on SSRN
+freddie mac loan-level data,Freddie mac loan-level data,10,8,3,8,2,9,0.07,0.37,5.07,,not in SSRN vocabulary
+brightscope beacon,Brightscope beacon,8,7,3,8,0,11,0.0,0.46,,0.0,new on SSRN
+public plans database,Public plans database,11,11,6,7,3,8,0.11,0.33,3.0,13.0,established on SSRN
+nmls,NMLS,9,9,4,7,2,9,0.07,0.37,5.07,2.0,new on SSRN
+opra,OPRA,9,8,4,7,3,8,0.11,0.33,3.0,14.0,accelerating on SSRN
+safegraph,Safegraph,9,6,7,7,2,8,0.07,0.33,4.51,0.0,new on SSRN
+fr 2052a,Fr 2052a,8,8,3,7,1,11,0.04,0.46,12.4,0.0,new on SSRN
+hcris,HCRIS,8,8,3,7,1,10,0.04,0.42,11.27,4.0,accelerating on SSRN
+anacredit,Anacredit,8,6,5,7,0,9,0.0,0.37,,0.0,new on SSRN
+mergent,Mergent,11,11,0,6,4,9,0.15,0.37,2.54,,not in SSRN vocabulary
+sec data,Sec data,10,10,0,6,4,9,0.15,0.37,2.54,,not in SSRN vocabulary
+rais,RAIS,10,7,8,6,3,7,0.11,0.29,2.63,7.0,established on SSRN
+panjiva,Panjiva,9,9,9,6,2,6,0.07,0.25,3.38,1.0,new on SSRN
+ice mcdash,Ice mcdash,8,5,5,6,3,6,0.11,0.25,2.25,,not in SSRN vocabulary
+epa pollution prevention (p2),Epa pollution prevention (p2),7,7,0,6,2,8,0.07,0.33,4.51,,not in SSRN vocabulary
+github,Github,7,4,5,6,1,8,0.04,0.33,9.02,4.0,accelerating on SSRN
+linkup job postings,Linkup job postings,7,7,4,6,1,7,0.04,0.29,7.89,0.0,new on SSRN
+jorda-schularick-taylor macrohistory database,Jorda-schularick-taylor macrohistory database,7,6,3,6,1,6,0.04,0.25,6.76,2.0,new on SSRN
+epa ghgrp,Epa ghgrp,8,5,4,5,3,7,0.11,0.29,2.63,0.0,new on SSRN
+attom,ATTOM,8,8,4,5,2,5,0.07,0.21,2.82,2.0,new on SSRN
+violation tracker,Violation tracker,8,8,3,5,2,5,0.07,0.21,2.82,5.0,accelerating on SSRN
+wrds financial ratios,Wrds financial ratios,6,2,5,5,1,7,0.04,0.29,7.89,3.0,new on SSRN
+your-economy time series (yts),Your-economy time series (yts),6,6,0,5,1,6,0.04,0.25,6.76,0.0,new on SSRN
+freddie mac primary mortgage market survey,Freddie mac primary mortgage market survey,6,6,0,5,1,5,0.04,0.21,5.64,,not in SSRN vocabulary
+kaiko,KAIKO,6,6,3,5,0,5,0.0,0.21,,4.0,established on SSRN
+cnipa patents,Cnipa patents,6,5,2,5,1,5,0.04,0.21,5.64,0.0,new on SSRN
+s&p global market intelligence insurance data,S&p global market intelligence insurance data,5,5,0,5,0,7,0.0,0.29,,,not in SSRN vocabulary
+ceedd,CEEDD,5,5,0,5,0,6,0.0,0.25,,,not in SSRN vocabulary
+duke cfo survey,Duke cfo survey,5,2,3,5,0,5,0.0,0.21,,7.0,established on SSRN

@@ -279,6 +279,9 @@ if ico.exists(): shutil.copy(ico, OUT/'favicon.ico')   # browsers request /favic
 dom = site.get('domain')
 if dom: (OUT/'CNAME').write_text(dom + '\n')   # set `domain:` in site.yml when you're ready
 
+import build_trends   # docs/trends.html, the conference-trends page (see build_trends.py)
+ntrend = build_trends.build(FONTS, (', ' + ', '.join(esc(str(x)) for x in site['credentials'])) if site.get('credentials') else '')
+print(f"built  conference trends from {ntrend} datasets")
 print(f"built  {len(papers)} publications  {len(working)} working  "
       f"{nwork} projects  {nconf} conference appearances  ->  docs/")
 for f in sorted(OUT.glob('*.html')):

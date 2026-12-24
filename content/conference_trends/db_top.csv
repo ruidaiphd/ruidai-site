@@ -1,0 +1,26 @@
+database,label,papers_any,papers_ner,papers_claude,share_early_pct,share_recent_pct
+crsp,CRSP,1663,1399,1384,36.25,30.94
+compustat,Compustat,1544,1359,1336,34.6,29.12
+bloomberg,Bloomberg,404,365,268,8.8,8.21
+ken french library,Ken French Data Library,370,260,260,9.38,6.26
+edgar filings,SEC EDGAR filings,365,294,254,8.13,6.64
+i/b/e/s,I/B/E/S,312,265,234,6.55,5.93
+sdc,SDC,308,263,214,7.69,4.19
+fred,FRED,264,196,183,4.23,7.72
+thomson 13f,Thomson 13F,257,144,221,5.78,4.11
+crsp mutual funds,CRSP Mutual Funds,255,223,185,5.12,5.76
+datastream,Datastream,242,211,178,6.66,3.19
+capital iq,Capital IQ,239,214,139,4.49,4.85
+thomson reuters / refinitiv / lseg (product unspecified),Thomson Reuters / Refinitiv / LSEG (unspecified),230,226,10,4.05,5.48
+morningstar,Morningstar,230,215,181,3.94,5.64
+mergent fisd,Mergent FISD,213,180,176,4.16,4.85
+trace,TRACE,192,184,148,4.01,4.19
+bea,BEA,178,176,13,4.64,3.28
+dealscan,DealScan,174,169,111,4.01,3.32
+execucomp,ExecuComp,172,165,134,3.98,2.45
+optionmetrics,OptionMetrics,168,147,132,3.79,3.77
+bls,BLS,162,159,11,3.98,3.07
+call reports,Call Reports,162,136,122,2.94,4.15
+census bureau (dataset unspecified),Census bureau (dataset unspecified),143,142,1,3.42,2.66
+taq,TAQ,142,129,104,2.83,3.03
+markit,Markit,141,132,97,3.53,2.45

@@ -1,0 +1,378 @@
+event,date,type,total,year,n
+Paris Agreement,2015-12,policy,12,2015,0
+Paris Agreement,2015-12,policy,12,2016,0
+Paris Agreement,2015-12,policy,12,2017,0
+Paris Agreement,2015-12,policy,12,2018,0
+Paris Agreement,2015-12,policy,12,2019,0
+Paris Agreement,2015-12,policy,12,2020,0
+Paris Agreement,2015-12,policy,12,2021,1
+Paris Agreement,2015-12,policy,12,2022,1
+Paris Agreement,2015-12,policy,12,2023,1
+Paris Agreement,2015-12,policy,12,2024,3
+Paris Agreement,2015-12,policy,12,2025,2
+Paris Agreement,2015-12,policy,12,2026,4
+Paris Agreement,2015-12,policy,12,2027,0
+Brexit referendum,2016-06,geopolitics,2,2015,0
+Brexit referendum,2016-06,geopolitics,2,2016,0
+Brexit referendum,2016-06,geopolitics,2,2017,0
+Brexit referendum,2016-06,geopolitics,2,2018,0
+Brexit referendum,2016-06,geopolitics,2,2019,0
+Brexit referendum,2016-06,geopolitics,2,2020,0
+Brexit referendum,2016-06,geopolitics,2,2021,0
+Brexit referendum,2016-06,geopolitics,2,2022,0
+Brexit referendum,2016-06,geopolitics,2,2023,0
+Brexit referendum,2016-06,geopolitics,2,2024,0
+Brexit referendum,2016-06,geopolitics,2,2025,1
+Brexit referendum,2016-06,geopolitics,2,2026,0
+Brexit referendum,2016-06,geopolitics,2,2027,1
+Money market fund reform (2016),2016-10,regulation,4,2015,0
+Money market fund reform (2016),2016-10,regulation,4,2016,0
+Money market fund reform (2016),2016-10,regulation,4,2017,0
+Money market fund reform (2016),2016-10,regulation,4,2018,0
+Money market fund reform (2016),2016-10,regulation,4,2019,0
+Money market fund reform (2016),2016-10,regulation,4,2020,3
+Money market fund reform (2016),2016-10,regulation,4,2021,1
+Money market fund reform (2016),2016-10,regulation,4,2022,0
+Money market fund reform (2016),2016-10,regulation,4,2023,0
+Money market fund reform (2016),2016-10,regulation,4,2024,0
+Money market fund reform (2016),2016-10,regulation,4,2025,0
+Money market fund reform (2016),2016-10,regulation,4,2026,0
+Money market fund reform (2016),2016-10,regulation,4,2027,0
+Equifax and data breaches,2017-09,market,9,2015,0
+Equifax and data breaches,2017-09,market,9,2016,0
+Equifax and data breaches,2017-09,market,9,2017,0
+Equifax and data breaches,2017-09,market,9,2018,1
+Equifax and data breaches,2017-09,market,9,2019,1
+Equifax and data breaches,2017-09,market,9,2020,0
+Equifax and data breaches,2017-09,market,9,2021,2
+Equifax and data breaches,2017-09,market,9,2022,0
+Equifax and data breaches,2017-09,market,9,2023,0
+Equifax and data breaches,2017-09,market,9,2024,0
+Equifax and data breaches,2017-09,market,9,2025,3
+Equifax and data breaches,2017-09,market,9,2026,2
+Equifax and data breaches,2017-09,market,9,2027,0
+Tax Cuts and Jobs Act,2017-12,policy,11,2015,0
+Tax Cuts and Jobs Act,2017-12,policy,11,2016,0
+Tax Cuts and Jobs Act,2017-12,policy,11,2017,0
+Tax Cuts and Jobs Act,2017-12,policy,11,2018,0
+Tax Cuts and Jobs Act,2017-12,policy,11,2019,0
+Tax Cuts and Jobs Act,2017-12,policy,11,2020,2
+Tax Cuts and Jobs Act,2017-12,policy,11,2021,0
+Tax Cuts and Jobs Act,2017-12,policy,11,2022,1
+Tax Cuts and Jobs Act,2017-12,policy,11,2023,2
+Tax Cuts and Jobs Act,2017-12,policy,11,2024,1
+Tax Cuts and Jobs Act,2017-12,policy,11,2025,2
+Tax Cuts and Jobs Act,2017-12,policy,11,2026,2
+Tax Cuts and Jobs Act,2017-12,policy,11,2027,1
+MiFID II,2018-01,regulation,4,2015,0
+MiFID II,2018-01,regulation,4,2016,0
+MiFID II,2018-01,regulation,4,2017,0
+MiFID II,2018-01,regulation,4,2018,0
+MiFID II,2018-01,regulation,4,2019,0
+MiFID II,2018-01,regulation,4,2020,1
+MiFID II,2018-01,regulation,4,2021,1
+MiFID II,2018-01,regulation,4,2022,0
+MiFID II,2018-01,regulation,4,2023,0
+MiFID II,2018-01,regulation,4,2024,0
+MiFID II,2018-01,regulation,4,2025,1
+MiFID II,2018-01,regulation,4,2026,1
+MiFID II,2018-01,regulation,4,2027,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2015,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2016,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2017,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2018,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2019,1
+US-China trade war (2018-19),2018-03,geopolitics,5,2020,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2021,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2022,2
+US-China trade war (2018-19),2018-03,geopolitics,5,2023,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2024,0
+US-China trade war (2018-19),2018-03,geopolitics,5,2025,1
+US-China trade war (2018-19),2018-03,geopolitics,5,2026,1
+US-China trade war (2018-19),2018-03,geopolitics,5,2027,0
+GDPR / privacy regulation,2018-05,regulation,5,2015,0
+GDPR / privacy regulation,2018-05,regulation,5,2016,0
+GDPR / privacy regulation,2018-05,regulation,5,2017,0
+GDPR / privacy regulation,2018-05,regulation,5,2018,0
+GDPR / privacy regulation,2018-05,regulation,5,2019,0
+GDPR / privacy regulation,2018-05,regulation,5,2020,0
+GDPR / privacy regulation,2018-05,regulation,5,2021,0
+GDPR / privacy regulation,2018-05,regulation,5,2022,1
+GDPR / privacy regulation,2018-05,regulation,5,2023,0
+GDPR / privacy regulation,2018-05,regulation,5,2024,1
+GDPR / privacy regulation,2018-05,regulation,5,2025,3
+GDPR / privacy regulation,2018-05,regulation,5,2026,0
+GDPR / privacy regulation,2018-05,regulation,5,2027,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2015,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2016,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2017,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2018,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2019,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2020,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2021,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2022,2
+Repo market spike (Sep 2019),2019-09,crisis,3,2023,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2024,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2025,0
+Repo market spike (Sep 2019),2019-09,crisis,3,2026,1
+Repo market spike (Sep 2019),2019-09,crisis,3,2027,0
+Zero commissions / payment for order flow,2019-10,market,4,2015,0
+Zero commissions / payment for order flow,2019-10,market,4,2016,0
+Zero commissions / payment for order flow,2019-10,market,4,2017,0
+Zero commissions / payment for order flow,2019-10,market,4,2018,0
+Zero commissions / payment for order flow,2019-10,market,4,2019,0
+Zero commissions / payment for order flow,2019-10,market,4,2020,0
+Zero commissions / payment for order flow,2019-10,market,4,2021,0
+Zero commissions / payment for order flow,2019-10,market,4,2022,1
+Zero commissions / payment for order flow,2019-10,market,4,2023,2
+Zero commissions / payment for order flow,2019-10,market,4,2024,0
+Zero commissions / payment for order flow,2019-10,market,4,2025,1
+Zero commissions / payment for order flow,2019-10,market,4,2026,0
+Zero commissions / payment for order flow,2019-10,market,4,2027,0
+CBDC,2020-01,policy,9,2015,0
+CBDC,2020-01,policy,9,2016,0
+CBDC,2020-01,policy,9,2017,0
+CBDC,2020-01,policy,9,2018,0
+CBDC,2020-01,policy,9,2019,0
+CBDC,2020-01,policy,9,2020,0
+CBDC,2020-01,policy,9,2021,0
+CBDC,2020-01,policy,9,2022,2
+CBDC,2020-01,policy,9,2023,1
+CBDC,2020-01,policy,9,2024,3
+CBDC,2020-01,policy,9,2025,3
+CBDC,2020-01,policy,9,2026,0
+CBDC,2020-01,policy,9,2027,0
+COVID-19 shock,2020-03,crisis,135,2015,0
+COVID-19 shock,2020-03,crisis,135,2016,0
+COVID-19 shock,2020-03,crisis,135,2017,0
+COVID-19 shock,2020-03,crisis,135,2018,0
+COVID-19 shock,2020-03,crisis,135,2019,0
+COVID-19 shock,2020-03,crisis,135,2020,1
+COVID-19 shock,2020-03,crisis,135,2021,38
+COVID-19 shock,2020-03,crisis,135,2022,37
+COVID-19 shock,2020-03,crisis,135,2023,24
+COVID-19 shock,2020-03,crisis,135,2024,7
+COVID-19 shock,2020-03,crisis,135,2025,10
+COVID-19 shock,2020-03,crisis,135,2026,13
+COVID-19 shock,2020-03,crisis,135,2027,5
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2015,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2016,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2017,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2018,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2019,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2020,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2021,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2022,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2023,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2024,1
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2025,2
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2026,0
+Dash for cash / Treasury market March 2020,2020-03,crisis,3,2027,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2015,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2016,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2017,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2018,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2019,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2020,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2021,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2022,2
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2023,2
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2024,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2025,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2026,0
+"Fed emergency facilities (SMCCF, MSLP)",2020-03,policy,4,2027,0
+Remote work shift,2020-03,market,13,2015,0
+Remote work shift,2020-03,market,13,2016,0
+Remote work shift,2020-03,market,13,2017,0
+Remote work shift,2020-03,market,13,2018,0
+Remote work shift,2020-03,market,13,2019,0
+Remote work shift,2020-03,market,13,2020,0
+Remote work shift,2020-03,market,13,2021,1
+Remote work shift,2020-03,market,13,2022,2
+Remote work shift,2020-03,market,13,2023,2
+Remote work shift,2020-03,market,13,2024,1
+Remote work shift,2020-03,market,13,2025,2
+Remote work shift,2020-03,market,13,2026,5
+Remote work shift,2020-03,market,13,2027,0
+Paycheck Protection Program,2020-04,policy,13,2015,0
+Paycheck Protection Program,2020-04,policy,13,2016,0
+Paycheck Protection Program,2020-04,policy,13,2017,0
+Paycheck Protection Program,2020-04,policy,13,2018,0
+Paycheck Protection Program,2020-04,policy,13,2019,0
+Paycheck Protection Program,2020-04,policy,13,2020,0
+Paycheck Protection Program,2020-04,policy,13,2021,3
+Paycheck Protection Program,2020-04,policy,13,2022,7
+Paycheck Protection Program,2020-04,policy,13,2023,1
+Paycheck Protection Program,2020-04,policy,13,2024,1
+Paycheck Protection Program,2020-04,policy,13,2025,1
+Paycheck Protection Program,2020-04,policy,13,2026,0
+Paycheck Protection Program,2020-04,policy,13,2027,0
+SPAC boom,2020-09,market,8,2015,0
+SPAC boom,2020-09,market,8,2016,0
+SPAC boom,2020-09,market,8,2017,0
+SPAC boom,2020-09,market,8,2018,0
+SPAC boom,2020-09,market,8,2019,0
+SPAC boom,2020-09,market,8,2020,0
+SPAC boom,2020-09,market,8,2021,1
+SPAC boom,2020-09,market,8,2022,1
+SPAC boom,2020-09,market,8,2023,4
+SPAC boom,2020-09,market,8,2024,2
+SPAC boom,2020-09,market,8,2025,0
+SPAC boom,2020-09,market,8,2026,0
+SPAC boom,2020-09,market,8,2027,0
+GameStop / meme stocks,2021-01,market,10,2015,0
+GameStop / meme stocks,2021-01,market,10,2016,0
+GameStop / meme stocks,2021-01,market,10,2017,0
+GameStop / meme stocks,2021-01,market,10,2018,0
+GameStop / meme stocks,2021-01,market,10,2019,0
+GameStop / meme stocks,2021-01,market,10,2020,0
+GameStop / meme stocks,2021-01,market,10,2021,2
+GameStop / meme stocks,2021-01,market,10,2022,4
+GameStop / meme stocks,2021-01,market,10,2023,1
+GameStop / meme stocks,2021-01,market,10,2024,0
+GameStop / meme stocks,2021-01,market,10,2025,1
+GameStop / meme stocks,2021-01,market,10,2026,1
+GameStop / meme stocks,2021-01,market,10,2027,1
+Private credit boom,2021-01,market,20,2015,0
+Private credit boom,2021-01,market,20,2016,0
+Private credit boom,2021-01,market,20,2017,0
+Private credit boom,2021-01,market,20,2018,0
+Private credit boom,2021-01,market,20,2019,0
+Private credit boom,2021-01,market,20,2020,0
+Private credit boom,2021-01,market,20,2021,2
+Private credit boom,2021-01,market,20,2022,0
+Private credit boom,2021-01,market,20,2023,0
+Private credit boom,2021-01,market,20,2024,3
+Private credit boom,2021-01,market,20,2025,4
+Private credit boom,2021-01,market,20,2026,3
+Private credit boom,2021-01,market,20,2027,8
+Post-pandemic inflation surge,2021-06,crisis,8,2015,0
+Post-pandemic inflation surge,2021-06,crisis,8,2016,0
+Post-pandemic inflation surge,2021-06,crisis,8,2017,0
+Post-pandemic inflation surge,2021-06,crisis,8,2018,0
+Post-pandemic inflation surge,2021-06,crisis,8,2019,0
+Post-pandemic inflation surge,2021-06,crisis,8,2020,0
+Post-pandemic inflation surge,2021-06,crisis,8,2021,0
+Post-pandemic inflation surge,2021-06,crisis,8,2022,0
+Post-pandemic inflation surge,2021-06,crisis,8,2023,1
+Post-pandemic inflation surge,2021-06,crisis,8,2024,3
+Post-pandemic inflation surge,2021-06,crisis,8,2025,2
+Post-pandemic inflation surge,2021-06,crisis,8,2026,1
+Post-pandemic inflation surge,2021-06,crisis,8,2027,1
+Anti-ESG backlash and state laws,2021-06,policy,2,2015,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2016,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2017,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2018,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2019,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2020,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2021,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2022,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2023,1
+Anti-ESG backlash and state laws,2021-06,policy,2,2024,1
+Anti-ESG backlash and state laws,2021-06,policy,2,2025,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2026,0
+Anti-ESG backlash and state laws,2021-06,policy,2,2027,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2015,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2016,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2017,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2018,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2019,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2020,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2021,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2022,0
+Fed tightening cycle (2022-23),2022-03,policy,20,2023,3
+Fed tightening cycle (2022-23),2022-03,policy,20,2024,11
+Fed tightening cycle (2022-23),2022-03,policy,20,2025,2
+Fed tightening cycle (2022-23),2022-03,policy,20,2026,3
+Fed tightening cycle (2022-23),2022-03,policy,20,2027,1
+FTX / Terra and the crypto crash,2022-05,crisis,2,2015,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2016,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2017,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2018,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2019,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2020,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2021,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2022,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2023,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2024,2
+FTX / Terra and the crypto crash,2022-05,crisis,2,2025,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2026,0
+FTX / Terra and the crypto crash,2022-05,crisis,2,2027,0
+Mortgage rate lock-in,2022-06,market,8,2015,0
+Mortgage rate lock-in,2022-06,market,8,2016,0
+Mortgage rate lock-in,2022-06,market,8,2017,0
+Mortgage rate lock-in,2022-06,market,8,2018,0
+Mortgage rate lock-in,2022-06,market,8,2019,0
+Mortgage rate lock-in,2022-06,market,8,2020,0
+Mortgage rate lock-in,2022-06,market,8,2021,0
+Mortgage rate lock-in,2022-06,market,8,2022,0
+Mortgage rate lock-in,2022-06,market,8,2023,0
+Mortgage rate lock-in,2022-06,market,8,2024,2
+Mortgage rate lock-in,2022-06,market,8,2025,3
+Mortgage rate lock-in,2022-06,market,8,2026,3
+Mortgage rate lock-in,2022-06,market,8,2027,0
+Inflation Reduction Act,2022-08,policy,4,2015,0
+Inflation Reduction Act,2022-08,policy,4,2016,0
+Inflation Reduction Act,2022-08,policy,4,2017,0
+Inflation Reduction Act,2022-08,policy,4,2018,0
+Inflation Reduction Act,2022-08,policy,4,2019,0
+Inflation Reduction Act,2022-08,policy,4,2020,0
+Inflation Reduction Act,2022-08,policy,4,2021,0
+Inflation Reduction Act,2022-08,policy,4,2022,0
+Inflation Reduction Act,2022-08,policy,4,2023,0
+Inflation Reduction Act,2022-08,policy,4,2024,0
+Inflation Reduction Act,2022-08,policy,4,2025,0
+Inflation Reduction Act,2022-08,policy,4,2026,2
+Inflation Reduction Act,2022-08,policy,4,2027,2
+ChatGPT / generative AI,2022-11,technology,59,2015,0
+ChatGPT / generative AI,2022-11,technology,59,2016,0
+ChatGPT / generative AI,2022-11,technology,59,2017,0
+ChatGPT / generative AI,2022-11,technology,59,2018,0
+ChatGPT / generative AI,2022-11,technology,59,2019,0
+ChatGPT / generative AI,2022-11,technology,59,2020,0
+ChatGPT / generative AI,2022-11,technology,59,2021,0
+ChatGPT / generative AI,2022-11,technology,59,2022,0
+ChatGPT / generative AI,2022-11,technology,59,2023,0
+ChatGPT / generative AI,2022-11,technology,59,2024,2
+ChatGPT / generative AI,2022-11,technology,59,2025,10
+ChatGPT / generative AI,2022-11,technology,59,2026,27
+ChatGPT / generative AI,2022-11,technology,59,2027,20
+SVB and the 2023 bank runs,2023-03,crisis,5,2015,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2016,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2017,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2018,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2019,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2020,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2021,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2022,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2023,0
+SVB and the 2023 bank runs,2023-03,crisis,5,2024,3
+SVB and the 2023 bank runs,2023-03,crisis,5,2025,1
+SVB and the 2023 bank runs,2023-03,crisis,5,2026,1
+SVB and the 2023 bank runs,2023-03,crisis,5,2027,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2015,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2016,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2017,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2018,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2019,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2020,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2021,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2022,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2023,0
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2024,5
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2025,2
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2026,2
+Uninsured deposits and deposit insurance debate,2023-03,regulation,9,2027,0
+Debt ceiling standoff (2023),2023-05,policy,4,2015,0
+Debt ceiling standoff (2023),2023-05,policy,4,2016,0
+Debt ceiling standoff (2023),2023-05,policy,4,2017,0
+Debt ceiling standoff (2023),2023-05,policy,4,2018,0
+Debt ceiling standoff (2023),2023-05,policy,4,2019,0
+Debt ceiling standoff (2023),2023-05,policy,4,2020,0
+Debt ceiling standoff (2023),2023-05,policy,4,2021,0
+Debt ceiling standoff (2023),2023-05,policy,4,2022,0
+Debt ceiling standoff (2023),2023-05,policy,4,2023,0
+Debt ceiling standoff (2023),2023-05,policy,4,2024,1
+Debt ceiling standoff (2023),2023-05,policy,4,2025,2
+Debt ceiling standoff (2023),2023-05,policy,4,2026,1
+Debt ceiling standoff (2023),2023-05,policy,4,2027,0

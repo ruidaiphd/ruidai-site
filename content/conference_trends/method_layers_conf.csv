@@ -1,0 +1,46 @@
+conference,period,layer,order,share,n
+AFA,2016-18,Empirical,0,0.63,736
+AFA,2016-18,Empirical + motivating model,1,0.088,736
+AFA,2016-18,Main model + main data,2,0.125,736
+AFA,2016-18,Main model + illustrative data,3,0.035,736
+AFA,2016-18,Pure theory,4,0.121,736
+AFA,2019-22,Empirical,0,0.613,960
+AFA,2019-22,Empirical + motivating model,1,0.103,960
+AFA,2019-22,Main model + main data,2,0.167,960
+AFA,2019-22,Main model + illustrative data,3,0.039,960
+AFA,2019-22,Pure theory,4,0.079,960
+AFA,2023-26,Empirical,0,0.559,963
+AFA,2023-26,Empirical + motivating model,1,0.138,963
+AFA,2023-26,Main model + main data,2,0.185,963
+AFA,2023-26,Main model + illustrative data,3,0.032,963
+AFA,2023-26,Pure theory,4,0.086,963
+SFS,2016-18,Empirical,0,0.549,370
+SFS,2016-18,Empirical + motivating model,1,0.084,370
+SFS,2016-18,Main model + main data,2,0.17,370
+SFS,2016-18,Main model + illustrative data,3,0.041,370
+SFS,2016-18,Pure theory,4,0.157,370
+SFS,2019-22,Empirical,0,0.528,536
+SFS,2019-22,Empirical + motivating model,1,0.131,536
+SFS,2019-22,Main model + main data,2,0.192,536
+SFS,2019-22,Main model + illustrative data,3,0.052,536
+SFS,2019-22,Pure theory,4,0.097,536
+SFS,2023-26,Empirical,0,0.496,562
+SFS,2023-26,Empirical + motivating model,1,0.149,562
+SFS,2023-26,Main model + main data,2,0.217,562
+SFS,2023-26,Main model + illustrative data,3,0.044,562
+SFS,2023-26,Pure theory,4,0.093,562
+WFA,2016-18,Empirical,0,0.532,432
+WFA,2016-18,Empirical + motivating model,1,0.102,432
+WFA,2016-18,Main model + main data,2,0.185,432
+WFA,2016-18,Main model + illustrative data,3,0.042,432
+WFA,2016-18,Pure theory,4,0.139,432
+WFA,2019-22,Empirical,0,0.498,576
+WFA,2019-22,Empirical + motivating model,1,0.101,576
+WFA,2019-22,Main model + main data,2,0.22,576
+WFA,2019-22,Main model + illustrative data,3,0.064,576
+WFA,2019-22,Pure theory,4,0.116,576
+WFA,2023-26,Empirical,0,0.477,597
+WFA,2023-26,Empirical + motivating model,1,0.141,597
+WFA,2023-26,Main model + main data,2,0.24,597
+WFA,2023-26,Main model + illustrative data,3,0.054,597
+WFA,2023-26,Pure theory,4,0.089,597

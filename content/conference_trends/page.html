@@ -1,0 +1,807 @@
+<style>
+.tp { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.tp h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.tp h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.tp .lede { font-size: var(--cds-font-size-body); margin: 0; max-width: 60em; line-height: 1.5; }
+.tp .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); }
+.tp .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.tp .row { display: flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; margin-bottom: var(--cds-gap-sm); }
+.tp .chart { position: relative; width: 100%; min-height: 220px; }
+.tp .chart svg { display: block; width: 100%; }
+.tp .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.tp .chart .lbl { fill: var(--color-fg); }
+.tp .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); line-height: 1.4; max-width: 260px; z-index: 5; }
+.tp .tip b { color: var(--color-fg); }
+.tp .legend { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tp .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--sw); }
+.tp .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-lg); }
+.tp .num { font-variant-numeric: tabular-nums; }
+.tp details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tp details p, .tp details li { line-height: 1.5; }
+.tp .tp-scroll { max-height: 440px; overflow: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.tp .tp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.tp .tp-table th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
+.tp .tp-table td { padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.tp .tp-table .r { text-align: right; font-variant-numeric: tabular-nums; }
+@media print { .tp .tp-scroll { max-height: none; overflow: visible; } }
+</style>
+
+<div class="tp">
+  <header id="top">
+    <p class="lede" id="takeaway" data-draw="takeaway">—</p>
+  </header>
+
+  <section class="card" id="heat-card" data-embeddable>
+    <h2>Field shares by year</h2>
+    <p class="sub">Share of each meeting’s presentations by field. Darker means a larger share; hover for counts.</p>
+    <div class="row">
+      <select class="dash-select" id="heat-conf" aria-label="Conference">
+        <option value="All">All three conferences</option>
+        <option value="AFA">AFA</option>
+        <option value="WFA">WFA</option>
+        <option value="SFS">SFS Cavalcade</option>
+      </select>
+    </div>
+    <div class="chart" id="heat" data-draw="heat" data-source="field_share" style="min-height:420px"></div>
+  </section>
+
+  <section class="card" id="field-card" data-embeddable>
+    <h2>One field, three conferences</h2>
+    <p class="sub">Pick a field to compare its share across AFA, WFA and SFS.</p>
+    <div class="row">
+      <select class="dash-select" id="field-pick" data-draw="fieldpick" data-source="field_share" aria-label="Field"></select>
+      <div class="legend"><span id="lg-afa">AFA</span><span id="lg-wfa">WFA</span><span id="lg-sfs">SFS Cavalcade</span></div>
+    </div>
+    <div class="chart" id="fieldline" data-draw="fieldline" data-source="field_share" style="min-height:280px"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="movers-card" data-embeddable>
+      <h2>Rising and fading sub-topics</h2>
+      <p class="sub">Change in share of presentations, 2016–18 to 2023–26, in percentage points.</p>
+      <div class="chart" id="movers" data-draw="movers" data-source="subtopic_change" style="min-height:560px"></div>
+    </section>
+    <section class="card" id="tilt-card" data-embeddable>
+      <h2>Where each conference leans, 2021–2026</h2>
+      <p class="sub">Each conference’s field share minus the three-conference average, in percentage points. Orange: more; blue: less.</p>
+      <div class="chart" id="tilt" data-draw="tilt" data-source="conference_tilt" style="min-height:560px"></div>
+    </section>
+  </div>
+
+  <section class="card" id="themes-card" data-embeddable>
+    <h2>Emerging themes</h2>
+    <p class="sub">Share of presentations mentioning each theme in the title or abstract.</p>
+    <div class="row">
+      <select class="dash-select" id="theme-conf" aria-label="Conference">
+        <option value="All">All three conferences</option>
+        <option value="AFA">AFA</option>
+        <option value="WFA">WFA</option>
+        <option value="SFS">SFS Cavalcade</option>
+      </select>
+    </div>
+    <div class="chart" id="themes" data-draw="themes" data-source="themes" style="min-height:300px"></div>
+  </section>
+
+  <section class="card" id="method-card" data-embeddable>
+    <h2>Empirical, model and theory papers</h2>
+    <p class="sub">Share of each year’s presentations by type of paper.</p>
+    <p class="lede">From 2016 to 2026, purely empirical papers went from <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2016&amp;layer=Empirical">—</b> to <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2026&amp;layer=Empirical">—</b> of presentations, papers with a main model and main data from <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2016&amp;layer=Main%20model%20%2B%20main%20data">—</b> to <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2026&amp;layer=Main%20model%20%2B%20main%20data">—</b>, empirical papers with a small motivating model from <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2016&amp;layer=Empirical%20%2B%20motivating%20model">—</b> to <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2026&amp;layer=Empirical%20%2B%20motivating%20model">—</b>, and pure theory from <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2016&amp;layer=Pure%20theory">—</b> to <b class="num" data-draw="lt" data-source="method_layers" data-field="share" data-where="year=2026&amp;layer=Pure%20theory">—</b>.</p>
+    <div class="legend tp-layer-legend"><span data-k="0">Empirical</span><span data-k="1">Empirical + motivating model</span><span data-k="2">Main model + main data</span><span data-k="3">Main model + illustrative data</span><span data-k="4">Pure theory</span></div>
+    <div class="chart" id="layers" data-draw="layers" data-source="method_layers" style="min-height:300px"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="method-conf-card" data-embeddable>
+      <h2>Method mix by conference</h2>
+      <p class="sub">The same five groups, by conference and period.</p>
+      <div class="legend tp-layer-legend"><span data-k="0">Empirical</span><span data-k="1">Emp. + motivating model</span><span data-k="2">Model + data</span><span data-k="3">Model + illustrative data</span><span data-k="4">Theory</span></div>
+      <div class="chart" id="layerconf" data-draw="layerconf" data-source="method_layers_conf" style="min-height:330px"></div>
+    </section>
+    <section class="card" id="school-card" data-embeddable>
+      <h2>Theory schools: who gained, who lost</h2>
+      <p class="sub">Share of model-based papers in each school, 2016–18 (gray) vs 2023–26 (colored).</p>
+      <div class="chart" id="schools" data-draw="schools" data-source="schools" style="min-height:560px"></div>
+    </section>
+  </div>
+
+  <section class="card" id="burst-card" data-embeddable>
+    <h2>Burst themes, 2022–26 against 2016–21</h2>
+    <p class="sub">Share of presentations in each fast-growing theme. The dashed line marks 2022.</p>
+    <div class="chart" id="bursts" data-draw="bursts" data-source="burst_themes" style="min-height:420px"></div>
+  </section>
+
+  <section class="card" id="topics-card" data-embeddable>
+    <h2>Specific topics that burst, and whether SSRN had them first</h2>
+    <p class="sub">Topics whose share at least doubled in 2022–26 (min. 5 papers). The SSRN columns show whether working papers got there first.</p>
+    <div class="row">
+      <select class="dash-select" id="nov-pick" aria-label="SSRN novelty">
+        <option value="">All topics</option>
+        <option value="A new">New on SSRN too</option>
+        <option value="B accelerating">Accelerating on SSRN</option>
+        <option value="C established">Established on SSRN</option>
+      </select>
+      <select class="dash-select" id="burst-top" aria-label="How many rows">
+        <option value="10" selected>Top 10</option>
+        <option value="30">Top 30</option>
+        <option value="all">All</option>
+      </select>
+    </div>
+    <div class="tp-scroll">
+      <table class="tp-table" data-source="burst_topics" data-row-key="topic">
+        <thead><tr><th data-field="topic">Topic</th><th data-field="theme">Theme</th><th data-field="early" class="r">2016–21</th><th data-field="recent" class="r">2022–26</th><th data-field="ratio" class="r">Share ×</th><th data-field="ssrn_pre2019" class="r">SSRN papers before 2019</th><th data-field="ssrn_ratio" class="r">SSRN share ×</th><th data-field="novelty">On SSRN</th></tr></thead>
+        <tbody data-draw="bursttable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="new-card" data-embeddable>
+    <h2>2026–27: the papers behind the newest topics</h2>
+    <p class="sub">The 2026 and AFA 2027 papers on the newest topics. Pick a topic.</p>
+    <div class="row">
+      <select class="dash-select" data-draw="newpick" data-source="new_papers_2026_27" aria-label="Topic"></select>
+    </div>
+    <div class="tp-scroll">
+      <table class="tp-table" data-source="new_papers_2026_27" data-row-key="topic,year,conference,title">
+        <thead><tr><th data-field="year">Year</th><th data-field="conference">Meeting</th><th data-field="title">Title</th></tr></thead>
+        <tbody data-draw="newtable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="afa27-card" data-embeddable>
+    <h2>AFA 2027 preview</h2>
+    <p class="sub">Topics on the coming AFA program at least twice as common as at the AFA in 2022–26.</p>
+    <div class="tp-scroll">
+      <table class="tp-table" data-source="afa2027_preview" data-row-key="topic">
+        <thead><tr><th data-field="topic">Topic</th><th data-field="afa_2022_26" class="r">AFA 2022–26</th><th data-field="afa_2027" class="r">AFA 2027</th><th data-field="ratio" class="r">Share ×</th><th data-field="ssrn_pre2019" class="r">SSRN papers before 2019</th><th data-field="novelty">On SSRN</th></tr></thead>
+        <tbody data-draw="afa27table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="events-card" data-embeddable>
+    <h2>News and regulation events on the program</h2>
+    <p class="sub">Presentations naming each event, by year. The outlined cell is the year of the event.</p>
+    <div class="chart" id="events" data-draw="events" data-source="events" style="min-height:640px"></div>
+  </section>
+
+  <section class="card" id="db-card" data-embeddable>
+    <h2>Databases the papers name most</h2>
+    <p class="sub">Share of data papers naming each database, 2016–21 (gray) vs 2022–26 (blue if down, orange if up). Right: number of papers.</p>
+    <div class="chart" id="dbtop" data-draw="dbtop" data-source="db_top" style="min-height:640px"></div>
+  </section>
+
+  <section class="card" id="db-emerging-card" data-embeddable>
+    <h2>Databases that took off in 2022–26</h2>
+    <p class="sub">Databases whose share of data papers at least doubled in 2022–26 (min. 5 papers).</p>
+    <div class="row">
+      <select class="dash-select" id="dbnov-pick" aria-label="SSRN novelty">
+        <option value="">All databases</option>
+        <option value="new on SSRN">New on SSRN too</option>
+        <option value="accelerating on SSRN">Accelerating on SSRN</option>
+        <option value="established on SSRN">Established on SSRN</option>
+        <option value="not in SSRN vocabulary">Not in the SSRN vocabulary</option>
+      </select>
+      <select class="dash-select" id="dbem-top" aria-label="How many rows">
+        <option value="10" selected>Top 10</option>
+        <option value="30">Top 30</option>
+        <option value="all">All</option>
+      </select>
+    </div>
+    <div class="tp-scroll">
+      <table class="tp-table" data-source="db_emerging" data-row-key="database">
+        <thead><tr><th data-field="label">Database</th><th data-field="papers_any" class="r">Papers</th><th data-field="recent_papers" class="r">Papers 2022–26</th><th data-field="share_early_pct" class="r">2016–21</th><th data-field="share_recent_pct" class="r">2022–26</th><th data-field="ratio" class="r">Share ×</th><th data-field="ssrn_class">On SSRN</th></tr></thead>
+        <tbody data-draw="dbemtable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="db-new-card" data-embeddable>
+    <h2>Newer data sources</h2>
+    <p class="sub">Data sources that appear in at least 3 papers since 2022 and almost never before.</p>
+    <div class="tp-scroll">
+      <table class="tp-table" data-source="db_new" data-row-key="candidate">
+        <thead><tr><th data-field="source_name">Data source</th><th data-field="papers_2022_27" class="r">Papers 2022–27</th><th data-field="papers_2015_21" class="r">Papers 2015–21</th></tr></thead>
+        <tbody data-draw="dbnewtable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>About the data</summary>
+    <ul>
+      <li>Every non-poster presentation at the AFA (2015–2027), WFA (2015–2026) and SFS Cavalcade (2015–2026): 6,287 slots, 5,377 distinct papers.</li>
+      <li>Each paper is assigned one field and sub-topic from its title and abstract; paper type, theory school and databases come from the full text.</li>
+      <li>Comparisons over time use 2016–2026, the years all three meetings are complete. AFA 2027 is shown on its own.</li>
+      <li>SSRN comparisons use 262,694 SSRN working papers posted 1994–2025.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+// shared helpers and the reader's picks (no data here)
+window.tpState = { heatConf: 'All', field: null, themeConf: 'All', burstTop: '10', dbemTop: '10' };
+const tpTop = (rows, n) => (n === 'all' ? rows : rows.slice(0, +n));
+window.tpPct = (v, d = 1) => (v * 100).toFixed(d) + '%';
+window.tpTip = (box) => {
+  const t = document.createElement('div');
+  t.className = 'tip';
+  t.hidden = true;
+  box.appendChild(t);
+  return {
+    show(ev, lines) {
+      t.replaceChildren(...lines.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
+      if (lines.length) t.firstChild.style.display = 'block';
+      t.hidden = false;
+      const r = box.getBoundingClientRect();
+      let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+      if (x + t.offsetWidth > r.width) x = ev.clientX - r.left - t.offsetWidth - 12;
+      t.style.left = Math.max(0, x) + 'px'; t.style.top = y + 'px';
+    },
+    hide() { t.hidden = true; }
+  };
+};
+window.tpShort = (s) => s.replace('Asset pricing: ', 'AP: ').replace('Corporate finance: ', 'CF: ')
+  .replace('Financial institutions, regulation & stability', 'Regulation & stability')
+  .replace('Banking & financial intermediation', 'Banking & intermediation');
+window.tpConfColor = { AFA: 0, WFA: 1, SFS: 2 };
+for (const [id, k] of [['lg-afa', 0], ['lg-wfa', 1], ['lg-sfs', 2]]) {
+  document.querySelectorAll('#' + id).forEach((e) => e.style.setProperty('--sw', dash.colors[k]));
+}
+document.querySelectorAll('#heat-conf').forEach((s) => s.addEventListener('change', () => { tpState.heatConf = s.value; dash.draw('heat'); }));
+document.querySelectorAll('#theme-conf').forEach((s) => s.addEventListener('change', () => { tpState.themeConf = s.value; dash.draw('themes'); }));
+</script>
+
+<script>
+// field change between 2016-18 and 2024-26, all three conferences pooled: drives the headline sentence
+dash.calc('fieldchange', {
+  inputs: ['field_share'],
+  title: 'Field share change, 2016–18 to 2024–26',
+  description: 'Average yearly share of presentations in each field, all three conferences combined, 2016–18 and 2024–26, and the change.',
+  fn: (fieldShare) => {
+    const rows = fieldShare.filter((r) => r.conference === 'All' && r.field_name !== 'Other');
+    const by = d3.group(rows, (r) => r.field_name);
+    const out = [];
+    for (const [name, rs] of by) {
+      const early = d3.mean(rs.filter((r) => +r.year >= 2016 && +r.year <= 2018), (r) => +r.share);
+      const late = d3.mean(rs.filter((r) => +r.year >= 2024 && +r.year <= 2026), (r) => +r.share);
+      out.push({ field_name: name, early: +early.toFixed(4), late: +late.toFixed(4), change_pp: +((late - early) * 100).toFixed(2) });
+    }
+    return out.sort((a, b) => b.change_pp - a.change_pp);
+  }
+});
+
+dash.draw('takeaway', (el) => {
+  const c = dash.data('fieldchange');
+  if (c.status !== 'ok' || !c.data || !c.data.length) { el.textContent = '—'; return; }
+  const up = c.data[0], up2 = c.data[1], dn = c.data[c.data.length - 1];
+  const mark = (row, field, text) => {
+    const s = document.createElement('span');
+    s.className = 'num';
+    s.dataset.source = 'fieldchange'; s.dataset.field = field;
+    s.dataset.where = 'field_name=' + encodeURIComponent(row.field_name);
+    s.textContent = text;
+    return s;
+  };
+  el.replaceChildren(
+    'Across the three meetings, ', up.field_name, ' grew from ', mark(up, 'early', tpPct(up.early)), ' of presentations in 2016–18 to ',
+    mark(up, 'late', tpPct(up.late)), ' in 2024–26, and ', up2.field_name, ' from ', mark(up2, 'early', tpPct(up2.early)), ' to ',
+    mark(up2, 'late', tpPct(up2.late)), '. ', dn.field_name, ' fell the most, from ', mark(dn, 'early', tpPct(dn.early)), ' to ',
+    mark(dn, 'late', tpPct(dn.late)), '.'
+  );
+});
+</script>
+
+<script>
+// heatmap: field x year
+dash.draw('heat', (el) => {
+  const d = dash.data('field_share');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the field shares.' : '—'; return; }
+  const conf = tpState.heatConf;
+  const rows = d.data.filter((r) => r.conference === conf && r.field_name !== 'Other' && +r.year >= 2015 && +r.year <= 2027);
+  if (!rows.length) { el.textContent = 'No presentations for this choice.'; return; }
+  const years = [...new Set(rows.map((r) => +r.year))].sort((a, b) => a - b);
+  const late = d3.rollup(rows.filter((r) => +r.year >= 2024 && +r.year <= 2026), (v) => d3.mean(v, (r) => +r.share), (r) => r.field_name);
+  const fields = [...new Set(rows.map((r) => r.field_name))].sort((a, b) => (late.get(b) || 0) - (late.get(a) || 0));
+  const W = el.clientWidth || 700;
+  const narrow = W < 560;
+  const left = narrow ? 150 : 230, top = 22, cell = 22, H = top + fields.length * cell + 4;
+  const x = d3.scaleBand(years, [left, W - 4]).padding(0.06);
+  const y = d3.scaleBand(fields, [top, H - 4]).padding(0.06);
+  const max = d3.max(rows, (r) => +r.share);
+  const color = d3.scaleSequential([0, max], tpSeq);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', `Heatmap of field shares by year, ${conf === 'All' ? 'all three conferences' : conf}`);
+  const tip = tpTip(el);
+  svg.append('g').selectAll('text').data(years).join('text')
+    .attr('x', (v) => x(v) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle')
+    .text((v) => (narrow ? "'" + String(v).slice(2) : v));
+  svg.append('g').selectAll('text').data(fields).join('text').attr('class', 'lbl')
+    .attr('x', left - 6).attr('y', (f) => y(f) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .text((f) => (narrow ? tpShort(f).slice(0, 24) : tpShort(f)));
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(+r.year)).attr('y', (r) => y(r.field_name)).attr('width', x.bandwidth()).attr('height', y.bandwidth())
+    .attr('rx', 2).attr('fill', (r) => color(+r.share))
+    .on('pointermove', (ev, r) => tip.show(ev, [r.field_name, `${conf === 'All' ? 'All three' : conf}, ${r.year}`, `${tpPct(+r.share)} of presentations (${r.n} papers)`]))
+    .on('pointerleave', () => tip.hide());
+});
+</script>
+
+<script>
+// field picker and the three-conference line chart
+dash.draw('fieldpick', (sel) => {
+  const d = dash.data('field_share');
+  const names = d.status === 'ok' ? [...new Set(d.data.filter((r) => r.field_name !== 'Other').map((r) => r.field_name))].sort() : [];
+  sel.replaceChildren(...names.map((n) => new Option(n, n)));
+  if (!tpState.field || !names.includes(tpState.field)) tpState.field = names.includes('Sustainable finance & climate') ? 'Sustainable finance & climate' : names[0] || null;
+  if (tpState.field) sel.value = tpState.field;
+  sel.onchange = () => { tpState.field = sel.value; dash.draw('fieldline'); };
+});
+
+dash.draw('fieldline', (el) => {
+  const d = dash.data('field_share');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the field shares.' : '—'; return; }
+  const f = tpState.field;
+  const rows = d.data.filter((r) => r.field_name === f && r.conference !== 'All' && !(r.conference === 'AFA' && +r.year === 2015));
+  if (!rows.length) { el.textContent = '—'; return; }
+  const W = el.clientWidth || 700, H = 280, m = { l: 40, r: 56, t: 10, b: 26 };
+  const x = d3.scaleLinear(d3.extent(rows, (r) => +r.year), [m.l, W - m.r]);
+  const y = d3.scaleLinear([0, d3.max(rows, (r) => +r.share) * 1.1], [H - m.b, m.t]).nice();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', `Share of presentations in ${f} by year at AFA, WFA and SFS`);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 500 ? 4 : 8).tickFormat(d3.format('d')).tickSizeOuter(0))
+    .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => (v * 100).toFixed(0) + '%').tickSize(-(W - m.l - m.r)))
+    .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  const tip = tpTip(el);
+  for (const c of ['AFA', 'WFA', 'SFS']) {
+    const s = rows.filter((r) => r.conference === c).sort((a, b) => a.year - b.year);
+    if (!s.length) continue;
+    const col = dash.colors[tpConfColor[c]];
+    svg.append('path').datum(s).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2)
+      .attr('d', d3.line((r) => x(+r.year), (r) => y(+r.share)));
+    svg.append('g').selectAll('circle').data(s).join('circle').attr('cx', (r) => x(+r.year)).attr('cy', (r) => y(+r.share)).attr('r', 4)
+      .style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+      .on('pointermove', (ev, r) => tip.show(ev, [`${c} ${r.year}`, f, `${tpPct(+r.share)} of presentations (${r.n} papers)`]))
+      .on('pointerleave', () => tip.hide());
+    const last = s[s.length - 1];
+    svg.append('text').attr('class', 'lbl').attr('x', x(+last.year) + 7).attr('y', y(+last.share)).attr('dy', '0.35em').text(c);
+  }
+});
+</script>
+
+<script>
+// rising and fading sub-topics (lollipop)
+dash.draw('movers', (el) => {
+  const d = dash.data('subtopic_change');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the sub-topic changes.' : '—'; return; }
+  const all = d.data.filter((r) => r.primary !== '0.0').map((r) => ({ ...r, ch: +r.change_pp, e: +r['2016-18'], l: +r['2023-26'] }));
+  const sorted = all.sort((a, b) => b.ch - a.ch);
+  const sel = [...sorted.slice(0, 12), ...sorted.slice(-12)];
+  const W = el.clientWidth || 600, rowH = 22, m = { l: Math.min(250, W * 0.48), r: 16, t: 6, b: 28 };
+  const H = m.t + sel.length * rowH + m.b;
+  const lim = d3.max(sel, (r) => Math.abs(r.ch)) * 1.08;
+  const x = d3.scaleLinear([-lim, lim], [m.l, W - m.r]);
+  const y = d3.scaleBand(sel.map((r) => r.primary), [m.t, H - m.b]).padding(0.3);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Twelve fastest-rising and twelve fastest-falling sub-topics, change in share of presentations');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => (v > 0 ? '+' : '') + v.toFixed(0)).tickSize(-(H - m.b - m.t)))
+    .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)');
+  const tip = tpTip(el);
+  const up = dash.colors[7], dn = dash.colors[0];
+  const g = svg.append('g').selectAll('g').data(sel).join('g');
+  g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', (r) => y(r.primary) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .text((r) => { const t = r.name; const max = Math.floor(m.l / 6.2); return t.length > max ? t.slice(0, max - 1) + '…' : t; });
+  g.append('line').attr('x1', x(0)).attr('x2', (r) => x(r.ch)).attr('y1', (r) => y(r.primary) + y.bandwidth() / 2).attr('y2', (r) => y(r.primary) + y.bandwidth() / 2)
+    .style('stroke', (r) => (r.ch > 0 ? up : dn)).attr('stroke-width', 2);
+  g.append('circle').attr('cx', (r) => x(r.ch)).attr('cy', (r) => y(r.primary) + y.bandwidth() / 2).attr('r', 5)
+    .style('fill', (r) => (r.ch > 0 ? up : dn)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  g.append('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.primary) - 3).attr('height', y.bandwidth() + 6).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, [`${r.name} (${r.primary})`, r.field, `${tpPct(r.e)} in 2016–18 → ${tpPct(r.l)} in 2023–26`, `${r.ch > 0 ? '+' : ''}${r.ch.toFixed(2)} pp; ${r.n_late} presentations in 2023–26`]))
+    .on('pointerleave', () => tip.hide());
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').text('percentage points');
+});
+</script>
+
+<script>
+// conference tilt (diverging heatmap)
+dash.draw('tilt', (el) => {
+  const d = dash.data('conference_tilt');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the conference comparison.' : '—'; return; }
+  const rows = d.data.filter((r) => r.field_name !== 'Other').sort((a, b) => b.pooled_share - a.pooled_share);
+  const confs = ['AFA', 'WFA', 'SFS'];
+  const W = el.clientWidth || 500, cellH = 24, left = Math.min(240, W * 0.55), top = 22, H = top + rows.length * cellH + 4;
+  const x = d3.scaleBand(confs, [left, W - 4]).padding(0.06);
+  const y = d3.scaleBand(rows.map((r) => r.field_name), [top, H - 4]).padding(0.08);
+  const lim = d3.max(rows, (r) => d3.max(confs, (c) => Math.abs(+r[c])));
+  const color = d3.scaleDiverging([-lim, 0, lim], tpDiv);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Each conference field share minus the pooled share, 2021 to 2026');
+  svg.append('g').selectAll('text').data(confs).join('text').attr('class', 'lbl').attr('x', (c) => x(c) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').text((c) => c);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('x', left - 6).attr('y', (r) => y(r.field_name) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .text((r) => { const t = tpShort(r.field_name) + ` (${(+r.pooled_share).toFixed(1)}%)`; const max = Math.floor(left / 6.2); return t.length > max ? t.slice(0, max - 1) + '…' : t; });
+  const tip = tpTip(el);
+  const cells = rows.flatMap((r) => confs.map((c) => ({ f: r.field_name, c, v: +r[c], p: +r.pooled_share })));
+  const g = svg.append('g').selectAll('g').data(cells).join('g');
+  g.append('rect').attr('x', (k) => x(k.c)).attr('y', (k) => y(k.f)).attr('width', x.bandwidth()).attr('height', y.bandwidth()).attr('rx', 2).attr('fill', (k) => color(k.v))
+    .on('pointermove', (ev, k) => tip.show(ev, [`${k.c}: ${k.f}`, `${(k.p + k.v).toFixed(1)}% of ${k.c}'s presentations vs ${k.p.toFixed(1)}% pooled`, `${k.v > 0 ? '+' : ''}${k.v.toFixed(1)} pp`]))
+    .on('pointerleave', () => tip.hide());
+  g.append('text').attr('x', (k) => x(k.c) + x.bandwidth() / 2).attr('y', (k) => y(k.f) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'middle')
+    .style('fill', (k) => (Math.abs(k.v) > 0.6 * lim ? '#ffffff' : '#22242a')).style('pointer-events', 'none')
+    .text((k) => (k.v > 0 ? '+' : '') + k.v.toFixed(1));
+});
+</script>
+
+<script>
+// emerging themes: small multiples
+dash.draw('themes', (el) => {
+  const d = dash.data('themes');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the themes.' : '—'; return; }
+  const conf = tpState.themeConf;
+  const rows = d.data.filter((r) => r.conference === conf && +r.year >= 2016 && +r.year <= 2026).map((r) => ({ ...r, y: +r.year, s: +r.share }));
+  if (!rows.length) { el.textContent = 'No presentations for this choice.'; return; }
+  const by = d3.group(rows, (r) => r.theme);
+  const rise = [...by].map(([t, v]) => [t, d3.mean(v.filter((r) => r.y >= 2024), (r) => r.s) - d3.mean(v.filter((r) => r.y <= 2018), (r) => r.s)]).sort((a, b) => b[1] - a[1]);
+  const W = el.clientWidth || 800;
+  const cols = W < 520 ? 2 : W < 900 ? 3 : 6;
+  const pw = W / cols, ph = 118, m = { l: 8, r: 34, t: 22, b: 16 };
+  const H = Math.ceil(rise.length / cols) * ph;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', `Share of presentations mentioning each emerging theme, 2016 to 2026, ${conf === 'All' ? 'all three conferences' : conf}`);
+  const tip = tpTip(el);
+  const x = d3.scaleLinear([2016, 2026], [m.l, pw - m.r]);
+  rise.forEach(([t], i) => {
+    const s = by.get(t).sort((a, b) => a.y - b.y);
+    const gx = (i % cols) * pw, gy = Math.floor(i / cols) * ph;
+    const y = d3.scaleLinear([0, Math.max(0.02, d3.max(s, (r) => r.s) * 1.15)], [ph - m.b, m.t]);
+    const g = svg.append('g').attr('transform', `translate(${gx},${gy})`);
+    const name = t.replace(' (PE / VC / private credit)', ' (PE/VC/credit)').replace(' / central banks', '');
+    g.append('text').attr('class', 'lbl').attr('x', m.l).attr('y', 12).text(name.length > pw / 6.4 ? name.slice(0, Math.floor(pw / 6.4) - 1) + '…' : name);
+    g.append('line').attr('x1', m.l).attr('x2', pw - m.r).attr('y1', ph - m.b).attr('y2', ph - m.b).attr('stroke', 'var(--cds-chart-axis)');
+    g.append('path').datum(s).style('fill', dash.colors[0]).attr('fill-opacity', 0.15).attr('d', d3.area((r) => x(r.y), ph - m.b, (r) => y(r.s)));
+    g.append('path').datum(s).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2).attr('d', d3.line((r) => x(r.y), (r) => y(r.s)));
+    const last = s[s.length - 1];
+    g.append('text').attr('x', x(last.y) + 4).attr('y', y(last.s)).attr('dy', '0.35em').text(tpPct(last.s));
+    g.append('text').attr('x', m.l).attr('y', ph - 3).text('2016');
+    g.append('text').attr('x', pw - m.r).attr('y', ph - 3).attr('text-anchor', 'end').text('2026');
+    g.append('rect').attr('x', m.l).attr('y', m.t).attr('width', pw - m.l - m.r).attr('height', ph - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const yr = Math.round(x.invert(px));
+        const r = s.find((q) => q.y === yr) || last;
+        tip.show(ev, [t, `${conf === 'All' ? 'All three' : conf}, ${r.y}`, `${tpPct(r.s)} of presentations (${r.n} papers)`]);
+      })
+      .on('pointerleave', () => tip.hide());
+  });
+});
+</script>
+
+<script>
+// method layers: shared order, colors, legend swatches, and the reader's picks for the new sections
+window.tpLayers = ['Empirical', 'Empirical + motivating model', 'Main model + main data', 'Main model + illustrative data', 'Pure theory'];
+window.tpLayerShort = ['Empirical', 'Emp. + motivating model', 'Model + data', 'Model + illustrative data', 'Theory'];
+window.tpLayerColor = (k) => dash.colors[k];
+tpState.novelty = '';
+tpState.newTopic = 'generative ai';
+document.querySelectorAll('.tp-layer-legend span').forEach((s) => s.style.setProperty('--sw', dash.colors[+s.dataset.k]));
+document.querySelectorAll('#nov-pick').forEach((s) => s.addEventListener('change', () => { tpState.novelty = s.value; dash.draw('bursttable'); }));
+document.querySelectorAll('#burst-top').forEach((s) => s.addEventListener('change', () => { tpState.burstTop = s.value; dash.draw('bursttable'); }));
+</script>
+
+<script>
+// numbers in the method sentence: each element names its own row in data-where
+dash.draw('lt', (el) => {
+  const d = dash.data('method_layers');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const q = new URLSearchParams(el.dataset.where.replace(/&amp;/g, '&'));
+  const r = d.data.find((x) => x.year === q.get('year') && x.layer === q.get('layer'));
+  el.textContent = r ? tpPct(+r.share, 0) : '—';
+});
+
+// line chart: five method groups by year
+dash.draw('layers', (el) => {
+  const d = dash.data('method_layers');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the method shares.' : '—'; return; }
+  const rows = d.data.map((r) => ({ ...r, y: +r.year, s: +r.share, k: +r.order }));
+  const years = [...new Set(rows.map((r) => r.y))].sort((a, b) => a - b);
+  const W = el.clientWidth || 700, H = 300, m = { l: 40, r: 12, t: 10, b: 26 };
+  const x = d3.scalePoint(years, [m.l, W - m.r]);
+  const y = d3.scaleLinear([0, d3.max(rows, (r) => r.s) * 1.05], [H - m.b, m.t]).nice();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Share of presentations in five method groups by year, 2016 to 2026');
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => (v * 100).toFixed(0) + '%').tickSize(-(W - m.l - m.r)))
+    .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v) => (W < 560 ? "'" + String(v).slice(2) : v)).tickSize(0))
+    .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+  const by = d3.group(rows, (r) => r.k);
+  for (const [k, rs] of by) {
+    rs.sort((a, b) => a.y - b.y);
+    svg.append('path').datum(rs).attr('fill', 'none').style('stroke', tpLayerColor(k)).attr('stroke-width', 2)
+      .attr('d', d3.line().x((r) => x(r.y)).y((r) => y(r.s)));
+  }
+  const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+  const dots = svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.y)).attr('cy', (r) => y(r.s)).attr('r', 3)
+    .style('fill', (r) => tpLayerColor(r.k)).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+  const tip = tpTip(el);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev);
+      const yr = years.reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
+      cross.attr('x1', x(yr)).attr('x2', x(yr)).attr('visibility', 'visible');
+      dots.attr('r', (r) => (r.y === yr ? 5 : 3));
+      const rs = rows.filter((r) => r.y === yr).sort((a, b) => a.k - b.k);
+      tip.show(ev, [`${yr} (${rs[0].n} presentations)`, ...rs.map((r) => `${tpLayers[r.k]}: ${tpPct(r.s)}`)]);
+    })
+    .on('pointerleave', () => { tip.hide(); cross.attr('visibility', 'hidden'); dots.attr('r', 3); });
+});
+
+// stacked bars: conference x period
+dash.draw('layerconf', (el) => {
+  const d = dash.data('method_layers_conf');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the conference method mix.' : '—'; return; }
+  const rows = d.data.map((r) => ({ ...r, s: +r.share, k: +r.order, key: r.conference + ' ' + r.period }));
+  const keys = [...new Set(rows.map((r) => r.key))];
+  const W = el.clientWidth || 500, rowH = 30, m = { l: 92, r: 8, t: 4, b: 4 };
+  const confGap = 10, H = m.t + keys.length * rowH + 2 * confGap + m.b;
+  const ypos = new Map(keys.map((k, i) => [k, m.t + i * rowH + Math.floor(i / 3) * confGap]));
+  const x = d3.scaleLinear([0, 1], [m.l, W - m.r]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Method mix of each conference in 2016-18, 2019-22 and 2023-26, stacked to 100 percent');
+  svg.append('g').selectAll('text').data(keys).join('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', (k) => ypos.get(k) + rowH / 2 - 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .text((k) => k.replace('SFS', 'SFS'));
+  const tip = tpTip(el);
+  for (const k of keys) {
+    let acc = 0;
+    const rs = rows.filter((r) => r.key === k).sort((a, b) => a.k - b.k);
+    for (const r of rs) {
+      const x0 = acc; acc += r.s;
+      const g = svg.append('g');
+      g.append('rect').attr('x', x(x0) + 1).attr('width', Math.max(0, x(acc) - x(x0) - 2)).attr('y', ypos.get(k)).attr('height', rowH - 8).attr('rx', 2)
+        .style('fill', tpLayerColor(r.k))
+        .on('pointermove', (ev) => tip.show(ev, [`${r.conference}, ${r.period}`, `${tpLayers[r.k]}: ${tpPct(r.s)}`, `${r.n} presentations`]))
+        .on('pointerleave', () => tip.hide());
+      if (x(acc) - x(x0) > 30) {
+        g.append('text').attr('x', (x(x0) + x(acc)) / 2).attr('y', ypos.get(k) + (rowH - 8) / 2).attr('dy', '0.35em').attr('text-anchor', 'middle')
+          .style('fill', '#ffffff').style('pointer-events', 'none').text((r.s * 100).toFixed(0));
+      }
+    }
+  }
+});
+
+// dumbbell: theory schools, early vs late share
+dash.draw('schools', (el) => {
+  const d = dash.data('schools');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the schools.' : '—'; return; }
+  const rows = d.data.filter((r) => r.school !== 'T00').map((r) => ({ ...r, e: +r.early_pct, l: +r.late_pct, ch: +r.change_pp }))
+    .sort((a, b) => b.ch - a.ch);
+  const W = el.clientWidth || 500, rowH = 24, m = { l: Math.min(230, W * 0.5), r: 44, t: 4, b: 26 };
+  const H = m.t + rows.length * rowH + m.b;
+  const x = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.e, r.l)) * 1.05], [m.l, W - m.r]).nice();
+  const y = d3.scaleBand(rows.map((r) => r.school), [m.t, H - m.b]).padding(0.3);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Share of model-based presentations in each theory school, 2016-18 versus 2023-26');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => v + '%').tickSize(-(H - m.b - m.t)))
+    .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  const up = dash.colors[7], dn = dash.colors[0];
+  const tip = tpTip(el);
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  const cy = (r) => y(r.school) + y.bandwidth() / 2;
+  g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .text((r) => { const t = r.name.replace(/^T00:/, ''); const max = Math.floor(m.l / 6.2); return t.length > max ? t.slice(0, max - 1) + '…' : t; });
+  g.append('line').attr('x1', (r) => x(r.e)).attr('x2', (r) => x(r.l)).attr('y1', cy).attr('y2', cy).style('stroke', (r) => (r.ch > 0 ? up : dn)).attr('stroke-width', 2);
+  g.append('circle').attr('cx', (r) => x(r.e)).attr('cy', cy).attr('r', 4).style('fill', 'var(--cds-chart-muted)');
+  g.append('circle').attr('cx', (r) => x(r.l)).attr('cy', cy).attr('r', 5).style('fill', (r) => (r.ch > 0 ? up : dn)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  g.append('text').attr('x', W - 2).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'num')
+    .attr('data-source', 'schools').attr('data-field', 'change_pp').attr('data-where', (r) => 'school=' + encodeURIComponent(r.school))
+    .text((r) => (r.ch > 0 ? '+' : '') + r.ch.toFixed(1));
+  g.append('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.school) - 3).attr('height', y.bandwidth() + 6).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, [r.name.replace(/^T00:/, '') + ` (${r.school.split(':')[0]})`, `${r.e.toFixed(1)}% in 2016–18 → ${r.l.toFixed(1)}% in 2023–26`, `${r.ch > 0 ? '+' : ''}${r.ch.toFixed(1)} pp; ${r.n_all} presentations in all years`]))
+    .on('pointerleave', () => tip.hide());
+  svg.append('text').attr('x', W - 2).attr('y', H - 4).attr('text-anchor', 'end').text('pp');
+});
+
+// small multiples: burst themes by year
+dash.draw('bursts', (el) => {
+  const d = dash.data('burst_themes');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the burst themes.' : '—'; return; }
+  const rows = d.data.map((r) => ({ ...r, y: +r.year, s: +r.share, n: +r.n }));
+  const themes = [...new Set(rows.map((r) => r.theme))];
+  const W = el.clientWidth || 700, cols = W < 480 ? 1 : W < 760 ? 2 : W < 1050 ? 3 : 4;
+  const pw = W / cols, ph = 112, pad = { l: 34, r: 8, t: 34, b: 18 };
+  const H = Math.ceil(themes.length / cols) * ph;
+  const years = d3.range(2016, 2027);
+  const ymax = d3.max(rows, (r) => r.s);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Share of presentations in each burst theme by year, one small chart per theme');
+  const tip = tpTip(el);
+  themes.forEach((t, i) => {
+    const ox = (i % cols) * pw, oy = Math.floor(i / cols) * ph;
+    const g = svg.append('g').attr('transform', `translate(${ox},${oy})`);
+    const x = d3.scalePoint(years, [pad.l, pw - pad.r]);
+    const y = d3.scaleLinear([0, ymax], [ph - pad.b, pad.t]);
+    const rs = rows.filter((r) => r.theme === t).sort((a, b) => a.y - b.y);
+    g.append('text').attr('class', 'lbl').attr('x', pad.l).attr('y', 12).text(t);
+    g.append('text').attr('x', pad.l).attr('y', 26).attr('class', 'num')
+      .attr('data-source', 'burst_themes').attr('data-field', 'ratio').attr('data-where', `theme=${encodeURIComponent(t)}&year=2016`)
+      .text(`${(+rs[0].ratio).toFixed(1)}× its 2016–21 share`);
+    g.append('g').attr('transform', `translate(${pad.l},0)`).call(d3.axisLeft(y).ticks(2).tickFormat((v) => (v * 100).toFixed(0) + '%').tickSize(-(pw - pad.l - pad.r)))
+      .call((a) => a.select('.domain').remove()).call((a) => a.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+    g.append('g').attr('transform', `translate(0,${ph - pad.b})`).call(d3.axisBottom(x).tickValues([2016, 2022, 2026]).tickFormat((v) => "'" + String(v).slice(2)).tickSize(0))
+      .call((a) => a.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+    g.append('line').attr('x1', x(2022)).attr('x2', x(2022)).attr('y1', pad.t).attr('y2', ph - pad.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    g.append('path').datum(rs).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2).attr('d', d3.line().x((r) => x(r.y)).y((r) => y(r.s)));
+    g.append('rect').attr('x', pad.l).attr('y', pad.t).attr('width', pw - pad.l - pad.r).attr('height', ph - pad.t - pad.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const r = rs.reduce((a, b) => (Math.abs(x(b.y) - px) < Math.abs(x(a.y) - px) ? b : a));
+        tip.show(ev, [`${t}, ${r.y}`, `${r.n} presentations, ${tpPct(r.s)} of the year's program`]);
+      })
+      .on('pointerleave', () => tip.hide());
+  });
+});
+
+// table: burst topics, filtered by SSRN novelty
+dash.draw('bursttable', (el) => {
+  const d = dash.data('burst_topics');
+  el.replaceChildren();
+  if (d.status !== 'ok') {
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8;
+    td.textContent = d.status === 'error' ? 'Could not load the burst topics.' : '—'; tr.appendChild(td); el.appendChild(tr); return;
+  }
+  const label = { 'A new': 'New', 'B accelerating': 'Accelerating', 'C established': 'Established' };
+  const rows = tpTop(d.data.filter((r) => !tpState.novelty || r.novelty === tpState.novelty), tpState.burstTop);
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = encodeURIComponent(r.topic);
+    const cells = [r.topic, r.theme || '', r.early, r.recent, tpX(r.ratio), r.ssrn_pre2019,
+      r.ssrn_ratio === null || r.ssrn_ratio === '' ? '—' : tpX(r.ssrn_ratio), label[r.novelty] || r.novelty];
+    cells.forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i >= 2 && i <= 6) td.className = 'r num'; tr.appendChild(td); });
+    el.appendChild(tr);
+  }
+});
+
+// topic picker and table: 2026-27 papers
+dash.draw('newpick', (sel) => {
+  const d = dash.data('new_papers_2026_27');
+  if (d.status !== 'ok') { sel.replaceChildren(); return; }
+  const counts = d3.rollups(d.data, (v) => v.length, (r) => r.topic).sort((a, b) => b[1] - a[1]);
+  sel.replaceChildren(...counts.map(([t, n]) => new Option(`${t} (${n})`, t)));
+  sel.value = tpState.newTopic;
+  sel.onchange = () => { tpState.newTopic = sel.value; dash.draw('newtable'); };
+});
+dash.draw('newtable', (el) => {
+  const d = dash.data('new_papers_2026_27');
+  el.replaceChildren();
+  if (d.status !== 'ok') {
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3;
+    td.textContent = d.status === 'error' ? 'Could not load the papers.' : '—'; tr.appendChild(td); el.appendChild(tr); return;
+  }
+  for (const r of d.data.filter((x) => x.topic === tpState.newTopic)) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = [r.topic, r.year, r.conference, r.title].map(encodeURIComponent).join(',');
+    for (const v of [r.year, r.conference, r.title]) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
+    el.appendChild(tr);
+  }
+});
+
+// heat grid: events x year
+dash.draw('events', (el) => {
+  const d = dash.data('events');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the events.' : '—'; return; }
+  const rows = d.data.map((r) => ({ ...r, y: +r.year, n: +r.n }));
+  const evs = [...d3.group(rows, (r) => r.event)].map(([e, rs]) => ({ e, date: rs[0].date, total: +rs[0].total })).sort((a, b) => d3.ascending(a.date, b.date));
+  const years = d3.range(2015, 2028);
+  const W = el.clientWidth || 700, narrow = W < 600;
+  const left = narrow ? 160 : 300, top = 22, cell = 20, H = top + evs.length * cell + 4;
+  const x = d3.scaleBand(years, [left, W - 40]).padding(0.08);
+  const y = d3.scaleBand(evs.map((v) => v.e), [top, H - 4]).padding(0.08);
+  const max = d3.max(rows, (r) => r.n);
+  const color = d3.scaleSequentialSqrt([0, max], tpSeq);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Presentations naming each news or regulation event, by year, with the event year outlined');
+  svg.append('g').selectAll('text').data(years).join('text').attr('x', (v) => x(v) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').text((v) => "'" + String(v).slice(2));
+  svg.append('text').attr('x', W - 2).attr('y', 14).attr('text-anchor', 'end').text('total');
+  const fmt = d3.utcFormat('%b %Y');
+  svg.append('g').selectAll('text').data(evs).join('text').attr('class', 'lbl').attr('x', left - 6).attr('y', (v) => y(v.e) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .text((v) => { const t = narrow ? v.e : `${v.e} (${fmt(new Date(v.date + '-01T00:00:00Z'))})`; const mx = Math.floor(left / 6.0); return t.length > mx ? t.slice(0, mx - 1) + '…' : t; });
+  svg.append('g').selectAll('text').data(evs).join('text').attr('class', 'num').attr('x', W - 2).attr('y', (v) => y(v.e) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .attr('data-source', 'events').attr('data-field', 'total').attr('data-where', (v) => `event=${encodeURIComponent(v.e)}&year=2015`).text((v) => v.total);
+  const tip = tpTip(el);
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  g.append('rect').attr('x', (r) => x(r.y)).attr('y', (r) => y(r.event)).attr('width', x.bandwidth()).attr('height', y.bandwidth()).attr('rx', 2)
+    .attr('fill', (r) => (r.n ? color(r.n) : 'transparent')).style('stroke', (r) => (+r.date.slice(0, 4) === r.y ? 'var(--color-fg)' : 'var(--cds-chart-grid)'))
+    .attr('stroke-width', (r) => (+r.date.slice(0, 4) === r.y ? 1.5 : 1))
+    .on('pointermove', (ev, r) => tip.show(ev, [`${r.event}, ${r.y}`, `${r.n} presentation${r.n === 1 ? '' : 's'}`, `Event: ${fmt(new Date(r.date + '-01T00:00:00Z'))} (${r.type})`]))
+    .on('pointerleave', () => tip.hide());
+  g.filter((r) => r.n > 0).append('text').attr('x', (r) => x(r.y) + x.bandwidth() / 2).attr('y', (r) => y(r.event) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'middle')
+    .style('fill', (r) => (r.n > max * 0.35 ? '#ffffff' : '#22242a')).style('pointer-events', 'none').style('font-size', '10px').text((r) => r.n);
+});
+</script>
+
+<script>
+// databases: the reader's novelty pick, then the dumbbell and the two tables
+tpState.dbNovelty = '';
+document.querySelectorAll('#dbnov-pick').forEach((s) => s.addEventListener('change', () => { tpState.dbNovelty = s.value; dash.draw('dbemtable'); }));
+document.querySelectorAll('#dbem-top').forEach((s) => s.addEventListener('change', () => { tpState.dbemTop = s.value; dash.draw('dbemtable'); }));
+
+dash.draw('dbtop', (el) => {
+  const d = dash.data('db_top');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the database ranking.' : '—'; return; }
+  const rows = d.data.map((r) => ({ ...r, e: +r.share_early_pct, l: +r.share_recent_pct, n: +r.papers_any }));
+  const W = el.clientWidth || 600, rowH = 24, m = { l: Math.min(230, W * 0.45), r: 48, t: 4, b: 26 };
+  const H = m.t + rows.length * rowH + m.b;
+  const x = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.e, r.l)) * 1.04], [m.l, W - m.r]).nice();
+  const y = d3.scaleBand(rows.map((r) => r.database), [m.t, H - m.b]).padding(0.3);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Share of presentations with data that name each of the 25 most-named databases, 2015-21 versus 2022-27');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => v + '%').tickSize(-(H - m.b - m.t)))
+    .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  const up = dash.colors[7], dn = dash.colors[0];
+  const tip = tpTip(el);
+  const cy = (r) => y(r.database) + y.bandwidth() / 2;
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .text((r) => { const t = r.label; const mx = Math.floor(m.l / 6.2); return t.length > mx ? t.slice(0, mx - 1) + '…' : t; });
+  g.append('line').attr('x1', (r) => x(r.e)).attr('x2', (r) => x(r.l)).attr('y1', cy).attr('y2', cy).style('stroke', (r) => (r.l > r.e ? up : dn)).attr('stroke-width', 2);
+  g.append('circle').attr('cx', (r) => x(r.e)).attr('cy', cy).attr('r', 4).style('fill', 'var(--cds-chart-muted)');
+  g.append('circle').attr('cx', (r) => x(r.l)).attr('cy', cy).attr('r', 5).style('fill', (r) => (r.l > r.e ? up : dn)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  g.append('text').attr('class', 'num').attr('x', W - 2).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end')
+    .attr('data-source', 'db_top').attr('data-field', 'papers_any').attr('data-where', (r) => 'database=' + encodeURIComponent(r.database))
+    .text((r) => r.n.toLocaleString());
+  g.append('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.database) - 3).attr('height', y.bandwidth() + 6).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, [r.label, `${r.e.toFixed(1)}% of presentations with data in 2016–21 → ${r.l.toFixed(1)}% in 2022–26`, `${r.n} papers`]))
+    .on('pointerleave', () => tip.hide());
+  svg.append('text').attr('x', W - 2).attr('y', H - 4).attr('text-anchor', 'end').text('papers');
+});
+
+window.tpTableRows = (el, rows, cols, numFrom, numTo, keyFn) => {
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    if (keyFn) tr.dataset.key = keyFn(r);
+    cols.forEach((v, i) => { const td = document.createElement('td'); td.textContent = v(r); if (i >= numFrom && i <= numTo) td.className = 'r num'; tr.appendChild(td); });
+    el.appendChild(tr);
+  }
+};
+// a share multiple: 'new' when there was no early share; two decimals below 10 so 1.97 does not read as 2.0
+window.tpX = (v) => (v === null || v === '' || v === undefined || !isFinite(+v) ? 'new' : (+v < 10 ? (+v).toFixed(2) : (+v).toFixed(0)) + '×');
+window.tpTableMsg = (el, n, text) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = n; td.textContent = text; tr.appendChild(td); el.appendChild(tr); };
+
+dash.draw('dbemtable', (el) => {
+  const d = dash.data('db_emerging');
+  el.replaceChildren();
+  if (d.status !== 'ok') { tpTableMsg(el, 7, d.status === 'error' ? 'Could not load the emerging databases.' : '—'); return; }
+  const rows = tpTop(d.data.filter((r) => !tpState.dbNovelty || r.ssrn_class === tpState.dbNovelty), tpState.dbemTop);
+  const f1 = (v) => (+v).toFixed(1) + '%';
+  tpTableRows(el, rows, [(r) => r.label, (r) => r.papers_any, (r) => r.recent_papers, (r) => f1(r.share_early_pct), (r) => f1(r.share_recent_pct),
+    (r) => tpX(r.ratio),
+    (r) => r.ssrn_class.replace(' on SSRN', '')], 1, 5, (r) => encodeURIComponent(r.database));
+});
+
+dash.draw('afa27table', (el) => {
+  const d = dash.data('afa2027_preview');
+  el.replaceChildren();
+  if (d.status !== 'ok') { tpTableMsg(el, 6, d.status === 'error' ? 'Could not load the AFA 2027 preview.' : '—'); return; }
+  const label = { 'A new': 'New', 'B accelerating': 'Accelerating', 'C established': 'Established' };
+  tpTableRows(el, d.data, [(r) => r.topic, (r) => r.afa_2022_26, (r) => r.afa_2027, (r) => tpX(r.ratio), (r) => r.ssrn_pre2019,
+    (r) => label[r.novelty] || r.novelty], 1, 4, (r) => encodeURIComponent(r.topic));
+});
+
+dash.draw('dbnewtable', (el) => {
+  const d = dash.data('db_new');
+  el.replaceChildren();
+  if (d.status !== 'ok') { tpTableMsg(el, 3, d.status === 'error' ? 'Could not load the new names.' : '—'); return; }
+  tpTableRows(el, d.data, [(r) => r.source_name || r.candidate, (r) => r.papers_2022_27, (r) => r.papers_2015_21], 1, 2, (r) => encodeURIComponent(r.candidate));
+});
+</script>

@@ -1,0 +1,135 @@
+topic,theme,early,recent,recent_papers,both_raters,ratio,ssrn_pre2019,ssrn_ratio,novelty
+covid 19,Pandemic,35,82,72,0.58,2.74,44,2.9,B accelerating
+retail investors,Retail trading & market structure,23,44,39,0.49,2.24,706,2.1,B accelerating
+generative ai,AI & LLMs,1,40,34,0.76,46.75,8,132.3,B accelerating
+demand elasticity,Demand systems & inelastic markets,5,36,26,0.31,8.41,53,3.1,B accelerating
+transition risk,Climate & carbon,6,32,25,0.36,6.23,75,7.5,B accelerating
+esg,ESG & stewardship,9,30,22,0.18,3.9,274,5.8,B accelerating
+calibrated model,,15,28,24,0.04,2.18,142,1.2,C established
+passive investing,Demand systems & inelastic markets,9,23,19,0.21,2.99,64,1.0,C established
+convenience yield,,6,22,18,0.28,4.28,140,1.0,C established
+supply chain,,12,21,21,0.43,2.04,363,2.5,B accelerating
+artificial intelligence,AI & LLMs,4,21,21,0.48,6.14,253,5.3,B accelerating
+credit line,,9,19,14,0.5,2.47,219,1.0,C established
+cost of capital,,5,17,14,0.36,3.97,2031,0.8,C established
+demand system,Demand systems & inelastic markets,2,16,10,0.2,9.35,30,1.6,C established
+financial inclusion,,8,16,14,0.36,2.34,486,2.0,C established
+job posting,Labor & discrimination,7,15,13,0.62,2.5,6,6.5,B accelerating
+decentralized finance,"Crypto, DeFi & stablecoins",0,15,12,0.42,,17,27.1,B accelerating
+credit card,,8,15,13,0.46,2.19,787,0.8,C established
+interest rate risk,Monetary tightening & rate risk,4,15,13,0.46,4.38,610,0.8,C established
+supervisory data,,7,14,11,0.36,2.34,36,1.8,C established
+greenwashing,Climate & carbon,0,14,10,0.2,,7,17.3,B accelerating
+fomc announcement,,5,14,10,0.0,3.27,52,1.8,C established
+employer employee data,Labor & discrimination,3,14,11,0.0,5.45,30,1.9,C established
+divestment,Climate & carbon,3,13,11,0.55,5.07,126,2.1,B accelerating
+welfare analysis,,4,13,10,0.0,3.8,86,1.2,C established
+new keynesian model,,4,13,12,0.08,3.8,194,0.8,C established
+homeowners insurance,Climate & carbon,0,13,10,0.9,,16,2.6,B accelerating
+climate risk,Climate & carbon,6,13,11,0.18,2.53,389,4.8,B accelerating
+credit registry,,7,12,11,0.73,2.0,70,0.6,C established
+currency hedging,,1,12,9,0.33,14.02,106,0.8,C established
+subjective belief,,2,12,9,0.22,7.01,41,2.3,B accelerating
+paycheck protection program,Pandemic,4,12,10,0.7,3.51,1,2.3,A new
+racial disparity,Labor & discrimination,5,12,9,0.22,2.8,31,3.3,B accelerating
+nonbank financial intermediation,,7,12,11,0.36,2.0,321,1.0,C established
+bond issuance,,7,12,11,0.0,2.0,190,1.6,C established
+proxy voting,ESG & stewardship,6,12,11,0.36,2.34,101,1.2,C established
+disaster risk,,5,12,8,0.5,2.8,106,1.1,C established
+environmental regulation,Climate & carbon,3,12,8,0.25,4.68,54,5.2,B accelerating
+401(k),,4,11,8,0.38,3.21,45,1.4,C established
+racial discrimination,Labor & discrimination,3,11,9,0.33,4.28,36,2.9,B accelerating
+high frequency identification,,5,11,9,0.44,2.57,21,1.4,C established
+emission,Climate & carbon,1,11,11,0.0,12.86,345,5.1,B accelerating
+remote work,Labor & discrimination,1,11,9,0.78,12.86,2,6.2,A new
+impact investing,ESG & stewardship,6,11,10,0.6,2.14,57,1.8,C established
+monetary policy tightening,Monetary tightening & rate risk,3,10,9,0.11,3.9,122,2.3,B accelerating
+hospital,,1,10,7,0.0,11.69,169,1.7,C established
+stablecoin,"Crypto, DeFi & stablecoins",0,10,9,0.67,,3,9.0,A new
+data sharing,"Data, privacy & open banking",1,10,9,0.11,11.69,13,2.8,B accelerating
+mortgage lock in,Monetary tightening & rate risk,0,10,7,0.86,,4,,B accelerating
+climate adaptation,Climate & carbon,0,9,8,0.12,,5,16.8,B accelerating
+loan officer,,4,9,8,0.62,2.63,176,0.6,C established
+credit risk,,3,9,7,0.0,3.51,4118,0.7,C established
+open banking,"Data, privacy & open banking",1,9,8,0.62,10.52,8,2.6,B accelerating
+return decomposition,,5,9,7,0.57,2.1,64,1.0,C established
+markup,,2,8,5,0.4,4.68,203,1.8,C established
+mechanism design,,4,8,7,0.29,2.34,134,0.7,C established
+managerial learning,,1,8,7,0.57,9.35,23,2.1,B accelerating
+asset demand,Demand systems & inelastic markets,2,8,6,0.33,4.68,90,2.0,C established
+uninsured deposits,Monetary tightening & rate risk,1,8,7,0.43,9.35,49,3.1,B accelerating
+political polarization,,1,8,8,0.38,9.35,7,3.5,B accelerating
+reinforcement learning,AI & LLMs,1,8,6,0.5,9.35,48,4.4,B accelerating
+index fund,,4,8,8,0.5,2.34,327,0.8,C established
+proxy advisor,ESG & stewardship,3,8,7,0.71,3.12,71,0.9,C established
+cbdc,"Crypto, DeFi & stablecoins",0,8,8,0.75,,30,3.8,B accelerating
+deposit rate,Monetary tightening & rate risk,2,8,8,0.5,4.68,243,1.0,C established
+data privacy,"Data, privacy & open banking",3,8,7,0.43,3.12,12,5.6,B accelerating
+financial advice,,3,8,5,0.2,3.12,183,0.9,C established
+spatial model,,0,7,5,0.0,,45,1.1,C established
+principal component analysis,,4,7,5,0.0,2.04,298,1.0,C established
+new keynesian,,4,7,6,0.0,2.04,331,0.9,C established
+monetary policy shock,,4,7,7,0.29,2.04,352,0.9,C established
+government debt,,4,7,6,0.17,2.04,436,0.9,C established
+income inequality,,4,7,6,0.0,2.04,265,1.0,C established
+greenium,Climate & carbon,0,7,6,0.33,,0,31.4,A new
+tax incentive,,2,7,5,0.2,4.09,289,1.2,C established
+asset demand system,Demand systems & inelastic markets,2,7,5,0.2,4.09,1,1.5,A new
+income risk,,1,7,7,0.57,8.18,232,1.0,C established
+deposit competition,Monetary tightening & rate risk,3,7,5,0.2,2.73,7,1.2,C established
+execution quality,Retail trading & market structure,2,7,6,0.0,4.09,68,1.6,C established
+bank branch,,2,7,7,0.29,4.09,169,1.4,C established
+search model,,4,7,6,0.5,2.04,95,1.3,C established
+target date fund,,4,7,6,0.67,2.04,97,1.0,C established
+survey forecast,,2,7,5,0.2,4.09,71,0.5,C established
+treasury market,,1,7,6,0.5,8.18,135,1.9,C established
+q theory,,2,7,6,0.67,4.09,120,1.1,C established
+monetary transmission,,2,7,5,0.2,4.09,244,0.6,C established
+soft information,,2,7,6,0.33,4.09,192,1.1,C established
+order routing,Retail trading & market structure,3,7,6,0.17,2.73,20,1.3,C established
+lender of last resort,,3,7,5,0.4,2.73,358,0.5,C established
+index reconstitution,,4,7,5,0.6,2.04,27,1.3,C established
+treasury auction,,2,7,7,0.57,4.09,64,0.7,C established
+stock return,,2,7,5,0.0,4.09,7184,1.0,C established
+option price,,4,7,6,0.0,2.04,1331,0.7,C established
+shareholder engagement,ESG & stewardship,3,7,7,0.0,2.73,54,1.4,C established
+mortgage origination,,3,7,6,0.0,2.73,98,1.0,C established
+ethereum,"Crypto, DeFi & stablecoins",0,6,5,0.6,,80,2.5,B accelerating
+cap and trade,Climate & carbon,3,6,5,0.8,2.34,38,2.8,B accelerating
+quantitative tightening,Monetary tightening & rate risk,0,6,5,0.4,,1,22.0,A new
+financial news,,2,6,5,0.0,3.51,52,1.6,C established
+housing return,,1,6,5,0.8,7.01,73,1.6,C established
+information experiment,,0,6,5,0.2,,1,7.7,A new
+fed information effect,Monetary tightening & rate risk,0,6,5,0.4,,0,2.2,A new
+decentralized exchange,"Crypto, DeFi & stablecoins",0,6,5,0.4,,1,10.0,A new
+fundraising,Private markets,3,6,5,0.2,2.34,176,1.3,C established
+investor demand,Demand systems & inelastic markets,1,6,5,0.4,7.01,141,1.7,C established
+wholesaler,Retail trading & market structure,0,6,5,0.4,,16,4.4,B accelerating
+emissions intensity,Climate & carbon,0,6,5,0.0,,1,11.5,A new
+equity term structure,,2,6,6,0.67,3.51,8,1.6,C established
+investor preference,,2,6,6,0.0,3.51,151,1.5,C established
+privacy,"Data, privacy & open banking",2,6,5,0.2,3.51,225,2.5,B accelerating
+network analysis,,1,6,6,0.17,7.01,182,1.1,C established
+paris agreement,Climate & carbon,2,6,5,0.2,3.51,11,8.0,B accelerating
+holdings data,,1,6,6,0.0,7.01,54,1.8,C established
+willingness to pay,,0,6,5,0.2,,222,1.4,C established
+forecast error,,0,6,5,0.0,,674,1.1,C established
+portfolio allocation,,3,6,6,0.0,2.34,639,1.1,C established
+debt sustainability,,0,5,5,0.2,,83,1.5,C established
+agency friction,,2,5,5,0.2,2.92,41,1.1,C established
+bond holding,,1,5,5,0.0,5.84,93,0.7,C established
+occupational choice,,1,5,5,0.2,5.84,45,1.8,C established
+mobile app,,0,5,5,0.6,,8,3.1,B accelerating
+financial literacy,,2,5,5,0.0,2.92,801,1.4,C established
+demand based asset pricing,,0,5,5,0.0,,0,,A new
+payment for order flow,,0,5,5,0.4,,23,15.0,B accelerating
+gender pay gap,Labor & discrimination,1,5,5,0.8,5.84,18,1.2,C established
+monetary shock,,0,5,5,0.2,,156,0.8,C established
+forbearance,Pandemic,0,5,5,0.4,,174,1.2,C established
+carbon tax,Climate & carbon,0,5,5,0.6,,26,4.0,B accelerating
+green bond,Climate & carbon,0,5,5,0.2,,30,5.2,B accelerating
+immigration,,2,5,5,0.8,2.92,149,1.3,C established
+passive fund,Demand systems & inelastic markets,2,5,5,0.0,2.92,40,1.1,C established
+board interlock,,2,5,5,0.4,2.92,47,0.8,C established
+intangible investment,,2,5,5,0.4,2.92,58,1.0,C established
+capital market assumption,,0,5,5,1.0,,5,5.0,B accelerating
