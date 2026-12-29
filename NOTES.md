@@ -43,11 +43,31 @@ Live about a minute after the push. Images on the live site are cached ~10 min; 
 | CV | replace `assets/cv.pdf` (served at `/cv.pdf`) |
 | portrait / banner | `assets/portrait.jpg`, `assets/banner.jpg` |
 | a project tile image | drop `assets/<slugified-heading>.jpg` (e.g. `fin-glove.jpg`); embedded automatically |
+| the Conference trends page | `content/conference_trends/` — `page.html` (section markup + d3 chart scripts), the 15 CSVs, `updates.yml` |
+| Trends page chrome, nav, mobile CSS | `templates/trends.html`; built by `build_trends.py`, called at the end of `build.py` |
 | layout / styling | `templates/home.html`, `templates/research.html`, `templates/placeholders.js` |
 | fonts | `templates/fonts/*.woff2` (Barlow Condensed 200–500, Inter 400/500; OFL) |
 | tab / touch icon | `assets/favicon.svg` (source), `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png` |
 
 `docs/` is generated — never edit it by hand.
+
+## Conference trends (added December 2026)
+
+`docs/trends.html` is built by `build_trends.py` from `content/conference_trends/` plus the chrome in
+`templates/trends.html`. d3 v7 is vendored at `templates/d3.v7.min.js` and copied to `docs/assets/` —
+no CDN, so the page works offline and behind the GFW like the rest of the site.
+
+The data comes from the research-radar project, not from this repo. To refresh it:
+
+1. copy the new CSVs into `content/conference_trends/`
+2. add a line to `content/conference_trends/updates.yml` saying what changed and when
+3. `python3 build.py`
+4. check `docs/trends.html` in a browser, then commit and push
+
+Do not hand-edit the CSVs or the numbers inside the chart scripts here; they are generated upstream.
+Ask the research-radar side instead. The nav order is Home · Research · Trends · Conferences on every
+page; `templates/trends.html` carries `.tp .row > * { min-width: 0 }` because a `<select>` is as wide
+as its longest option and would otherwise overrun its card on a phone.
 
 ## Design decisions (so we don't relitigate them)
 

@@ -61,6 +61,10 @@ nav a:hover, nav a.on { color: var(--accent-lt); }
 .tp h2::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); margin-bottom: .55rem; }
 .tp .lede#takeaway { font-size: 17px; }
 .tp .dash-select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid #a1a5a8; border-radius: 3px; background: #fbfaf8; color: var(--ink); }
+/* a <select> is as wide as its longest option, and a flex item will not shrink below that;
+   on a phone the field picker ("Accounting, disclosure & information") overran its card by 29px */
+.tp .row > * { min-width: 0; }
+.tp .dash-select { max-width: 100%; }
 .tp .tip[hidden] { display: none; }
 .tp details summary { cursor: pointer; font-family: var(--disp); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .tp .tp-table a { color: inherit; }
@@ -85,8 +89,8 @@ footer a { color: var(--accent); text-decoration: none; }
 <nav>
   <a href="home.html">Home</a>
   <a href="research.html">Research</a>
-  <a href="slides.html">Conferences</a>
   <a href="#" class="on" aria-current="page">Trends</a>
+  <a href="slides.html">Conferences</a>
 </nav>
 
 <div class="band">
