@@ -40,9 +40,9 @@ nav a:hover, nav a.on { color: var(--accent-lt); }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 2.2rem 1.6rem 3.4rem; }
 
-/* the dashboard markup was written against Claude's dashboard tokens; map them onto the site palette */
+/* design tokens used by the chart markup, mapped onto the site palette */
 .tp {
-  --font-anthropic-sans: var(--body); --font-anthropic-serif: var(--disp);
+  --font-sans: var(--body); --font-serif: var(--disp);
   --color-fg: var(--ink); --color-fg-muted: var(--dim); --color-panel: #fbfaf8; --color-border-line: var(--rule);
   --cds-text-secondary: var(--dim); --cds-border: var(--rule);
   --cds-surface-popover: #fff; --cds-shadow-popover: 0 6px 18px rgba(16,19,26,.14);
@@ -81,7 +81,7 @@ footer a { color: var(--accent); text-decoration: none; }
   <a href="home.html">Home</a>
   <a href="research.html">Research</a>
   <a href="slides.html">Conferences</a>
-  <a href="#" class="on">Trends</a>
+  <a href="#" class="on" aria-current="page">Trends</a>
 </nav>
 
 <div class="band">

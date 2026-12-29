@@ -31,6 +31,15 @@ def load_csv(p):
     return {'columns': cols, 'rows': rows}
 
 
+# columns that record how a number was produced, not what it is; the page does not use them
+INTERNAL = {'both_raters', 'papers_ner', 'papers_claude', 'share_codex', 'status'}
+
+
+def drop_internal(d):
+    cols = [c for c in d['columns'] if c not in INTERNAL]
+    return {'columns': cols, 'rows': [{c: r[c] for c in cols} for r in d['rows']]}
+
+
 # series colours follow the site's topic colours (content/site.yml), in this order;
 # index 0 is the 'fell' colour and index 7 the 'rose' colour in the dumbbell charts
 SERIES = ['esg', 'ss', 'sc', 'ma', 'bank', 'inn', None, 'ml']
@@ -47,7 +56,7 @@ def build(fonts, credf):
     for ds in sorted(set(NEEDED) | asked):
         p = SRC / f'{ds}.csv'
         if p.exists():
-            data[ds] = load_csv(p)
+            data[ds] = drop_internal(load_csv(p))
         else:
             missing.append(ds)
     calcs = set(re.findall(r"dash\.calc\('([^']+)'", page))
