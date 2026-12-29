@@ -7,7 +7,7 @@
 .tp .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
 .tp .row { display: flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; margin-bottom: var(--cds-gap-sm); }
 .tp .chart { position: relative; width: 100%; min-height: 220px; }
-.tp .chart svg { display: block; width: 100%; }
+.tp .chart svg { display: block; width: 100%; overflow: visible; }  /* end labels may overhang into the card padding */
 .tp .tp-wide { overflow-x: auto; }
 .tp .tp-wide svg { min-width: 520px; }
 .tp .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }

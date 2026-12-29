@@ -109,7 +109,7 @@ footer a { color: var(--accent); text-decoration: none; }
 .tp .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
 .tp .row { display: flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; margin-bottom: var(--cds-gap-sm); }
 .tp .chart { position: relative; width: 100%; min-height: 220px; }
-.tp .chart svg { display: block; width: 100%; }
+.tp .chart svg { display: block; width: 100%; overflow: visible; }  /* end labels may overhang into the card padding */
 .tp .tp-wide { overflow-x: auto; }
 .tp .tp-wide svg { min-width: 520px; }
 .tp .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
@@ -349,15 +349,26 @@ window.dash = (() => {
     }
     return { status: 'missing', data: [] };
   };
+  // right-aligned axis labels: trim to the room left of their anchor, measured, not guessed per character
+  const fit = (el) => el.querySelectorAll('svg text.lbl[text-anchor="end"]').forEach((t) => {
+    const room = (+t.getAttribute('x') || 0) - 2, full = t.textContent.replace(/…$/, '');
+    if (t.getComputedTextLength() <= room) return;
+    let s = full;
+    while (s.length > 3 && t.getComputedTextLength() > room) { s = s.slice(0, -1); t.textContent = s.trimEnd() + '…'; }
+    const ti = document.createElementNS('http://www.w3.org/2000/svg', 'title'); ti.textContent = full; t.appendChild(ti);
+  });
   const run = (id, fn) => document.querySelectorAll(`[data-draw="${id}"]`).forEach((el) => {
-    try { fn(el); } catch (e) { console.error('draw ' + id, e); }
+    try { fn(el); fit(el); } catch (e) { console.error('draw ' + id, e); }
   });
   const draw = (id, fn) => {
     if (fn) { draws.push([id, fn]); if (ready) run(id, fn); return; }
     draws.filter((d) => d[0] === id).forEach((d) => run(...d));
   };
   const all = () => draws.forEach((d) => run(...d));
-  document.addEventListener('DOMContentLoaded', () => { ready = true; all(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    ready = true; all();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);   // label widths change once the web fonts arrive
+  });
   let w = window.innerWidth, t;
   window.addEventListener('resize', () => {
     clearTimeout(t);
