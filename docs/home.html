@@ -22,12 +22,14 @@ body { margin: 0; background: #10131a; color: #fff; font-family: var(--body); ov
 
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 50px;
-  display: flex; align-items: center; justify-content: center; gap: 30px;
+  display: flex; align-items: center; justify-content: center; gap: 28px;
   font-family: var(--disp); font-size: 15px; letter-spacing: .16em; text-transform: uppercase;
 }
 nav a { color: rgba(255,255,255,.72); text-decoration: none; }
 nav a { white-space: nowrap; }
-nav a:hover, nav a.on { color: var(--accent-lt); }
+nav a:focus-visible { outline-color: #fff; }
+nav a:hover { color: #fff; }
+nav a.on { color: #fff; box-shadow: 0 2px 0 var(--accent-lt); }
 a:focus-visible { outline: 2px solid var(--accent-lt); outline-offset: 3px; border-radius: 2px; }
 
 .photo {
