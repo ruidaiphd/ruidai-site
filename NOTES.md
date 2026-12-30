@@ -51,6 +51,19 @@ Live about a minute after the push. Images on the live site are cached ~10 min; 
 
 `docs/` is generated — never edit it by hand.
 
+## Nav (changed 30 December 2026)
+
+Home · Research · Trends · Data · Teaching. Two changes, both because the nav broke on a phone:
+"Data & tools" wrapped onto three lines inside the fixed 50px bar at 375px, so six items no longer
+fit. Coauthors came out of the nav — it is a section of the research page, not a destination of its
+own, and the section itself is untouched — and the label is now just "Data". `nav a` carries
+`white-space: nowrap` on every template so a label can never wrap again. Measured at 375px: nav is
+50px tall, content fits without overflow, every link on one line.
+
+Teaching stays in the nav for now. Rui plans to give it its own page later, at which point the
+`#teaching` anchor becomes `teaching.html` and `content/teaching.md` renders there instead of inside
+`research.html` — the same shape as the Trends page.
+
 ## Data atlas link (added 30 December 2026)
 
 The last entry in Data & tools points at <https://data.ruidaiwrds.info/hidden-data-atlas/>, which is a
