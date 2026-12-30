@@ -220,3 +220,45 @@ the username/password prompt is a dead end since GitHub dropped password auth.
       `dealscan-worldscope-crosswalk.jpg`, `working-with-financial-data.jpg` in `assets/`.
 - [ ] Ask a colleague in Shenzhen to load the site; decide on a China mirror only if needed.
 - [ ] Optional: static `appendix.html` as a hedge for the WRDS novelty-appendix link (see README).
+
+## Design review (30 December 2026)
+
+Two independent reviews, Fable and Codex, on visual appeal and professionalism,
+with the brief that the overall look must not change. Rui later relaxed the
+palette ("颜色也可以改") and then asked for the harder items too. Applied in
+`b994086` and `a19ca09`. Every contrast number in those messages was recomputed
+here before anything changed; both reviewers' arithmetic checked out.
+
+Things worth not re-deriving:
+
+- **The surface tokens now mean something.** `--card` is the raised sheet
+  (#fbfaf8), `--well` the recessed panel (#e7e6e2), `--edge` the hairline
+  (#cbc8c1). Before this, `--card` was #fbfaf8 in research.html and #e7e6e2 in
+  slides/trends — the same name for two colours, which is why conference cards
+  were sunk and trends cards raised. Keep the three distinct.
+- **`--faint` is #666a73 and `--dim` is #4f535c.** The old #92959d was 2.40:1
+  on a card. Do not lighten them back for "elegance"; they carry conference
+  names, dates and session titles.
+- **Topic tags use `color-mix`** with a plain-colour fallback before it. Both
+  renderers emit the pair — `build.py` `row()` for first paint, and
+  `templates/research.html` for the repaint on filter. Change both or neither.
+- **`.ui` is one class deep on purpose.** It resets button chrome for the
+  converted filters. Written as `button.ui` it outranks `.mark`/`.tag`/`.chip`
+  and flattens them — the marks render as "UTD24FT50". Do not add an element
+  to that selector.
+- **Placeholder art is assigned by position** (`ART[i % ART.length]` over
+  `[id^="ph"]`), so adding or removing a project in `content/work.md` silently
+  re-pairs every illustration. Check `templates/placeholders.js` after any
+  change to the project list.
+- **The two research charts scale their viewBox**, so font-size in the SVG is
+  in viewBox units, not pixels. The phone rules in the `max-width: 760px`
+  block exist because of that; `#lanes` scrolls rather than shrinks.
+- **`content/conference_trends/page.html` is normally mini2_research_radar's
+  file.** Two layout numbers were changed here on Rui's instruction (tile
+  height/margin and the label truncation divisor) and that session was told.
+  Content and chart data still belong to them.
+
+Not done, and why: the nav differs between pages (trends and conferences omit
+Data and Teaching) — that is Rui's call, since slides.html is deliberately
+unlisted. The trends data has duplicated dates ("(Sep 2019) (Sep 2019)") and
+raw keys in the table ("covid 19", "10 k filing"); that is research-radar's data.
