@@ -493,7 +493,7 @@ window.tpLayers = ['Empirical', 'Empirical + motivating model', 'Main model + ma
 window.tpLayerShort = ['Empirical', 'Emp. + motivating model', 'Model + data', 'Model + illustrative data', 'Theory'];
 window.tpLayerColor = (k) => dash.colors[k];
 tpState.novelty = '';
-tpState.newTopic = 'generative ai';
+tpState.newTopic = 'Generative AI';
 document.querySelectorAll('.tp-layer-legend span').forEach((s) => s.style.setProperty('--sw', dash.colors[+s.dataset.k]));
 document.querySelectorAll('#nov-pick').forEach((s) => s.addEventListener('change', () => { tpState.novelty = s.value; dash.draw('bursttable'); }));
 document.querySelectorAll('#burst-top').forEach((s) => s.addEventListener('change', () => { tpState.burstTop = s.value; dash.draw('bursttable'); }));
@@ -710,7 +710,9 @@ dash.draw('events', (el) => {
   const years = d3.range(2015, 2028);
   const W = Math.max(el.clientWidth || 700, 560), narrow = W < 600;
   const fmt = d3.utcFormat('%b %Y');
-  const left = narrow ? 160 : tpRoom(el, evs.map((v) => `${v.e} (${fmt(new Date(v.date + '-01T00:00:00Z'))})`), 300, W * 0.5), top = 22, cell = 20, H = top + evs.length * cell + 4;
+  // add the month unless the event name already carries a date, as in "Repo market spike (Sep 2019)"
+  const evLab = (v) => (/\(\D*\d{4}/.test(v.e) ? v.e : `${v.e} (${fmt(new Date(v.date + '-01T00:00:00Z'))})`);
+  const left = narrow ? 160 : tpRoom(el, evs.map((v) => evLab(v)), 300, W * 0.5), top = 22, cell = 20, H = top + evs.length * cell + 4;
   const x = d3.scaleBand(years, [left, W - 40]).padding(0.08);
   const y = d3.scaleBand(evs.map((v) => v.e), [top, H - 4]).padding(0.08);
   const max = d3.max(rows, (r) => r.n);
@@ -720,7 +722,7 @@ dash.draw('events', (el) => {
   svg.append('g').selectAll('text').data(years).join('text').attr('x', (v) => x(v) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').text((v) => "'" + String(v).slice(2));
   svg.append('text').attr('x', W - 2).attr('y', 14).attr('text-anchor', 'end').text('total');
   svg.append('g').selectAll('text').data(evs).join('text').attr('class', 'lbl').attr('x', left - 6).attr('y', (v) => y(v.e) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
-    .text((v) => { const t = narrow ? v.e : `${v.e} (${fmt(new Date(v.date + '-01T00:00:00Z'))})`; return t; });
+    .text((v) => { const t = narrow ? v.e : evLab(v); return t; });
   svg.append('g').selectAll('text').data(evs).join('text').attr('class', 'num').attr('x', W - 2).attr('y', (v) => y(v.e) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
     .attr('data-source', 'events').attr('data-field', 'total').attr('data-where', (v) => `event=${encodeURIComponent(v.e)}&year=2015`).text((v) => v.total);
   const tip = tpTip(el);

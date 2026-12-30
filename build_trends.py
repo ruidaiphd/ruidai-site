@@ -52,6 +52,29 @@ def fix_pre2019(d):
     return d
 
 
+# topics arrive as lowercase match keys ("covid 19", "10 k filing"); the page shows them as names
+TOPIC_NAMES = {
+    'covid 19': 'COVID-19', '10 k filing': '10-K filing', 'esg': 'ESG', 'cbdc': 'CBDC', 'sdf': 'SDF',
+    'generative ai': 'Generative AI', 'fomc announcement': 'FOMC announcement', 'paris agreement': 'Paris Agreement',
+    'paycheck protection program': 'Paycheck Protection Program', 'ethereum': 'Ethereum', 'q theory': 'Q theory',
+    'new keynesian': 'New Keynesian', 'new keynesian model': 'New Keynesian model',
+    'fed information effect': 'Fed information effect', 'treasury auction': 'Treasury auction',
+    'treasury market': 'Treasury market', 'mortgage lock in': 'Mortgage lock-in',
+    'high frequency identification': 'High-frequency identification', 'out of sample testing': 'Out-of-sample testing',
+    'employer employee data': 'Employer–employee data', 'cap and trade': 'Cap-and-trade',
+    'demand based asset pricing': 'Demand-based asset pricing', 'target date fund': 'Target-date fund',
+}
+
+
+def name_topics(d):
+    if 'topic' in d['columns']:
+        for r in d['rows']:
+            k = r['topic']
+            if k:
+                r['topic'] = TOPIC_NAMES.get(k, k[:1].upper() + k[1:])
+    return d
+
+
 def drop_internal(d):
     cols = [c for c in d['columns'] if c not in INTERNAL]
     return {'columns': cols, 'rows': [{c: r[c] for c in cols} for r in d['rows']]}
@@ -73,7 +96,7 @@ def build(fonts, credf):
     for ds in sorted(set(NEEDED) | asked):
         p = SRC / f'{ds}.csv'
         if p.exists():
-            data[ds] = fix_pre2019(drop_internal(load_csv(p)))
+            data[ds] = name_topics(fix_pre2019(drop_internal(load_csv(p))))
         else:
             missing.append(ds)
     calcs = set(re.findall(r"dash\.calc\('([^']+)'", page))
