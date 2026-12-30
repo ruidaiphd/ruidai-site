@@ -40,3 +40,14 @@ to the other reliably, across decades of inconsistent filings, is the unglamorou
 textual finance research depends on.
 
 With Zhang, Du, Sun, and Donohue. ACM CIKM, 2021.
+
+## Ray's Data Atlas
+kick: Map of data sources
+url: https://data.ruidaiwrds.info/hidden-data-atlas/
+
+A map of the datasets I have evaluated or used, drawn by vendor and by concept, keeping WRDS,
+public third-party and self-collected sources apart. I keep it to see what vendors and
+marketplaces actually offer, and to find the gaps worth a paper.
+
+It is a reading list, not a repository: being listed does not mean I hold a dataset or still have
+access to it, and nothing there offers or shares data.

@@ -51,6 +51,27 @@ Live about a minute after the push. Images on the live site are cached ~10 min; 
 
 `docs/` is generated — never edit it by hand.
 
+## Data atlas link (added 30 December 2026)
+
+The last entry in Data & tools points at <https://data.ruidaiwrds.info/hidden-data-atlas/>, which is a
+SEPARATE site: GitHub Pages serving a private repo of Rui's, on a subdomain of this domain. Nothing
+about it is built from this repo, and it stays up whether or not the machine that builds it is on.
+
+**Linking it from here made its address public.** It was set up on 4 December 2026 to be unlisted —
+reachable only by that path, never linked — and `research.html` is indexed, so the URL is now in a
+crawled page's source. The atlas still sends `noindex, nofollow` and `no-referrer`, so it should stay
+out of search results, but it is no longer unguessable. If that is not wanted, the link has to come
+off this page, and the path on the other side should be changed, because it has been published.
+
+Do not put a screenshot of the atlas in `assets/`. The panel for that entry is deliberately a generated
+placeholder: a real screenshot would reproduce the atlas's contents on an indexed page and undo the
+`noindex` on the atlas itself.
+
+Still to do, moved here from a note that was rendering on the live page under Data & tools: the project
+panels are generated placeholders, and four of them want real screenshots — the embedding space, the
+appendix interface, a sample of the crosswalk, a parsed filing. Drop each at `assets/<slug>.jpg`
+(`fin-glove.jpg`, and so on) and the build embeds it.
+
 ## Conference trends (added December 2026)
 
 `docs/trends.html` is built by `build_trends.py` from `content/conference_trends/` plus the chrome in
