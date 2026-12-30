@@ -18,7 +18,7 @@
   --body: 'Inter', -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.65; }
 
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 50px;
@@ -74,13 +74,26 @@ nav a.on { color: #fff; box-shadow: 0 2px 0 var(--accent-lt); }
 .about ul { margin: .3rem 0 0; padding-left: 1.1rem; }
 
 footer { background: var(--well); border-top: 1px solid var(--edge); color: var(--dim); padding: 2.6rem 2rem; text-align: center; font-size: 13.5px; }
-footer a { color: var(--accent); text-decoration: none; }
+footer a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(60,70,81,.3); }
+footer a:hover { border-bottom-color: var(--accent); }
 
 @media (max-width: 640px) {
   nav { gap: 14px; font-size: 12.5px; letter-spacing: .12em; }
   .band { padding: 82px 1.1rem 30px; }
   .wrap { padding: 1.6rem 1.1rem 2.6rem; }
   .wrap .tp .card { padding: 1rem .9rem; }
+}
+::selection { background: rgba(60,70,81,.22); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+@media print {
+  nav, .pills, .tools, .enter, .search { display: none !important; }
+  body { background: #fff; }
+  .band { padding: 1rem 0; background: none; }
+  .band h1 { color: #000; }
+  a { text-decoration: underline; }
 }
 </style>
 </head>

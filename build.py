@@ -92,13 +92,13 @@ FONTS = fontcss()
 
 def row(p, n):
     marks = ''.join(
-        f'<span class="mark" onclick="setF(\'list\',\'{l}\')">{LISTS[l]["label"]}</span>'
+        f'<button type="button" class="ui mark" onclick="setF(\'list\',\'{l}\')">{LISTS[l]["label"]}</button>'
         for l in ('utd24','ft50') if l in p['L'])
     tags = ''.join(
-        f'<span class="tag" style="background:{TOPICS[k]["color"]}22;color:{TOPICS[k]["color"]};'
+        f'<button type="button" class="ui tag" style="background:{TOPICS[k]["color"]}22;color:{TOPICS[k]["color"]};'
         f'color:color-mix(in srgb, {TOPICS[k]["color"]} 55%, #22242a)" '
-        f'onclick="setF(\'topic\',\'{k}\')">{TOPICS[k]["name"]}</span>' for k in p['k'])
-    auth = ', '.join(f'<span onclick="setF(\'author\',&quot;{esc(a)}&quot;)">{esc(a)}</span>' for a in p['a'])
+        f'onclick="setF(\'topic\',\'{k}\')">{TOPICS[k]["name"]}</button>' for k in p['k'])
+    auth = ', '.join(f'<button type="button" class="ui" onclick="setF(\'author\',&quot;{esc(a)}&quot;)">{esc(a)}</button>' for a in p['a'])
     notes = ''.join(f'<span class="badge">{esc(x)}</span>' for x in p['n'])
     vol = f", {esc(p['v'])}" if p['v'] else ''
     fc = ', forthcoming' if p['s'] == 'Forthcoming' else ''

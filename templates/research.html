@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research — Rui Dai</title>
+<meta name="description" content="Publications, working papers, coauthors and data by Rui Dai: ESG and climate, supply chains and disclosure, short selling, and text and machine learning in finance.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -17,6 +18,10 @@
   --body: 'Inter', -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
+/* filters are real buttons so they can be reached by keyboard; this strips the UA chrome
+   and is a single class, so the component rules below (.mark, .tag, .chip ...) still win */
+.ui { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0;
+            text-align: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.65; }
 
@@ -105,8 +110,8 @@ a:focus-visible, .pill:focus-visible, .search:focus-visible, [onclick]:focus-vis
 .ttl a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(34,36,42,.25); }
 .ttl a:hover { border-color: var(--accent); }
 .au { color: var(--dim); font-size: 14px; margin-top: 3px; }
-.au span { cursor: pointer; border-bottom: 1px dotted transparent; }
-.au span:hover { color: var(--ink); border-color: var(--accent); }
+.au button { cursor: pointer; border-bottom: 1px dotted transparent; }
+.au button:hover { color: var(--ink); border-color: var(--accent); }
 .ven { font-variant-numeric: tabular-nums; font-family: var(--disp); font-size: 15.5px; letter-spacing: .04em; color: #474b53; margin-top: 3px; }
 .ven em { font-style: normal; color: var(--faint); }
 .marks { margin-top: 6px; }
@@ -117,11 +122,11 @@ a:focus-visible, .pill:focus-visible, .search:focus-visible, [onclick]:focus-vis
 
 h3.sub { font-family: var(--disp); font-weight: 400; font-size: 21px; letter-spacing: .13em; text-transform: uppercase; color: var(--dim); margin: 2.6rem 0 1.1rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 15px; font-family: var(--disp); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
-.legend span { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.legend button { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .dot { width: 9px; height: 9px; border-radius: 2px; }
 .hint { font-size: 12.5px; color: var(--faint); margin-top: 10px; }
 
-.tbar { display: grid; grid-template-columns: 250px 1fr 34px; align-items: center; gap: 14px; padding: 7px 0; cursor: pointer; }
+.tbar { width: 100%; display: grid; grid-template-columns: 250px 1fr 34px; align-items: center; gap: 14px; padding: 7px 0; cursor: pointer; }
 .tbar:hover .tname { color: var(--ink); }
 .tname { font-family: var(--disp); font-size: 16px; letter-spacing: .09em; text-transform: uppercase; color: #474b53; }
 .ttrack { height: 12px; background: #e3e1dc; border-radius: 2px; overflow: hidden; }
@@ -135,7 +140,7 @@ h3.sub { font-family: var(--disp); font-weight: 400; font-size: 21px; letter-spa
 #net { background: var(--well); border: 1px solid var(--edge); border-radius: 3px; overflow: hidden; }
 #net svg { display: block; }
 .colist h4 { font-family: var(--disp); font-weight: 400; font-size: 14px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); margin: 0 0 .7rem; }
-.corow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; font-size: 14px; }
+.corow { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; font-size: 14px; }
 .corow:hover { color: var(--accent); }
 .corow .cn { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .corow .cd { width: 8px; height: 8px; border-radius: 50%; flex: none; }
@@ -146,7 +151,7 @@ h3.sub { font-family: var(--disp); font-weight: 400; font-size: 21px; letter-spa
 
 .proj { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 4rem; }
 .proj:nth-child(even) .txt { order: 2; }
-.proj h3 { font-family: var(--disp); font-size: 26px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 .5rem; }
+.proj h3 { font-family: var(--disp); font-size: 26px; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 .5rem; }
 .proj h3 a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent); }
 .proj .kick { font-family: var(--disp); font-size: 14px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
 .proj p { margin: 0 0 .8rem; }
@@ -155,14 +160,34 @@ h3.sub { font-family: var(--disp); font-weight: 400; font-size: 21px; letter-spa
 .swap { border-left: 3px solid var(--accent); padding: .9rem 1.2rem; background: #e6e5e1; font-size: 14px; color: #474b53; }
 
 footer { background: var(--well); border-top: 1px solid var(--edge); color: var(--dim); padding: 2.6rem 2rem; text-align: center; font-size: 13.5px; }
-footer a { color: var(--accent); text-decoration: none; }
+footer a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(60,70,81,.3); }
+footer a:hover { border-bottom-color: var(--accent); }
 @media (max-width: 760px) {
   .proj { grid-template-columns: 1fr; gap: 1.4rem; }
   .proj:nth-child(even) .txt { order: 0; }
   nav { gap: 14px; font-size: 13px; }
   .wrap { padding: 2.4rem 1.1rem 2.8rem; }
+  /* these two scale their whole viewBox, so a narrow screen shrinks the type to ~5px */
+  #lanes { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lanes { min-width: 760px; }
+  #net text.lbl { font-size: 22px; }
+  #net text.minor { display: none; }
+  .tbar { grid-template-columns: 1fr 34px; gap: 4px 10px; }
+  .tname { grid-column: 1 / -1; }
   .pill { flex: 1 1 40%; min-width: 0; padding: 11px 10px; font-size: 14px; letter-spacing: .1em; }
   .count { margin-left: 0; }
+}
+::selection { background: rgba(60,70,81,.22); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+@media print {
+  nav, .pills, .tools, .enter, .search { display: none !important; }
+  body { background: #fff; }
+  .band { padding: 1rem 0; background: none; }
+  .band h1 { color: #000; }
+  a { text-decoration: underline; }
 }
 </style>
 </head>
@@ -270,12 +295,12 @@ function row(p, i) {
     <div class="num">${i}</div>
     <div class="bd">
       <div class="ttl"><a href="${p.u}" target="_blank" rel="noopener">${p.t}</a></div>
-      <div class="au">${p.a.map(a => `<span onclick="setF('author',${esc(a)})">${a}</span>`).join(', ')}</div>
+      <div class="au">${p.a.map(a => `<button type="button" class="ui" onclick="setF('author',${esc(a)})">${a}</button>`).join(', ')}</div>
       <div class="ven">${p.j}${p.v ? ', ' + p.v : ''} <em>(${p.y}${p.s === 'Forthcoming' ? ', forthcoming' : ''})</em></div>
       <div class="marks">
         ${['utd24','ft50'].filter(l => p.L.includes(l)).map(l =>
-          `<span class="mark" onclick="setF('list','${l}')">${LISTS[l]}</span>`).join('')}
-        ${p.k.map(k => `<span class="tag" style="background:${TOPICS[k].c}22;color:${TOPICS[k].c};color:color-mix(in srgb, ${TOPICS[k].c} 55%, #22242a)" onclick="setF('topic','${k}')">${TOPICS[k].name}</span>`).join('')}
+          `<button type="button" class="ui mark" onclick="setF('list','${l}')">${LISTS[l]}</button>`).join('')}
+        ${p.k.map(k => `<button type="button" class="ui tag" style="background:${TOPICS[k].c}22;color:${TOPICS[k].c};color:color-mix(in srgb, ${TOPICS[k].c} 55%, #22242a)" onclick="setF('topic','${k}')">${TOPICS[k].name}</button>`).join('')}
       </div>
       ${p.n.length ? `<div>${p.n.map(x => `<span class="badge">${x}</span>`).join('')}</div>` : ''}
     </div></div>`;
@@ -296,7 +321,7 @@ function render() {
   if (F.topic) chips.push(['topic', TOPICS[F.topic].name]);
   if (F.author) chips.push(['author', F.author]);
   document.getElementById('chips').innerHTML = chips.map(([k, v]) =>
-    `<span class="chip" onclick="setF('${k}',null)">${v}<span class="x">×</span></span>`).join('');
+    `<button type="button" class="ui chip" onclick="setF('${k}',null)" aria-label="Remove filter ${v}">${v}<span class="x" aria-hidden="true">×</span></button>`).join('');
   document.getElementById('count').textContent = s.length + (s.length === 1 ? ' paper' : ' papers');
 
   document.getElementById('pubs').innerHTML = s.length
@@ -308,7 +333,7 @@ function render() {
 document.getElementById('q').oninput = e => { F.q = e.target.value.toLowerCase().trim(); render(); };
 
 document.getElementById('legend').innerHTML = Object.entries(TOPICS).map(([k, t]) =>
-  `<span onclick="setF('topic','${k}')"><span class="dot" style="background:${t.c}"></span>${t.name}</span>`).join('');
+  `<button type="button" class="ui" onclick="setF('topic','${k}')"><span class="dot" style="background:${t.c}" aria-hidden="true"></span>${t.name}</button>`).join('');
 
 const stat = {};
 ALL.forEach(p => p.a.forEach(a => {
@@ -327,10 +352,10 @@ function renderTopics() {
   const max = Math.max(...Object.values(cnt));
   document.getElementById('tbars').innerHTML = Object.keys(TOPICS)
     .sort((a, b) => cnt[b] - cnt[a])
-    .map(k => `<div class="tbar" onclick="setF('topic','${k}')">
+    .map(k => `<button type="button" class="ui tbar" onclick="setF('topic','${k}')">
       <div class="tname">${TOPICS[k].name}</div>
       <div class="ttrack"><div class="tfill" style="width:${(cnt[k] / max * 100).toFixed(1)}%;background:${TOPICS[k].c}"></div></div>
-      <div class="tnum">${cnt[k]}</div></div>`).join('');
+      <div class="tnum">${cnt[k]}</div></button>`).join('');
 }
 
 function renderLanes() {
@@ -384,14 +409,18 @@ function buildNet() {
     .attr('fill', 'none').attr('stroke', d => d.c).attr('stroke-width', 1).attr('opacity', 0);
   nodeSel.append('circle').attr('class', 'core').attr('r', R)
     .attr('fill', d => d.c).attr('fill-opacity', .92).attr('stroke', d => d.c).attr('stroke-opacity', .28).attr('stroke-width', 5);
-  nodeSel.append('text').attr('class', 'lbl').text(d => d.id).attr('text-anchor', 'middle')
+  nodeSel.append('text')
+    // on a phone only the hub and repeat coauthors keep a name; the rest are in the list below
+    .attr('class', d => 'lbl' + (d.hub || d.n > 1 ? '' : ' minor')).text(d => d.id).attr('text-anchor', 'middle')
     .attr('dy', d => R(d) + 15).attr('font-size', d => d.hub ? 13.5 : 12)
-    .attr('fill', '#4f5259').attr('font-family', "'Inter',sans-serif");
+    .attr('fill', '#3f434a').attr('font-family', "'Inter',sans-serif")
+    .attr('paint-order', 'stroke').attr('stroke', 'var(--well)')
+    .attr('stroke-width', 3).attr('stroke-linejoin', 'round');
   sim = d3.forceSimulation(nodes)
     .force('link', d3.forceLink(links).id(d => d.id).distance(92).strength(.18))
     .force('charge', d3.forceManyBody().strength(-330))
     .force('center', d3.forceCenter(W / 2, H / 2))
-    .force('collide', d3.forceCollide().radius(d => R(d) + 21))
+    .force('collide', d3.forceCollide().radius(d => R(d) + 26))
     .on('tick', () => {
       nodes.forEach(d => { d.x = Math.max(62, Math.min(W - 62, d.x)); d.y = Math.max(24, Math.min(H - 30, d.y)); });
       linkSel.attr('d', d => {
@@ -438,10 +467,10 @@ const drawNet = paint;
 function renderColist() {
   const top = nodes.filter(d => !d.hub).sort((a, b) => b.n - a.n || a.id.localeCompare(b.id)).slice(0, 9);
   document.getElementById('colist').innerHTML = top.map(d =>
-    `<div class="corow" data-a="${d.id}" onclick="setF('author',${esc(d.id)})"
+    `<button type="button" class="ui corow" data-a="${d.id}" onclick="setF('author',${esc(d.id)})"
        onmouseenter="hover='${d.id.replace(/'/g, "\\'")}';paint()" onmouseleave="hover=null;paint()">
       <span class="cn"><span class="cd" style="background:${d.c}"></span>${d.id}</span>
-      <span class="cc">${d.n}</span></div>`).join('');
+      <span class="cc">${d.n}</span></button>`).join('');
 }
 window.paint = paint;
 

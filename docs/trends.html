@@ -23,7 +23,7 @@
   --body: 'Inter', -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.65; }
 
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 50px;
@@ -79,13 +79,26 @@ nav a.on { color: #fff; box-shadow: 0 2px 0 var(--accent-lt); }
 .about ul { margin: .3rem 0 0; padding-left: 1.1rem; }
 
 footer { background: var(--well); border-top: 1px solid var(--edge); color: var(--dim); padding: 2.6rem 2rem; text-align: center; font-size: 13.5px; }
-footer a { color: var(--accent); text-decoration: none; }
+footer a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(60,70,81,.3); }
+footer a:hover { border-bottom-color: var(--accent); }
 
 @media (max-width: 640px) {
   nav { gap: 14px; font-size: 12.5px; letter-spacing: .12em; }
   .band { padding: 82px 1.1rem 30px; }
   .wrap { padding: 1.6rem 1.1rem 2.6rem; }
   .wrap .tp .card { padding: 1rem .9rem; }
+}
+::selection { background: rgba(60,70,81,.22); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+@media print {
+  nav, .pills, .tools, .enter, .search { display: none !important; }
+  body { background: #fff; }
+  .band { padding: 1rem 0; background: none; }
+  .band h1 { color: #000; }
+  a { text-decoration: underline; }
 }
 </style>
 </head>
@@ -116,6 +129,8 @@ footer a { color: var(--accent); text-decoration: none; }
 .tp .chart { position: relative; width: 100%; min-height: 220px; }
 .tp .chart svg { display: block; width: 100%; overflow: visible; }  /* end labels may overhang into the card padding */
 .tp .tp-wide { overflow-x: auto; }
+.tp .scroll-hint { display: none; }
+@media (max-width: 640px) { .tp .scroll-hint { display: block; margin-top: .3rem; color: var(--accent); } }
 .tp .tp-wide svg { min-width: 520px; }
 .tp .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
 .tp .chart .lbl { fill: var(--color-fg); }
@@ -142,7 +157,7 @@ footer a { color: var(--accent); text-decoration: none; }
 
   <section class="card" id="heat-card" data-embeddable>
     <h2>Field shares by year</h2>
-    <p class="sub">Share of each meeting’s presentations by field. Darker means a larger share; hover for counts.</p>
+    <p class="sub">Share of each meeting’s presentations by field. Darker means a larger share; hover for counts.<span class="scroll-hint">Swipe sideways to reach every year.</span></p>
     <div class="row">
       <select class="dash-select" id="heat-conf" aria-label="Conference">
         <option value="All">All three conferences</option>
@@ -625,7 +640,7 @@ dash.draw('themes', (el) => {
   const rise = [...by].map(([t, v]) => [t, d3.mean(v.filter((r) => r.y >= 2024), (r) => r.s) - d3.mean(v.filter((r) => r.y <= 2018), (r) => r.s)]).sort((a, b) => b[1] - a[1]);
   const W = el.clientWidth || 800;
   const cols = W < 520 ? 2 : W < 900 ? 3 : 6;
-  const pw = W / cols, ph = 118, m = { l: 8, r: 34, t: 22, b: 16 };
+  const pw = W / cols, ph = 136, m = { l: 8, r: 34, t: 22, b: 34 };   // ph - m.b stays 102: same plot, 18px more gap
   const H = Math.ceil(rise.length / cols) * ph;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
     .attr('role', 'img').attr('aria-label', `Share of presentations mentioning each emerging theme, 2016 to 2026, ${conf === 'All' ? 'all three conferences' : conf}`);
@@ -637,7 +652,7 @@ dash.draw('themes', (el) => {
     const y = d3.scaleLinear([0, Math.max(0.02, d3.max(s, (r) => r.s) * 1.15)], [ph - m.b, m.t]);
     const g = svg.append('g').attr('transform', `translate(${gx},${gy})`);
     const name = t.replace(' (PE / VC / private credit)', ' (PE/VC/credit)').replace(' / central banks', '');
-    g.append('text').attr('class', 'lbl').attr('x', m.l).attr('y', 12).text(name.length > pw / 6.4 ? name.slice(0, Math.floor(pw / 6.4) - 1) + '…' : name);
+    g.append('text').attr('class', 'lbl').attr('x', m.l).attr('y', 12).text(name.length > pw / 7.4 ? name.slice(0, Math.floor(pw / 7.4) - 1) + '…' : name);
     g.append('line').attr('x1', m.l).attr('x2', pw - m.r).attr('y1', ph - m.b).attr('y2', ph - m.b).attr('stroke', 'var(--cds-chart-axis)');
     g.append('path').datum(s).style('fill', dash.colors[0]).attr('fill-opacity', 0.15).attr('d', d3.area((r) => x(r.y), ph - m.b, (r) => y(r.s)));
     g.append('path').datum(s).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2).attr('d', d3.line((r) => x(r.y), (r) => y(r.s)));
