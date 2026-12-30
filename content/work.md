@@ -1,16 +1,6 @@
 <!-- Each project: "## Title" then an optional "kick:" line, a "url:" line, and prose.
      The panel image is assets/<slug>.jpg if present, otherwise a generated placeholder. -->
 
-## Fin-GloVe
-kick: Word embeddings
-url: #
-
-General-purpose word vectors are trained on Wikipedia and news. They don't know that
-"restatement" is ominous, or that "headwinds" is a hedge. Fin-GloVe is trained on financial
-text instead, so the geometry reflects how the language is actually used in filings and disclosures.
-
-Built for research use, with the corpus and vectors available for download.
-
 ## Novelty in finance research
 kick: Interactive appendix · Review of Finance
 url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3803654

@@ -68,9 +68,11 @@ placeholder: a real screenshot would reproduce the atlas's contents on an indexe
 `noindex` on the atlas itself.
 
 Still to do, moved here from a note that was rendering on the live page under Data & tools: the project
-panels are generated placeholders, and four of them want real screenshots — the embedding space, the
-appendix interface, a sample of the crosswalk, a parsed filing. Drop each at `assets/<slug>.jpg`
-(`fin-glove.jpg`, and so on) and the build embeds it.
+panels are generated placeholders, and three of them want real screenshots — the appendix interface, a
+sample of the crosswalk, a parsed filing. Drop each at `assets/<slug>.jpg` and the build embeds it.
+
+Fin-GloVe was dropped from Data & tools on 30 December 2026 at Rui's request; its `url:` had been `#`,
+so the heading linked nowhere. The text is in the history if it ever comes back.
 
 ## Conference trends (added December 2026)
 
