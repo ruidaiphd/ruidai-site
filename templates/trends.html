@@ -148,6 +148,13 @@ window.dash = (() => {
     t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; all(); } }, 150);
   });
   // sequential and diverging ramps in the site's Slate palette (paper -> topic blue -> ink)
+  // width for right-aligned labels: the longest one, measured in the label font, kept between base and cap
+  window.tpRoom = (el, texts, base, cap) => {
+    const svg = d3.select(el).append('svg').attr('width', 0).attr('height', 0).style('position', 'absolute');
+    const w = d3.max(texts, (s) => svg.append('text').attr('class', 'lbl').text(s).node().getComputedTextLength()) || 0;
+    svg.remove();
+    return Math.round(Math.max(base, Math.min(cap, w + 14)));
+  };
   window.tpSeq = d3.interpolateRgbBasis(['#f4f3f0', '#d3dcea', '#93b4dc', '#2a78d6', '#1f4f8c', '#1b2a44']);
   window.tpDiv = d3.interpolateRgbBasis(['#1f4f8c', '#93b4dc', '#f4f3f0', '#eba887', '#b8461a']);
   return {

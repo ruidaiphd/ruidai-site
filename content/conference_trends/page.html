@@ -309,7 +309,7 @@ dash.draw('heat', (el) => {
   const fields = [...new Set(rows.map((r) => r.field_name))].sort((a, b) => (late.get(b) || 0) - (late.get(a) || 0));
   const W = Math.max(el.clientWidth || 700, 520);
   const narrow = W < 560;
-  const left = narrow ? 150 : 230, top = 22, cell = 22, H = top + fields.length * cell + 4;
+  const left = narrow ? 150 : tpRoom(el, fields.map(tpShort), 230, W * 0.42), top = 22, cell = 22, H = top + fields.length * cell + 4;
   const x = d3.scaleBand(years, [left, W - 4]).padding(0.06);
   const y = d3.scaleBand(fields, [top, H - 4]).padding(0.06);
   const max = d3.max(rows, (r) => +r.share);
@@ -384,7 +384,7 @@ dash.draw('movers', (el) => {
   const all = d.data.filter((r) => r.primary !== '0.0').map((r) => ({ ...r, ch: +r.change_pp, e: +r['2016-18'], l: +r['2023-26'] }));
   const sorted = all.sort((a, b) => b.ch - a.ch);
   const sel = [...sorted.slice(0, 12), ...sorted.slice(-12)];
-  const W = el.clientWidth || 600, rowH = 22, m = { l: Math.min(250, W * 0.48), r: 16, t: 6, b: 28 };
+  const W = el.clientWidth || 600, rowH = 22, m = { l: tpRoom(el, sel.map((r) => r.name), Math.min(250, W * 0.48), W * 0.52), r: 16, t: 6, b: 28 };
   const H = m.t + sel.length * rowH + m.b;
   const lim = d3.max(sel, (r) => Math.abs(r.ch)) * 1.08;
   const x = d3.scaleLinear([-lim, lim], [m.l, W - m.r]);
@@ -398,7 +398,7 @@ dash.draw('movers', (el) => {
   const up = dash.colors[7], dn = dash.colors[0];
   const g = svg.append('g').selectAll('g').data(sel).join('g');
   g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', (r) => y(r.primary) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
-    .text((r) => { const t = r.name; const max = Math.floor(m.l / 6.2); return t.length > max ? t.slice(0, max - 1) + '…' : t; });
+    .text((r) => { const t = r.name; return t; });
   g.append('line').attr('x1', x(0)).attr('x2', (r) => x(r.ch)).attr('y1', (r) => y(r.primary) + y.bandwidth() / 2).attr('y2', (r) => y(r.primary) + y.bandwidth() / 2)
     .style('stroke', (r) => (r.ch > 0 ? up : dn)).attr('stroke-width', 2);
   g.append('circle').attr('cx', (r) => x(r.ch)).attr('cy', (r) => y(r.primary) + y.bandwidth() / 2).attr('r', 5)
@@ -418,7 +418,7 @@ dash.draw('tilt', (el) => {
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the conference comparison.' : '—'; return; }
   const rows = d.data.filter((r) => r.field_name !== 'Other').sort((a, b) => b.pooled_share - a.pooled_share);
   const confs = ['AFA', 'WFA', 'SFS'];
-  const W = el.clientWidth || 500, cellH = 24, left = Math.min(240, W * 0.55), top = 22, H = top + rows.length * cellH + 4;
+  const W = el.clientWidth || 500, cellH = 24, left = tpRoom(el, rows.map((r) => tpShort(r.field_name) + ` (${(+r.pooled_share).toFixed(1)}%)`), Math.min(240, W * 0.55), W * 0.6), top = 22, H = top + rows.length * cellH + 4;
   const x = d3.scaleBand(confs, [left, W - 4]).padding(0.06);
   const y = d3.scaleBand(rows.map((r) => r.field_name), [top, H - 4]).padding(0.08);
   const lim = d3.max(rows, (r) => d3.max(confs, (c) => Math.abs(+r[c])));
@@ -427,7 +427,7 @@ dash.draw('tilt', (el) => {
     .attr('role', 'img').attr('aria-label', 'Each conference field share minus the pooled share, 2021 to 2026');
   svg.append('g').selectAll('text').data(confs).join('text').attr('class', 'lbl').attr('x', (c) => x(c) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').text((c) => c);
   svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('x', left - 6).attr('y', (r) => y(r.field_name) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
-    .text((r) => { const t = tpShort(r.field_name) + ` (${(+r.pooled_share).toFixed(1)}%)`; const max = Math.floor(left / 6.2); return t.length > max ? t.slice(0, max - 1) + '…' : t; });
+    .text((r) => { const t = tpShort(r.field_name) + ` (${(+r.pooled_share).toFixed(1)}%)`; return t; });
   const tip = tpTip(el);
   const cells = rows.flatMap((r) => confs.map((c) => ({ f: r.field_name, c, v: +r[c], p: +r.pooled_share })));
   const g = svg.append('g').selectAll('g').data(cells).join('g');
@@ -552,7 +552,7 @@ dash.draw('layerconf', (el) => {
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the conference method mix.' : '—'; return; }
   const rows = d.data.map((r) => ({ ...r, s: +r.share, k: +r.order, key: r.conference + ' ' + r.period }));
   const keys = [...new Set(rows.map((r) => r.key))];
-  const W = el.clientWidth || 500, rowH = 30, m = { l: 92, r: 8, t: 4, b: 4 };
+  const W = el.clientWidth || 500, rowH = 30, m = { l: tpRoom(el, keys, 92, W * 0.4), r: 8, t: 4, b: 4 };
   const confGap = 10, H = m.t + keys.length * rowH + 2 * confGap + m.b;
   const ypos = new Map(keys.map((k, i) => [k, m.t + i * rowH + Math.floor(i / 3) * confGap]));
   const x = d3.scaleLinear([0, 1], [m.l, W - m.r]);
@@ -586,7 +586,7 @@ dash.draw('schools', (el) => {
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the schools.' : '—'; return; }
   const rows = d.data.filter((r) => r.school !== 'T00').map((r) => ({ ...r, e: +r.early_pct, l: +r.late_pct, ch: +r.change_pp }))
     .sort((a, b) => b.ch - a.ch);
-  const W = el.clientWidth || 500, rowH = 24, m = { l: Math.min(230, W * 0.5), r: 44, t: 4, b: 26 };
+  const W = el.clientWidth || 500, rowH = 24, m = { l: tpRoom(el, rows.map((r) => tpSchool(r.name)), Math.min(230, W * 0.5), W * 0.55), r: 44, t: 4, b: 26 };
   const H = m.t + rows.length * rowH + m.b;
   const x = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.e, r.l)) * 1.05], [m.l, W - m.r]).nice();
   const y = d3.scaleBand(rows.map((r) => r.school), [m.t, H - m.b]).padding(0.3);
@@ -599,7 +599,7 @@ dash.draw('schools', (el) => {
   const g = svg.append('g').selectAll('g').data(rows).join('g');
   const cy = (r) => y(r.school) + y.bandwidth() / 2;
   g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end')
-    .text((r) => { const t = tpSchool(r.name); const max = Math.floor(m.l / 6.2); return t.length > max ? t.slice(0, max - 1) + '…' : t; });
+    .text((r) => { const t = tpSchool(r.name); return t; });
   g.append('line').attr('x1', (r) => x(r.e)).attr('x2', (r) => x(r.l)).attr('y1', cy).attr('y2', cy).style('stroke', (r) => (r.ch > 0 ? up : dn)).attr('stroke-width', 2);
   g.append('circle').attr('cx', (r) => x(r.e)).attr('cy', cy).attr('r', 4).style('fill', 'var(--cds-chart-muted)');
   g.append('circle').attr('cx', (r) => x(r.l)).attr('cy', cy).attr('r', 5).style('fill', (r) => (r.ch > 0 ? up : dn)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
@@ -707,7 +707,8 @@ dash.draw('events', (el) => {
   const evs = [...d3.group(rows, (r) => r.event)].map(([e, rs]) => ({ e, date: rs[0].date, total: +rs[0].total })).sort((a, b) => d3.ascending(a.date, b.date));
   const years = d3.range(2015, 2028);
   const W = Math.max(el.clientWidth || 700, 560), narrow = W < 600;
-  const left = narrow ? 160 : 300, top = 22, cell = 20, H = top + evs.length * cell + 4;
+  const fmt = d3.utcFormat('%b %Y');
+  const left = narrow ? 160 : tpRoom(el, evs.map((v) => `${v.e} (${fmt(new Date(v.date + '-01T00:00:00Z'))})`), 300, W * 0.5), top = 22, cell = 20, H = top + evs.length * cell + 4;
   const x = d3.scaleBand(years, [left, W - 40]).padding(0.08);
   const y = d3.scaleBand(evs.map((v) => v.e), [top, H - 4]).padding(0.08);
   const max = d3.max(rows, (r) => r.n);
@@ -716,9 +717,8 @@ dash.draw('events', (el) => {
     .attr('role', 'img').attr('aria-label', 'Presentations naming each news or regulation event, by year, with the event year outlined');
   svg.append('g').selectAll('text').data(years).join('text').attr('x', (v) => x(v) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').text((v) => "'" + String(v).slice(2));
   svg.append('text').attr('x', W - 2).attr('y', 14).attr('text-anchor', 'end').text('total');
-  const fmt = d3.utcFormat('%b %Y');
   svg.append('g').selectAll('text').data(evs).join('text').attr('class', 'lbl').attr('x', left - 6).attr('y', (v) => y(v.e) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
-    .text((v) => { const t = narrow ? v.e : `${v.e} (${fmt(new Date(v.date + '-01T00:00:00Z'))})`; const mx = Math.floor(left / 6.0); return t.length > mx ? t.slice(0, mx - 1) + '…' : t; });
+    .text((v) => { const t = narrow ? v.e : `${v.e} (${fmt(new Date(v.date + '-01T00:00:00Z'))})`; return t; });
   svg.append('g').selectAll('text').data(evs).join('text').attr('class', 'num').attr('x', W - 2).attr('y', (v) => y(v.e) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
     .attr('data-source', 'events').attr('data-field', 'total').attr('data-where', (v) => `event=${encodeURIComponent(v.e)}&year=2015`).text((v) => v.total);
   const tip = tpTip(el);
@@ -744,7 +744,7 @@ dash.draw('dbtop', (el) => {
   el.replaceChildren();
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the database ranking.' : '—'; return; }
   const rows = d.data.map((r) => ({ ...r, e: +r.share_early_pct, l: +r.share_recent_pct, n: +r.papers_any }));
-  const W = el.clientWidth || 600, rowH = 24, m = { l: Math.min(230, W * 0.45), r: 48, t: 4, b: 26 };
+  const W = el.clientWidth || 600, rowH = 24, m = { l: tpRoom(el, rows.map((r) => r.label), Math.min(230, W * 0.45), W * 0.5), r: 48, t: 4, b: 26 };
   const H = m.t + rows.length * rowH + m.b;
   const x = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.e, r.l)) * 1.04], [m.l, W - m.r]).nice();
   const y = d3.scaleBand(rows.map((r) => r.database), [m.t, H - m.b]).padding(0.3);
@@ -757,7 +757,7 @@ dash.draw('dbtop', (el) => {
   const cy = (r) => y(r.database) + y.bandwidth() / 2;
   const g = svg.append('g').selectAll('g').data(rows).join('g');
   g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end')
-    .text((r) => { const t = r.label; const mx = Math.floor(m.l / 6.2); return t.length > mx ? t.slice(0, mx - 1) + '…' : t; });
+    .text((r) => { const t = r.label; return t; });
   g.append('line').attr('x1', (r) => x(r.e)).attr('x2', (r) => x(r.l)).attr('y1', cy).attr('y2', cy).style('stroke', (r) => (r.l > r.e ? up : dn)).attr('stroke-width', 2);
   g.append('circle').attr('cx', (r) => x(r.e)).attr('cy', cy).attr('r', 4).style('fill', 'var(--cds-chart-muted)');
   g.append('circle').attr('cx', (r) => x(r.l)).attr('cy', cy).attr('r', 5).style('fill', (r) => (r.l > r.e ? up : dn)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);

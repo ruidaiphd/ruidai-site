@@ -35,6 +35,23 @@ def load_csv(p):
 INTERNAL = {'both_raters', 'papers_ner', 'papers_claude', 'share_codex', 'status'}
 
 
+# topics whose name did not exist before 2019 cannot have SSRN papers before 2019; the
+# research-radar SSRN match counts look-alike papers for them (44 for "covid 19"), so the
+# build sets the count to 0, drops the ratio and marks them new
+NO_PRE2019 = {'covid 19'}
+
+
+def fix_pre2019(d):
+    for r in d['rows']:
+        if r.get('topic') in NO_PRE2019 and 'ssrn_pre2019' in r:
+            r['ssrn_pre2019'] = '0'
+            if 'ssrn_ratio' in r:
+                r['ssrn_ratio'] = None
+            if 'novelty' in r:
+                r['novelty'] = 'A new'
+    return d
+
+
 def drop_internal(d):
     cols = [c for c in d['columns'] if c not in INTERNAL]
     return {'columns': cols, 'rows': [{c: r[c] for c in cols} for r in d['rows']]}
@@ -56,7 +73,7 @@ def build(fonts, credf):
     for ds in sorted(set(NEEDED) | asked):
         p = SRC / f'{ds}.csv'
         if p.exists():
-            data[ds] = drop_internal(load_csv(p))
+            data[ds] = fix_pre2019(drop_internal(load_csv(p)))
         else:
             missing.append(ds)
     calcs = set(re.findall(r"dash\.calc\('([^']+)'", page))

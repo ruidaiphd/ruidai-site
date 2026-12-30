@@ -1,6 +1,8 @@
 # Conference-trends page (docs/trends.html). Add a log line, newest first, each time the CSVs are refreshed.
-updated: 2026-12-24
+updated: 2026-12-30
 covers: "AFA 2015–2027 · WFA 2015–2026 · SFS Cavalcade 2015–2026"
 log:
+  - date: 2026-12-30
+    what: Corrected COVID-19, which had SSRN papers counted from before the name existed; it now shows as new on SSRN.
   - date: 2026-12-24
     what: First public version. Adds the AFA 2027 program (preview only; pooled comparisons use 2016–2026).
