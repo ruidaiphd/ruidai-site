@@ -286,3 +286,50 @@ and the home page's Data tile.
   content. Remove it there if Rui wants it gone too.
 - `assets/fin-glove.jpg` (85 KB) was already orphaned; nothing references it.
   Still not deleted — ask first.
+
+## Teaching became its own page (31 December 2026)
+
+`teaching.html`, built from `templates/teaching.html` + `content/courses.yml`.
+The section left research.html; the nav's Teaching points at the new page on
+every page. The SSRN teaching note still renders through `projects()` and now
+lives under "Beyond the classroom" there.
+
+**What may and may not go on this page.** The course material came from the
+AWS Fin4770 and AWS Fin7930 sessions, who were asked for public-safe summaries
+and flagged the limits themselves. Keep to them:
+
+- No section numbers, rooms, CRNs, enrolment or caps. FIN 7930's cohort is
+  small enough that even an aggregate can identify a student.
+- No assessment weights, rubrics, tolerances, due dates, or the specific papers
+  used as graded replication targets — together they let someone reconstruct an
+  assessment. FIN 4770's session offered the grade-weight mix; it is left out
+  on purpose, as syllabus admin rather than anything worth showing.
+- No class recordings, ever: FERPA records. No slides, notebooks or videos —
+  all behind USF Canvas sign-in.
+- No vendor-licensed material: WRDS extracts, textbook figures, vendor
+  screenshots, licensed transcripts.
+- FIN 7930 **has not run yet** — first meeting 14 January 2027. Do not write it
+  up as taught. Its syllabus is marked TENTATIVE; do not quote it as final.
+  Rui has not confirmed a rotation, so "first offered Spring 2027" only, never
+  "every spring".
+- FIN 4770's Simple Syllabus link is USF's own public page, verified public in
+  November 2026. It is the only outbound course link; FIN 7930's was not live
+  when this page was built, so it has none.
+
+**The two drawings** are generated in `build.py` (`viz_loop`, `viz_ramp`), not
+hand-written SVG, and chosen per course by `viz:` in courses.yml. The ramp
+carries no axis and no percentages on purpose: the Fin7930 session marked that
+progression as a qualitative scale, not a measurement, so numbers on it would
+be invented precision. Only figures either session measured appear as numbers.
+
+## Conferences stays hidden (31 December 2026)
+
+Rui: "这个 conference 啊是个 hidden page，你不要把它放出来，还是藏在那里边，只有我知道就好."
+
+`slides.html` now has **no inbound link from anywhere**. Two existed and both
+are gone: the trends nav, and a `links:` entry in `content/site.yml` that put
+it on the home page. It keeps `noindex`. `conferences.html` is still a meta
+refresh to it and is likewise unlinked. The page's own nav gained Data and
+Teaching so there is a way back out once you are on it.
+
+To advertise it again, restore the commented-out line in content/site.yml.

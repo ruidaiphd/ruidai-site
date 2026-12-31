@@ -1,0 +1,65 @@
+# Courses shown on teaching.html.
+#
+# Deliberately shallow: no section numbers, rooms, enrolment, assessment weights,
+# due dates, rubrics, or the specific papers used as graded replication targets.
+# Both course sessions flagged those as FERPA or assessment-integrity problems,
+# and none of it would make the page better anyway.
+#
+# figures: only numbers the course sessions measured from a syllabus or course
+# folder. Anything either of them marked as an estimate stays out, or appears as
+# prose rather than a number.
+#
+# viz: which drawing the card gets. 'loop' and 'ramp' are defined in build.py.
+
+- id: fin4770
+  number: FIN 4770
+  title: Programming for FinTech
+  level: Undergraduate
+  term: Offered fall and spring · taught since Fall 2026
+  viz: loop
+  description: >
+    Finance students learn to work with real corporate disclosures in Python,
+    with AI as a coding partner they have to check. They pull filings from SEC
+    EDGAR, rebuild ratios such as DuPont ROE, score the language of earnings
+    calls, and measure how prices react to company news. The course is about
+    judgment more than syntax — writing a precise prompt, reading the code that
+    comes back, and catching the errors that still run without crashing. By the
+    end a student can take a question about a public company from raw filing to
+    a checked, defensible answer.
+  figures:
+    - n: 7
+      label: Modules
+    - n: 29
+      label: Sessions
+    - n: 15
+      label: Notebooks
+    - n: 6
+      label: Data sources
+  link:
+    label: Syllabus on USF Simple Syllabus
+    url: https://usf.simplesyllabus.com/doc/g14mzatkn/Spring-2027-FIN-4770-%28BU-BFI%29-001-Programming-for-FinTech?mode=view
+
+- id: fin7930
+  number: FIN 7930
+  title: Empirical Research Methods in Finance
+  level: Doctoral seminar
+  term: First offered Spring 2027
+  viz: ramp
+  description: >
+    A hands-on doctoral seminar in how empirical finance actually gets made.
+    Students rebuild landmark results from the raw research databases — returns,
+    accounting, analyst, deal, fund, bond and option data — then push each one
+    further with a new test. Support is withdrawn step by step, so that by the
+    end a student can open an unfamiliar paper, map exactly what it needs, and
+    reproduce its main table alone. AI coding agents are part of the workflow,
+    held to one standard: every number gets verified. The seminar ends with each
+    student's own paper, presented conference-style with a discussant.
+  figures:
+    - n: 15
+      label: Weeks
+    - n: 13
+      label: Data families
+    - n: 5
+      label: Replications
+    - n: 4
+      label: Asset classes

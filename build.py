@@ -220,11 +220,111 @@ r = (r.replace('__FONTS__', FONTS).replace('__STATS__', stats_html).replace('__B
       .replace('__DATA__',   json.dumps({'papers': papers, 'working': working}, ensure_ascii=False))
       .replace('__PUBS__',   ''.join(row(p, len(papers)-i) for i, p in enumerate(papers)))
       .replace('__WPS__',    ''.join(row(p, len(working)-i) for i, p in enumerate(working)))
-      .replace('__TEACHING__', teach_html)
       .replace('__PLACEHOLDERS__', (TPL/'placeholders.js').read_text())
       .replace('__D3__', (TPL/'d3-slim.min.js').read_text()))
 r = r.replace('__CREDF__', (', ' + ', '.join(esc(str(c)) for c in site['credentials'])) if site.get('credentials') else '')
 (OUT/'research.html').write_text(r)
+
+# ---------------------------------------------------------------- teaching
+def viz_loop():
+    """FIN 4770: the eight-step loop the course runs on, drawn as a cycle.
+
+    A ring rather than a row because the point is that it comes back round --
+    you read the output, which changes the next prompt."""
+    import math
+    steps = ['Read', 'Prompt', 'Run', 'Inspect', 'Modify', 'Debug', 'Validate', 'Interpret']
+    cx, cy, r, lr = 200, 150, 86, 112
+    out = ['<svg viewBox="0 0 400 300" role="img" aria-label="An eight-step loop: '
+           + ', then '.join(steps) + ', and back to the start">',
+           f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#cbc8c1" stroke-width="1"/>']
+    for i, s in enumerate(steps):
+        a = math.radians(-90 + i * 45)
+        x, y = cx + math.cos(a) * r, cy + math.sin(a) * r
+        lx, ly = cx + math.cos(a) * lr, cy + math.sin(a) * lr
+        anchor = 'middle' if abs(math.cos(a)) < .2 else ('start' if math.cos(a) > 0 else 'end')
+        dy = 4 if abs(math.cos(a)) < .2 and math.sin(a) > 0 else (-2 if abs(math.cos(a)) < .2 else 4)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#3c4651"/>')
+        out.append(f'<text x="{lx:.1f}" y="{ly + dy:.1f}" text-anchor="{anchor}" font-family="\'Barlow Condensed\',sans-serif" '
+                   f'font-size="14" letter-spacing="1.6" fill="#4f535c">{s.upper()}</text>')
+    # a short arc with an arrowhead, so the direction of travel is not ambiguous
+    out.append(f'<path d="M {cx + 30} {cy - r + 2.5} A {r} {r} 0 0 1 {cx + 62} {cy - 56}" '
+               f'fill="none" stroke="#3c4651" stroke-width="1.6"/>')
+    out.append(f'<path d="M {cx + 58} {cy - 62} l 7 7 l -9 3 z" fill="#3c4651"/>')
+    out.append('</svg>')
+    return '\n'.join(out)
+
+
+def viz_ramp():
+    """FIN 7930: scaffolding withdrawn across the five replications.
+
+    Deliberately unquantified -- no axis, no percentages. The course session
+    marked this ramp as a qualitative scale, not a measurement, so drawing it
+    with numbers on it would be inventing precision it does not have."""
+    labels = ['Warm-up', '1', '2', '3', '4']
+    share  = [.06, .18, .45, .72, 1.0]
+    x0, base, top, bw, gap = 46, 236, 54, 52, 18
+    out = ['<svg viewBox="0 0 400 300" role="img" aria-label="Five replication exercises, with the '
+           'share a student writes themselves rising from almost none in the warm-up to all of it by the fourth">']
+    tops = []
+    for i, (lb, sh) in enumerate(zip(labels, share)):
+        x = x0 + i * (bw + gap)
+        h = (base - top) * sh
+        tops.append((x + bw / 2, base - h))
+        out.append(f'<rect x="{x}" y="{top}" width="{bw}" height="{base - top}" fill="#e7e6e2"/>')
+        out.append(f'<rect x="{x}" y="{base - h:.1f}" width="{bw}" height="{h:.1f}" fill="#3c4651" '
+                   f'fill-opacity="{.45 + .55 * sh:.2f}"/>')
+        out.append(f'<text x="{x + bw / 2}" y="{base + 20}" text-anchor="middle" '
+                   f'font-family="\'Barlow Condensed\',sans-serif" font-size="14" letter-spacing="1.4" '
+                   f'fill="#4f535c">{lb.upper()}</text>')
+    out.append('<polyline points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in tops)
+               + '" fill="none" stroke="#3c4651" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity=".55"/>')
+    out.append(f'<line x1="{x0}" y1="{base}" x2="{x0 + 5 * bw + 4 * gap}" y2="{base}" stroke="#cbc8c1" stroke-width="1"/>')
+    out.append('<text x="46" y="40" font-family="\'Barlow Condensed\',sans-serif" font-size="14" '
+               'letter-spacing="1.6" fill="#666a73">WRITTEN BY THE STUDENT</text>')
+    out.append('</svg>')
+    return '\n'.join(out)
+
+
+VIZ = {'loop': (viz_loop, 'The loop every module runs on'),
+       'ramp': (viz_ramp, 'Scaffolding withdrawn, exercise by exercise')}
+
+courses_html = ''
+if (SRC / 'courses.yml').exists():
+    cards = []
+    for c in yaml.safe_load((SRC / 'courses.yml').read_text()) or []:
+        figs = ''.join(f'<div class="fig"><b>{esc(str(f["n"]))}</b><span>{esc(f["label"])}</span></div>'
+                       for f in c.get('figures', []))
+        link = ''
+        if c.get('link'):
+            link = (f'<p style="margin:1rem 0 0"><a href="{esc(c["link"]["url"])}" target="_blank" '
+                    f'rel="noopener" style="color:var(--accent);border-bottom:1px solid rgba(60,70,81,.3);'
+                    f'text-decoration:none">{esc(c["link"]["label"])}</a></p>')
+        fn, cap = VIZ.get(c.get('viz'), (lambda: '', ''))
+        cards.append(
+            f'<div class="course">\n  <div class="txt">\n'
+            f'    <div class="num">{esc(c["number"])}</div>\n'
+            f'    <h3>{esc(c["title"])}</h3>\n'
+            f'    <div class="level">{esc(c["level"])}</div>\n'
+            f'    <p>{esc(c["description"].strip())}</p>\n'
+            f'    <p style="color:var(--faint);font-size:13.5px;margin:0">{esc(c["term"])}</p>\n'
+            f'    {link}\n'
+            f'    <div class="figs">{figs}</div>\n'
+            f'  </div>\n'
+            f'  <div class="viz">{fn()}<div class="cap">{esc(cap)}</div></div>\n'
+            f'</div>')
+    courses_html = '\n'.join(cards)
+
+t = (TPL / 'teaching.html').read_text()
+t = (t.replace('__FONTS__', FONTS)
+      .replace('__LEDE__', 'Two courses at the University of South Florida, one at each end of the '
+                           'training: undergraduates meeting real corporate filings for the first time, '
+                           'and doctoral students learning to rebuild published results from the raw '
+                           'databases and then push past them.')
+      .replace('__COURSES__', courses_html)
+      .replace('__TEACHING__', teach_html)
+      .replace('__PLACEHOLDERS__', (TPL / 'placeholders.js').read_text()))
+t = t.replace('__CREDF__', (', ' + ', '.join(esc(str(c)) for c in site['credentials'])) if site.get('credentials') else '')
+(OUT / 'teaching.html').write_text(t)
 
 stats_home = ''
 if stats_html:

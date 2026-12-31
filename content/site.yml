@@ -18,7 +18,9 @@ links:
   - { label: Curriculum vitae, url: "cv.pdf" }
   - { label: Google Scholar,   url: "https://scholar.google.com/citations?user=yh9JYGIAAAAJ&hl=en" }
   - { label: LinkedIn,         url: "http://www.linkedin.com/in/rui-dai-wrds" }
-  - { label: Conferences,      url: "slides.html" }
+  # Conferences (slides.html) deliberately has no link from anywhere.
+  # Rui, 31 Dec 2026: "还是藏在那里边，只有我知道就好". Reach it by typing
+  # ruidaiwrds.info/slides.html. Put this line back to advertise it again.
 
 # Research topics. Add or rename freely — bars, lanes, tags and the network all follow.
 topics:
