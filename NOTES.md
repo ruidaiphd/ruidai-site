@@ -378,14 +378,15 @@ Both ends are now computed on the ring and the head stops short of the dot.
   shipping its data. The line is exactly there — names yes, never a row of
   their contents, never an extract, never a screenshot.
 
+**The SSRN note is not course material.** Rui, 31 December 2026: "不一样的东西，
+那个不是为了这个课做的，那是为了别的做的." It was made for a different purpose and
+predates both courses. That is why it sits under its own heading, "Beyond the
+classroom", why neither course card mentions it, and why it mentions neither
+course. Do not tidy this by folding it into FIN 4770 or FIN 7930, or by
+describing it as a reading for either.
+
 **Still open, needs Rui:**
 - The repo is public, so "only I know" about slides.html is not achievable; it
   is unlinked and noindex,nofollow, which is as far as a public Pages repo goes.
-- SSRN 3658557 could not be verified from here (Cloudflare 403). Codex reports
-  the item is "Notes for Empirical Finance (Presentation Slides)", 2020 — if so,
-  calling it a teaching note in content/teaching.md is loose. Rui should open it.
 - Whether FIN 7930's catalogue title matches "Empirical Research Methods in
   Finance"; 7930 is often a generic selected-topics number.
-- Both reviewers think naming WRDS, CRSP, Compustat and the rest would help
-  rather than hurt — database names are not licensed material, and it is Rui's
-  differentiator. Deliberately left vague for now.
