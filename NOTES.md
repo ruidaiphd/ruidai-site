@@ -368,6 +368,16 @@ Fable also caught that the loop's direction arrow was geometrically broken — i
 started outside the ring, ended inside it and put its head on the Prompt dot.
 Both ends are now computed on the ring and the head stops short of the dot.
 
+**Decided by Rui, 31 December 2026:**
+- **The syllabus link is deleted.** No outbound course link at all. The URL
+  published a section number and the destination shows the grading breakdown,
+  room and due dates the page omits. Do not add it back without asking.
+- **Database names go on the page.** WRDS, CRSP, Compustat, I/B/E/S, SDC,
+  Mergent FISD, TRACE, OptionMetrics and the Loughran–McDonald word lists are
+  named in the course descriptions. His reasoning: naming a source is not
+  shipping its data. The line is exactly there — names yes, never a row of
+  their contents, never an extract, never a screenshot.
+
 **Still open, needs Rui:**
 - The repo is public, so "only I know" about slides.html is not achievable; it
   is unlinked and noindex,nofollow, which is as far as a public Pages repo goes.

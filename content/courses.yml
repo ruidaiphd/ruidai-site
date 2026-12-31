@@ -5,10 +5,16 @@
 # Both course sessions flagged those as FERPA or assessment-integrity problems,
 # and none of it would make the page better anyway.
 #
-# The section number rule covers URLs too. The Spring 2027 Simple Syllabus
-# document URL carries "-001-" in its path, which is a section number in the
-# page source even though it never appears in the prose, so this links USF's
-# public syllabus library instead.
+# No outbound syllabus link. The Spring 2027 Simple Syllabus document URL
+# carries "-001-" in its path, which publishes a section number in the page
+# source, and the destination shows the grading breakdown, room and due dates
+# this page deliberately omits. All three reviewers flagged it; Rui said delete
+# it (31 Dec 2026). Do not add it back without asking him.
+#
+# Database NAMES are fine and are used: WRDS, CRSP, Compustat, I/B/E/S and the
+# rest are not licensed material -- only extracts are, and this page publishes
+# none. Rui, 31 Dec 2026: "words 这些东西都可以直接放在上面了 ... 没有 data 的话,
+# let it be." So name the sources; never ship a row of their data.
 #
 # figures: only numbers the course sessions measured from a syllabus or course
 # folder. Anything either marked as an estimate stays out, or appears as prose.
@@ -31,7 +37,8 @@
     Finance students learn to work with real corporate disclosures in Python,
     with AI as a coding partner they have to check. They pull filings from SEC
     EDGAR, rebuild ratios such as DuPont ROE, score the language of earnings
-    calls, and measure how prices react to company news. The course is about
+    calls against the Loughran–McDonald finance word lists, and measure how
+    prices react to company news. The course is about
     judgment more than syntax — writing a precise prompt, reading the code that
     comes back, and catching the errors that still run without crashing.
     Students practise taking a question about a public company all the way from
@@ -45,9 +52,6 @@
       label: Notebooks
     - n: 6
       label: Data sources
-  link:
-    label: Find FIN 4770 in USF's public syllabus library
-    url: https://usf.simplesyllabus.com/en-US/syllabus-library
 
 - id: fin7930
   number: FIN 7930
@@ -59,9 +63,10 @@
   figures_note: Planned structure
   description: >
     A hands-on doctoral seminar in how empirical finance actually gets made. It
-    is built around rebuilding landmark results from the raw research databases
-    — returns, accounting, analyst, deal, fund, bond and option data — and then
-    pushing each one further with a new test. Support is designed to fall away
+    is built around rebuilding landmark results from the WRDS databases the
+    field actually runs on — CRSP, Compustat, I/B/E/S, SDC, Mergent FISD, TRACE
+    and OptionMetrics among them — and then pushing each one further with a new
+    test. Support is designed to fall away
     step by step, with the aim that a student can finish the term able to open
     an unfamiliar paper, map exactly what it needs, and reproduce its main table
     alone. AI coding agents are part of the intended workflow, held to one
