@@ -5,17 +5,27 @@
 # Both course sessions flagged those as FERPA or assessment-integrity problems,
 # and none of it would make the page better anyway.
 #
-# figures: only numbers the course sessions measured from a syllabus or course
-# folder. Anything either of them marked as an estimate stays out, or appears as
-# prose rather than a number.
+# The section number rule covers URLs too. The Spring 2027 Simple Syllabus
+# document URL carries "-001-" in its path, which is a section number in the
+# page source even though it never appears in the prose, so this links USF's
+# public syllabus library instead.
 #
-# viz: which drawing the card gets. 'loop' and 'ramp' are defined in build.py.
+# figures: only numbers the course sessions measured from a syllabus or course
+# folder. Anything either marked as an estimate stays out, or appears as prose.
+# For a course that has not run, figures are planned, and figures_note says so.
+#
+# Claims: no outcome is promised that has not happened. FIN 7930 has not been
+# taught, so it is described as designed, planned and intended, never as what
+# students do. Two terms do not make a rotation, so FIN 4770 names the terms it
+# has and the one it is scheduled for rather than claiming "every fall".
+#
+# viz: which drawing the card gets. 'loop' and 'stages' are defined in build.py.
 
 - id: fin4770
   number: FIN 4770
   title: Programming for FinTech
   level: Undergraduate
-  term: Offered fall and spring · taught since Fall 2026
+  term: First taught Fall 2026 · offered again Spring 2027
   viz: loop
   description: >
     Finance students learn to work with real corporate disclosures in Python,
@@ -23,9 +33,9 @@
     EDGAR, rebuild ratios such as DuPont ROE, score the language of earnings
     calls, and measure how prices react to company news. The course is about
     judgment more than syntax — writing a precise prompt, reading the code that
-    comes back, and catching the errors that still run without crashing. By the
-    end a student can take a question about a public company from raw filing to
-    a checked, defensible answer.
+    comes back, and catching the errors that still run without crashing.
+    Students practise taking a question about a public company all the way from
+    a raw filing to a checked, defensible answer.
   figures:
     - n: 7
       label: Modules
@@ -36,24 +46,28 @@
     - n: 6
       label: Data sources
   link:
-    label: Syllabus on USF Simple Syllabus
-    url: https://usf.simplesyllabus.com/doc/g14mzatkn/Spring-2027-FIN-4770-%28BU-BFI%29-001-Programming-for-FinTech?mode=view
+    label: Find FIN 4770 in USF's public syllabus library
+    url: https://usf.simplesyllabus.com/en-US/syllabus-library
 
 - id: fin7930
   number: FIN 7930
   title: Empirical Research Methods in Finance
   level: Doctoral seminar
-  term: First offered Spring 2027
-  viz: ramp
+  status: New for Spring 2027
+  term: First offering · course design still being finalised
+  viz: stages
+  figures_note: Planned structure
   description: >
-    A hands-on doctoral seminar in how empirical finance actually gets made.
-    Students rebuild landmark results from the raw research databases — returns,
-    accounting, analyst, deal, fund, bond and option data — then push each one
-    further with a new test. Support is withdrawn step by step, so that by the
-    end a student can open an unfamiliar paper, map exactly what it needs, and
-    reproduce its main table alone. AI coding agents are part of the workflow,
-    held to one standard: every number gets verified. The seminar ends with each
-    student's own paper, presented conference-style with a discussant.
+    A hands-on doctoral seminar in how empirical finance actually gets made. It
+    is built around rebuilding landmark results from the raw research databases
+    — returns, accounting, analyst, deal, fund, bond and option data — and then
+    pushing each one further with a new test. Support is designed to fall away
+    step by step, with the aim that a student can finish the term able to open
+    an unfamiliar paper, map exactly what it needs, and reproduce its main table
+    alone. AI coding agents are part of the intended workflow, held to one
+    standard: students are expected to verify every number. The seminar is
+    designed to close with each student's own paper, presented conference-style
+    with a discussant.
   figures:
     - n: 15
       label: Weeks

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teaching — Rui Dai</title>
-<meta name="description" content="Courses taught by Rui Dai at the University of South Florida: financial data science for undergraduates and a doctoral seminar in empirical finance, plus a widely circulated teaching note on working with large financial datasets.">
+<meta name="description" content="Courses by Rui Dai at the University of South Florida: programming for FinTech for undergraduates, a new doctoral seminar in empirical research methods from Spring 2027, and a public teaching resource on working with large financial datasets.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -41,9 +41,9 @@ nav a.on { color: #fff; box-shadow: 0 2px 0 var(--accent-lt); }
 .wrap { max-width: 1060px; margin: 0 auto; padding: 3.2rem 2rem 3.8rem; }
 .sec { border-top: 1px solid var(--rule); }
 .lede { color: var(--dim); max-width: 44em; margin: 0 0 2.4rem; }
-h2 { font-family: var(--disp); font-weight: 400; font-size: clamp(28px, 5vw, 40px);
+.sec h2 { font-family: var(--disp); font-weight: 400; font-size: clamp(28px, 5vw, 40px);
      letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .4rem; color: #34373f; }
-h2::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); margin-bottom: .7rem; }
+.sec h2::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); margin-bottom: .7rem; }
 
 /* --- a course reads as one sheet: identity, a sentence, then the shape of the term --- */
 .course {
@@ -56,19 +56,34 @@ h2::before { content: ''; display: block; width: 30px; height: 2px; background: 
   font-family: var(--disp); font-size: 14px; letter-spacing: .18em; text-transform: uppercase;
   color: var(--accent); margin-bottom: .35rem;
 }
-.course h3 {
+.course h2 {
   font-family: var(--disp); font-weight: 400; font-size: 30px; letter-spacing: .05em;
   text-transform: uppercase; margin: 0 0 .7rem; color: var(--ink); line-height: 1.12;
 }
 .course p { margin: 0 0 1rem; }
-.course .level {
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: .9rem; }
+.course .level, .course .status {
   font-family: var(--disp); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
-  padding: 2px 10px; border: 1px solid #a1a5a8; border-radius: 2px; color: #343d47;
-  display: inline-block; margin-bottom: .9rem;
+  padding: 2px 10px; border-radius: 2px;
 }
+.course .level { border: 1px solid #a1a5a8; color: #343d47; }
+/* a course that has not been taught says so beside its level, not in small print below */
+.course .status { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.course .term { color: var(--faint); font-size: 13.5px; margin: 0; }
+.clink { margin: 1rem 0 0; }
+.clink a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(60,70,81,.3); }
+.clink a:hover { border-bottom-color: var(--accent); }
+.ext { margin-left: .3em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fignote {
+  font-family: var(--disp); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--faint); margin-top: 1.2rem;
+}
+.fignote + .figs { margin-top: .4rem; }
 
 /* the figures, kept to a handful so each one still means something */
-.figs { display: flex; flex-wrap: wrap; gap: 1.6rem 2.2rem; margin-top: 1.2rem; }
+.figs { border-top: 1px solid var(--rule); padding-top: 1.1rem; display: grid; grid-template-columns: repeat(4, auto); justify-content: start;
+        gap: 1.4rem 2.2rem; margin-top: 1.2rem; }
 .fig b {
   display: block; font-family: var(--disp); font-weight: 400; font-size: 34px;
   letter-spacing: .02em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums;
@@ -78,7 +93,7 @@ h2::before { content: ''; display: block; width: 30px; height: 2px; background: 
   text-transform: uppercase; color: var(--faint); margin-top: .25rem;
 }
 
-.viz { align-self: center; }
+.viz { align-self: start; padding-top: .6rem; }
 .viz svg { width: 100%; height: auto; display: block; }
 .viz .cap {
   font-family: var(--disp); font-size: 13px; letter-spacing: .13em; text-transform: uppercase;
@@ -104,8 +119,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   .band { padding: 82px 1.1rem 30px; }
   .wrap { padding: 2.4rem 1.1rem 2.8rem; }
   .course { grid-template-columns: 1fr; gap: 1.6rem; padding: 1.4rem 1.2rem; }
+  .figs { grid-template-columns: repeat(2, 1fr); }
   .proj { grid-template-columns: 1fr; gap: 1.4rem; }
-  .proj:nth-child(even) .txt { order: 0; }
 }
 ::selection { background: rgba(60,70,81,.22); }
 @media (prefers-reduced-motion: reduce) {
@@ -117,6 +132,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   body { background: #fff; }
   .band { padding: 1rem 0; background: none; }
   .band h1 { color: #000; }
+  .band p { color: #444; }
   a { text-decoration: underline; }
 }
 </style>
@@ -136,6 +152,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   <p>Financial data science, from first dataset to dissertation</p>
 </div>
 
+<main>
 <div class="wrap">
   <p class="lede">__LEDE__</p>
 __COURSES__
@@ -143,9 +160,10 @@ __COURSES__
 
 <div class="sec"><div class="wrap">
   <h2>Beyond the classroom</h2>
-  <p class="lede">A teaching note on working with large financial datasets, written for the gap between an econometrics sequence and a first real dataset. It has circulated well beyond my own classroom.</p>
+  <p class="lede">A public teaching resource on working with large financial datasets, written for the gap between an econometrics sequence and a first real dataset.</p>
 __TEACHING__
 </div></div>
+</main>
 
 <script>
 __PLACEHOLDERS__

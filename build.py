@@ -125,7 +125,8 @@ def projects(md_text, start=0):
         img = next((f'{slug}{e}' for e in ('.jpg','.png') if (ASSETS/f'{slug}{e}').exists()), None)
         panel = (f'<img src="{b64(img)}" alt="{esc(title)}" '   # embedded, like banner/portrait
                  f'style="width:100%;height:100%;object-fit:cover">' if img else
-                 f'<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e7e6e2"/>'
+                 f'<svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">'
+                 f'<rect width="400" height="300" fill="#e7e6e2"/>'
                  f'<g id="ph{start+i}"></g></svg>')
         out.append(
             f'  <div class="proj"><div class="txt">'
@@ -227,66 +228,86 @@ r = r.replace('__CREDF__', (', ' + ', '.join(esc(str(c)) for c in site['credenti
 
 # ---------------------------------------------------------------- teaching
 def viz_loop():
-    """FIN 4770: the eight-step loop the course runs on, drawn as a cycle.
+    """FIN 4770: the recurring workflow, drawn as a cycle.
 
     A ring rather than a row because the point is that it comes back round --
-    you read the output, which changes the next prompt."""
+    you read the output, which changes the next prompt. The viewBox is cropped
+    to what the drawing actually occupies: at 390px the card is ~314px wide, and
+    an uncropped 400-unit box put the 17-unit labels under 13px on screen."""
     import math
     steps = ['Read', 'Prompt', 'Run', 'Inspect', 'Modify', 'Debug', 'Validate', 'Interpret']
-    cx, cy, r, lr = 200, 150, 86, 112
-    out = ['<svg viewBox="0 0 400 300" role="img" aria-label="An eight-step loop: '
-           + ', then '.join(steps) + ', and back to the start">',
+    cx, cy, r, lr, fs = 200, 150, 86, 112, 17
+    out = ['<svg viewBox="4 16 350 266" role="img" aria-label="A loop of eight steps: '
+           + ', then '.join(steps) + ', and back to the start">', '<g aria-hidden="true">',
            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#cbc8c1" stroke-width="1"/>']
-    for i, s in enumerate(steps):
+    for i, st in enumerate(steps):
         a = math.radians(-90 + i * 45)
         x, y = cx + math.cos(a) * r, cy + math.sin(a) * r
         lx, ly = cx + math.cos(a) * lr, cy + math.sin(a) * lr
         anchor = 'middle' if abs(math.cos(a)) < .2 else ('start' if math.cos(a) > 0 else 'end')
-        dy = 4 if abs(math.cos(a)) < .2 and math.sin(a) > 0 else (-2 if abs(math.cos(a)) < .2 else 4)
+        dy = -4 if (abs(math.cos(a)) < .2 and math.sin(a) < 0) else (6 if abs(math.cos(a)) < .2 else 5)
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#3c4651"/>')
-        out.append(f'<text x="{lx:.1f}" y="{ly + dy:.1f}" text-anchor="{anchor}" font-family="\'Barlow Condensed\',sans-serif" '
-                   f'font-size="14" letter-spacing="1.6" fill="#4f535c">{s.upper()}</text>')
-    # a short arc with an arrowhead, so the direction of travel is not ambiguous
-    out.append(f'<path d="M {cx + 30} {cy - r + 2.5} A {r} {r} 0 0 1 {cx + 62} {cy - 56}" '
-               f'fill="none" stroke="#3c4651" stroke-width="1.6"/>')
-    out.append(f'<path d="M {cx + 58} {cy - 62} l 7 7 l -9 3 z" fill="#3c4651"/>')
-    out.append('</svg>')
+        if i == 0:   # the eye needs somewhere to start
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="none" '
+                       f'stroke="#3c4651" stroke-width="1.4"/>')
+        out.append(f'<text x="{lx:.1f}" y="{ly + dy:.1f}" text-anchor="{anchor}" '
+                   f'font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-size="{fs}" '
+                   f'letter-spacing="1.6" fill="#4f535c">{st.upper()}</text>')
+    # direction cue: both ends sit exactly on the ring, and the head stops short of
+    # the Prompt dot at -45 degrees. The earlier version drifted off the circle and
+    # landed on top of that dot, which read as a smudge rather than an arrow.
+    a1, a2 = math.radians(-74), math.radians(-56)
+    p1 = (cx + math.cos(a1) * r, cy + math.sin(a1) * r)
+    p2 = (cx + math.cos(a2) * r, cy + math.sin(a2) * r)
+    d = (-math.sin(a2), math.cos(a2))                    # clockwise tangent at p2
+    n = (-d[1], d[0])
+    tip = (p2[0] + d[0] * 7, p2[1] + d[1] * 7)
+    b1 = (p2[0] - d[0] * 1.5 + n[0] * 4.2, p2[1] - d[1] * 1.5 + n[1] * 4.2)
+    b2 = (p2[0] - d[0] * 1.5 - n[0] * 4.2, p2[1] - d[1] * 1.5 - n[1] * 4.2)
+    out.append(f'<path d="M {p1[0]:.1f} {p1[1]:.1f} A {r} {r} 0 0 1 {p2[0]:.1f} {p2[1]:.1f}" '
+               f'fill="none" stroke="#3c4651" stroke-width="2"/>')
+    out.append(f'<path d="M {tip[0]:.1f} {tip[1]:.1f} L {b1[0]:.1f} {b1[1]:.1f} '
+               f'L {b2[0]:.1f} {b2[1]:.1f} Z" fill="#3c4651"/>')
+    out.append('</g></svg>')
     return '\n'.join(out)
 
 
-def viz_ramp():
-    """FIN 7930: scaffolding withdrawn across the five replications.
+def viz_stages():
+    """FIN 7930: the arc from guided replication to independent work.
 
-    Deliberately unquantified -- no axis, no percentages. The course session
-    marked this ramp as a qualitative scale, not a measurement, so drawing it
-    with numbers on it would be inventing precision it does not have."""
-    labels = ['Warm-up', '1', '2', '3', '4']
-    share  = [.06, .18, .45, .72, 1.0]
-    x0, base, top, bw, gap = 46, 236, 54, 52, 18
-    out = ['<svg viewBox="0 0 400 300" role="img" aria-label="Five replication exercises, with the '
-           'share a student writes themselves rising from almost none in the warm-up to all of it by the fourth">']
-    tops = []
-    for i, (lb, sh) in enumerate(zip(labels, share)):
-        x = x0 + i * (bw + gap)
-        h = (base - top) * sh
-        tops.append((x + bw / 2, base - h))
-        out.append(f'<rect x="{x}" y="{top}" width="{bw}" height="{base - top}" fill="#e7e6e2"/>')
-        out.append(f'<rect x="{x}" y="{base - h:.1f}" width="{bw}" height="{h:.1f}" fill="#3c4651" '
-                   f'fill-opacity="{.45 + .55 * sh:.2f}"/>')
-        out.append(f'<text x="{x + bw / 2}" y="{base + 20}" text-anchor="middle" '
-                   f'font-family="\'Barlow Condensed\',sans-serif" font-size="14" letter-spacing="1.4" '
-                   f'fill="#4f535c">{lb.upper()}</text>')
-    out.append('<polyline points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in tops)
-               + '" fill="none" stroke="#3c4651" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity=".55"/>')
-    out.append(f'<line x1="{x0}" y1="{base}" x2="{x0 + 5 * bw + 4 * gap}" y2="{base}" stroke="#cbc8c1" stroke-width="1"/>')
-    out.append('<text x="46" y="40" font-family="\'Barlow Condensed\',sans-serif" font-size="14" '
-               'letter-spacing="1.6" fill="#666a73">WRITTEN BY THE STUDENT</text>')
-    out.append('</svg>')
+    Three equal panels, not bars of different heights. The earlier version drew
+    five bars at 6/18/45/72/100 per cent of a track, which asserts quantities
+    nobody measured -- the Fin7930 session marked that progression as a
+    qualitative scale, and the course has not run. Equal panels say 'this is the
+    order' without claiming how much of each. The three fills are solid and all
+    clear 3:1 against the card: outline #3c4651, 65% #3c4651 (3.62:1), solid
+    #3c4651 (9.21:1). The faint 45%-opacity bars of the old chart did not."""
+    stages = [('Guided', 'outline'), ('Partly guided', 'mid'), ('Independent', 'solid')]
+    x0, y0, w, h, gap = 20, 66, 96, 104, 22
+    out = ['<svg viewBox="0 36 352 176" role="img" aria-label="Three stages in order: '
+           'guided replication, then partly guided, then independent">', '<g aria-hidden="true">']
+    for i, (label, kind) in enumerate(stages):
+        x = x0 + i * (w + gap)
+        if kind == 'outline':
+            out.append(f'<rect x="{x}" y="{y0}" width="{w}" height="{h}" fill="none" '
+                       f'stroke="#3c4651" stroke-width="1.8"/>')
+        else:
+            op = '.65' if kind == 'mid' else '1'
+            out.append(f'<rect x="{x}" y="{y0}" width="{w}" height="{h}" fill="#3c4651" fill-opacity="{op}"/>')
+        for j, line in enumerate(label.split(' ')):
+            out.append(f'<text x="{x + w / 2}" y="{y0 + h + 24 + j * 17}" text-anchor="middle" '
+                       f'font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-size="17" '
+                       f'letter-spacing="1.6" fill="#4f535c">{line.upper()}</text>')
+        if i < len(stages) - 1:
+            ax = x + w + 4
+            out.append(f'<path d="M {ax} {y0 + h / 2} l 12 0" stroke="#4f535c" stroke-width="1.6"/>')
+            out.append(f'<path d="M {ax + 16} {y0 + h / 2} l -6 -4.2 l 0 8.4 z" fill="#4f535c"/>')
+    out.append('</g></svg>')
     return '\n'.join(out)
 
 
-VIZ = {'loop': (viz_loop, 'The loop every module runs on'),
-       'ramp': (viz_ramp, 'Scaffolding withdrawn, exercise by exercise')}
+VIZ = {'loop':   (viz_loop,   'The workflow the course keeps returning to'),
+       'stages': (viz_stages, 'How support falls away across the five replications')}
 
 courses_html = ''
 if (SRC / 'courses.yml').exists():
@@ -294,21 +315,26 @@ if (SRC / 'courses.yml').exists():
     for c in yaml.safe_load((SRC / 'courses.yml').read_text()) or []:
         figs = ''.join(f'<div class="fig"><b>{esc(str(f["n"]))}</b><span>{esc(f["label"])}</span></div>'
                        for f in c.get('figures', []))
+        # a course that has not run yet says so on its figures, not only in the term line
+        note = f'<div class="fignote">{esc(c["figures_note"])}</div>' if c.get('figures_note') else ''
         link = ''
         if c.get('link'):
-            link = (f'<p style="margin:1rem 0 0"><a href="{esc(c["link"]["url"])}" target="_blank" '
-                    f'rel="noopener" style="color:var(--accent);border-bottom:1px solid rgba(60,70,81,.3);'
-                    f'text-decoration:none">{esc(c["link"]["label"])}</a></p>')
+            link = (f'<p class="clink"><a href="{esc(c["link"]["url"])}" target="_blank" rel="noopener">'
+                    f'{esc(c["link"]["label"])}<span class="ext" aria-hidden="true">&#8599;</span>'
+                    f'<span class="sr">(opens in a new tab)</span></a></p>')
+        # the status sits beside the level chip, not buried under the paragraph: it is
+        # the thing a reader most needs before the promotional copy
+        status = f'<div class="status">{esc(c["status"])}</div>' if c.get('status') else ''
         fn, cap = VIZ.get(c.get('viz'), (lambda: '', ''))
         cards.append(
             f'<div class="course">\n  <div class="txt">\n'
             f'    <div class="num">{esc(c["number"])}</div>\n'
-            f'    <h3>{esc(c["title"])}</h3>\n'
-            f'    <div class="level">{esc(c["level"])}</div>\n'
+            f'    <h2>{esc(c["title"])}</h2>\n'
+            f'    <div class="chips"><div class="level">{esc(c["level"])}</div>{status}</div>\n'
             f'    <p>{esc(c["description"].strip())}</p>\n'
-            f'    <p style="color:var(--faint);font-size:13.5px;margin:0">{esc(c["term"])}</p>\n'
+            f'    <p class="term">{esc(c["term"])}</p>\n'
             f'    {link}\n'
-            f'    <div class="figs">{figs}</div>\n'
+            f'    {note}<div class="figs">{figs}</div>\n'
             f'  </div>\n'
             f'  <div class="viz">{fn()}<div class="cap">{esc(cap)}</div></div>\n'
             f'</div>')
@@ -318,8 +344,8 @@ t = (TPL / 'teaching.html').read_text()
 t = (t.replace('__FONTS__', FONTS)
       .replace('__LEDE__', 'Two courses at the University of South Florida, one at each end of the '
                            'training: undergraduates meeting real corporate filings for the first time, '
-                           'and doctoral students learning to rebuild published results from the raw '
-                           'databases and then push past them.')
+                           'and, from Spring 2027, doctoral students learning to rebuild published '
+                           'results from the raw databases and then push past them.')
       .replace('__COURSES__', courses_html)
       .replace('__TEACHING__', teach_html)
       .replace('__PLACEHOLDERS__', (TPL / 'placeholders.js').read_text()))
@@ -353,7 +379,9 @@ if confs.get('events'):
           .replace('__CREDF__', (', ' + ', '.join(esc(str(x)) for x in site['credentials'])) if site.get('credentials') else ''))
     (OUT/'slides.html').write_text(c)
     # the page lived at conferences.html for a few hours; keep that URL working
-    (OUT/'conferences.html').write_text('<meta http-equiv="refresh" content="0;url=slides.html">')
+    (OUT/'conferences.html').write_text(
+        '<meta name="robots" content="noindex,nofollow">'
+        '<meta http-equiv="refresh" content="0;url=slides.html">')
     nconf = sum(len(e.get('appearances') or []) for e in confs['events'])
 
 shutil.copytree(ASSETS, OUT/'assets', dirs_exist_ok=True)

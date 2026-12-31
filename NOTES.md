@@ -333,3 +333,49 @@ refresh to it and is likewise unlinked. The page's own nav gained Data and
 Teaching so there is a way back out once you are on it.
 
 To advertise it again, restore the commented-out line in content/site.yml.
+
+### Three-way review of the teaching page (31 December 2026)
+
+Codex, Fable and Antigravity (Gemini, `~/.local/bin/agy --print`) reviewed the
+page independently before it went live. They converged on the same four things,
+all now fixed. Worth not re-introducing:
+
+- **FIN 7930 read as a course already taught.** Every verb was present
+  indicative for a seminar whose first meeting is 14 January 2027 and whose
+  syllabus is marked tentative. It now carries a `status:` chip beside the level
+  ("New for Spring 2027"), a `figures_note:` ("Planned structure") over its
+  numbers, and design-framed prose. The meta description and the page lede said
+  "taught" and "doctoral students learning"; both were corrected.
+- **The Simple Syllabus deep link published a section number.** The document URL
+  contains `-001-`. That is a section number in the page source, which the rule
+  at the top of courses.yml forbids, and the URL was also term-specific and
+  would go stale. It now links USF's public syllabus library instead. All three
+  reviewers flagged this; two said remove it outright. Rui's call.
+- **The ramp chart invented quantities.** Bars at 6/18/45/72/100% of a track
+  assert measurements nobody took, for a course that has not run — removing the
+  axis labels did not remove the claim. Replaced by `viz_stages()`: three equal
+  panels, guided → partly guided → independent. Equal panels state an order
+  without claiming how much. The old faint bars also failed 3:1 for graphics
+  (2.30, 2.65, 2.82); the three fills now clear it (outline 9.21, 65% 3.62,
+  solid 9.21).
+- **Unsupported claims.** "Widely circulated" and "circulated well beyond my own
+  classroom" had nothing behind them and are gone. "Offered fall and spring" was
+  a rotation claim resting on one taught term plus one scheduled, now "First
+  taught Fall 2026 · offered again Spring 2027". "By the end a student can" is
+  now "students practise". "Most finance students…" left content/teaching.md.
+
+Fable also caught that the loop's direction arrow was geometrically broken — it
+started outside the ring, ended inside it and put its head on the Prompt dot.
+Both ends are now computed on the ring and the head stops short of the dot.
+
+**Still open, needs Rui:**
+- The repo is public, so "only I know" about slides.html is not achievable; it
+  is unlinked and noindex,nofollow, which is as far as a public Pages repo goes.
+- SSRN 3658557 could not be verified from here (Cloudflare 403). Codex reports
+  the item is "Notes for Empirical Finance (Presentation Slides)", 2020 — if so,
+  calling it a teaching note in content/teaching.md is loose. Rui should open it.
+- Whether FIN 7930's catalogue title matches "Empirical Research Methods in
+  Finance"; 7930 is often a generic selected-topics number.
+- Both reviewers think naming WRDS, CRSP, Compustat and the rest would help
+  rather than hurt — database names are not licensed material, and it is Rui's
+  differentiator. Deliberately left vague for now.
