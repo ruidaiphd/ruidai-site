@@ -262,3 +262,27 @@ Not done, and why: the nav differs between pages (trends and conferences omit
 Data and Teaching) — that is Rui's call, since slides.html is deliberately
 unlisted. The trends data has duplicated dates ("(Sep 2019) (Sep 2019)") and
 raw keys in the table ("covid 19", "10 k filing"); that is research-radar's data.
+
+## Data section removed (31 December 2026)
+
+Rui: "把那个 data 那个部分给我换成 Atlas … 别的所有的 data 的内容都可以去掉了."
+The Data section is gone from research.html and the nav's "Data" now opens
+<https://data.ruidaiwrds.info/hidden-data-atlas/> in a new tab. Three places
+pointed at the old anchor and all three moved: the research nav, the home nav,
+and the home page's Data tile.
+
+- `content/work.md` is **no longer read by build.py**. The file is still in the
+  repo with its four entries (Novelty appendix, Dealscan–Worldscope crosswalk,
+  Form 10-Q itemization, Ray's Data Atlas) in case any of it comes back. It
+  renders nowhere. Do not assume editing it changes the site.
+- `projects()` no longer takes its offset from the work count. Teaching is the
+  only placeholder left on the site and is pinned to `start=1`, which lands it
+  on the linking illustration in `ART` — apt for a note about identifiers and
+  linking tables. Changing that number changes which drawing appears.
+- The nav link is `target="_blank" rel="noopener"` because the Atlas is a
+  separate property with no link back to this site.
+- One mention of the crosswalk survives on purpose: it is a badge on the
+  published paper that produced it, in `content/papers.yml`, not Data-section
+  content. Remove it there if Rui wants it gone too.
+- `assets/fin-glove.jpg` (85 KB) was already orphaned; nothing references it.
+  Still not deleted — ask first.

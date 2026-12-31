@@ -187,8 +187,7 @@ def conferences(data):
 
 # ---------------------------------------------------------------- render
 OUT.mkdir(exist_ok=True)
-work_html, nwork = projects((SRC/'work.md').read_text())
-teach_html, _    = projects((SRC/'teaching.md').read_text(), start=nwork)
+teach_html, _ = projects((SRC/'teaching.md').read_text(), start=1)
 
 bnote = {'all': 'All peer-reviewed output, newest first. '
                 'Every UTD24 journal is also on the FT50, so those two counts overlap.',
@@ -221,7 +220,6 @@ r = (r.replace('__FONTS__', FONTS).replace('__STATS__', stats_html).replace('__B
       .replace('__DATA__',   json.dumps({'papers': papers, 'working': working}, ensure_ascii=False))
       .replace('__PUBS__',   ''.join(row(p, len(papers)-i) for i, p in enumerate(papers)))
       .replace('__WPS__',    ''.join(row(p, len(working)-i) for i, p in enumerate(working)))
-      .replace('__WORK__',   work_html)
       .replace('__TEACHING__', teach_html)
       .replace('__PLACEHOLDERS__', (TPL/'placeholders.js').read_text())
       .replace('__D3__', (TPL/'d3-slim.min.js').read_text()))
@@ -284,6 +282,6 @@ import build_trends   # docs/trends.html, the conference-trends page (see build_
 ntrend = build_trends.build(FONTS, (', ' + ', '.join(esc(str(x)) for x in site['credentials'])) if site.get('credentials') else '')
 print(f"built  conference trends from {ntrend} datasets")
 print(f"built  {len(papers)} publications  {len(working)} working  "
-      f"{nwork} projects  {nconf} conference appearances  ->  docs/")
+      f"{nconf} conference appearances  ->  docs/")
 for f in sorted(OUT.glob('*.html')):
     print(f"       {f.name:16} {f.stat().st_size//1024:>4} KB")
