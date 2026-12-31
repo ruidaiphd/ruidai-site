@@ -388,5 +388,33 @@ describing it as a reading for either.
 **Still open, needs Rui:**
 - The repo is public, so "only I know" about slides.html is not achievable; it
   is unlinked and noindex,nofollow, which is as far as a public Pages repo goes.
-- Whether FIN 7930's catalogue title matches "Empirical Research Methods in
-  Finance"; 7930 is often a generic selected-topics number.
+- (Settled 31 Dec 2026.) The doctoral course is shown as **Financial Databases
+  and Empirical Research**, a descriptive title, not USF's catalogue title. Rui
+  asked for a name an outside reader understands at a glance, and this also
+  removes the catalogue-mismatch risk — 7930 is often a generic selected-topics
+  number. The course number stays above it, so the course is still identifiable.
+
+
+## Section rail on the research page (31 December 2026)
+
+A fixed list of the page's four sections, right-hand side, so a reader can jump
+rather than scroll. `templates/research.html` only.
+
+- **It is a scroll handler, not an IntersectionObserver.** The first version used
+  IO and could not be verified: headless Chrome here changes scrollY but delivers
+  neither scroll events nor IO callbacks, so there were no frames to observe. Four
+  getBoundingClientRect calls on a coalesced scroll event cost nothing and are
+  straightforward to reason about at section boundaries. If you rewrite it with
+  IO, you will not be able to test it in this environment either.
+- **It hides while the dark banner is on screen.** Its labels are `--faint`,
+  which is about 2:1 on the banner. `.rail.show` is toggled on the banner's
+  bottom edge.
+- **Three widths**: labels above 1400px, bare dots down to 1100px, nothing below.
+  The content column is 1060px, so there is no room for labels before 1400 and
+  none for the rail at all before 1100, where it would cover the content it is
+  meant to help you reach.
+- Section anchors carry `scroll-margin-top: 74px` so the fixed nav does not sit
+  on the heading you jumped to.
+
+Verified by dispatching scroll events at each section offset: the matching rail
+item takes `.on` and `aria-current`, and the rail is hidden at the top.

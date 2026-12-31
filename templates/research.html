@@ -23,6 +23,35 @@
 .ui { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0;
             text-align: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
 html { scroll-behavior: smooth; }
+/* the fixed 50px nav would otherwise sit on top of the heading you jumped to */
+#publications, #working, #agenda, #coauthors { scroll-margin-top: 74px; }
+
+/* Section rail. Only appears where there is room beside the 1060px column:
+   labels above 1400px, bare dots down to 1100px, nothing below that — on a
+   phone it would cover the content it is meant to help you reach. */
+.rail { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 20; display: none;
+        opacity: 0; pointer-events: none; transition: opacity .25s var(--ease); }
+/* the rail is coloured for the paper background; over the dark banner its labels
+   would sit at about 2:1, so it waits until the banner has scrolled away */
+.rail.show { opacity: 1; pointer-events: auto; }
+.rail a {
+  display: flex; align-items: center; justify-content: flex-end; gap: 11px;
+  padding: 8px 0; text-decoration: none; color: var(--faint);
+  font-family: var(--disp); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+  transition: color .16s var(--ease);
+}
+.rail .dot {
+  width: 9px; height: 9px; border-radius: 50%; flex: none;
+  border: 1px solid var(--edge); background: var(--paper);
+  transition: background .16s var(--ease), border-color .16s var(--ease), transform .16s var(--ease);
+}
+.rail a:hover { color: var(--accent); }
+.rail a:hover .dot { border-color: var(--accent); }
+.rail a.on { color: var(--accent); }
+.rail a.on .dot { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.rail a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+@media (min-width: 1100px) { .rail { display: block; } .rail .lbl { display: none; } }
+@media (min-width: 1400px) { .rail .lbl { display: inline; } }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.65; }
 
 nav {
@@ -201,12 +230,19 @@ footer a:hover { border-bottom-color: var(--accent); }
   <a href="teaching.html">Teaching</a>
 </nav>
 
+<nav class="rail" aria-label="Sections on this page">
+  <a href="#publications"><span class="lbl">Publications</span><span class="dot"></span></a>
+  <a href="#working"><span class="lbl">Working papers</span><span class="dot"></span></a>
+  <a href="#agenda"><span class="lbl">What I work on</span><span class="dot"></span></a>
+  <a href="#coauthors"><span class="lbl">Coauthors</span><span class="dot"></span></a>
+</nav>
+
 <div class="band" id="top">
   <div class="tint"></div>
   <h1>Research</h1>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="publications">
   __STATS__
   <h2>Publications</h2>
   <p class="lede">Peer-reviewed journal articles and conference proceedings, including papers accepted and forthcoming. Filter by journal list, or click any topic or coauthor to narrow further.</p>
@@ -222,7 +258,7 @@ footer a:hover { border-bottom-color: var(--accent); }
   <div id="pubs">__PUBS__</div>
 </div>
 
-<div class="sec"><div class="wrap">
+<div class="sec"><div class="wrap" id="working">
   <h2>Working papers</h2>
   <p class="lede">Work in progress, with links to the current draft.</p>
   <div id="wps">__WPS__</div>
@@ -465,6 +501,33 @@ buildNet();
 renderTopics();
 renderLanes();
 renderColist();
+
+// Section rail: mark the section you are actually looking at, and keep the rail
+// off the dark banner, where its paper-coloured labels would sit near 2:1.
+// A plain scroll handler rather than IntersectionObserver: four getBoundingClientRect
+// calls on a coalesced scroll event cost nothing, and this is straightforward to reason
+// about at the boundaries, where "which section am I in" is otherwise guesswork.
+(function () {
+  const links = [...document.querySelectorAll('.rail a')];
+  if (!links.length) return;
+  const rail = document.querySelector('.rail');
+  const band = document.getElementById('top');
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const NAV = 74;                       // fixed nav plus a little air
+  function update() {
+    let best = 0;
+    secs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= NAV + 16) best = i; });
+    links.forEach((a, i) => {
+      a.classList.toggle('on', i === best);
+      if (i === best) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    if (band) rail.classList.toggle('show', band.getBoundingClientRect().bottom <= NAV);
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  update();
+})();
 render();
 
 
