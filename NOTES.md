@@ -450,3 +450,35 @@ unstyled for three rounds before this was the answer. Inject
 same wrapper trick as for scrolling applies: put the page in a 1440x900
 `<iframe>` and scroll `contentWindow`, because a screenshot taken after
 `window.scrollTo` on the top-level document comes out blank.
+
+
+## DOI chips on publications (31 December 2026)
+
+Every published paper carries a small `DOI` box at the bottom right of its row.
+It reads only "DOI"; the DOI itself is the `title` tooltip and the aria-label.
+It opens `https://doi.org/<doi>` in a new tab.
+
+- The DOI lives in `content/papers.yml` as `doi:` — **bare, no URL prefix**.
+  `build.py` rejects anything that is not `10.xxxx/yyy` and stops the build.
+- **Two renderers, both must agree.** `row()` in `build.py` writes the initial
+  HTML, and `row()` in the page script rewrites `#pubs` and `#wps` on load and on
+  every filter change. A chip added to only the Python one is visible for about a
+  frame and then gone. This bit once already; check both.
+- Working papers have no `doi:` and get no chip — the chip is a promise that
+  something is published.
+- Where the DOI was not recoverable from the url on file, it came from the
+  Crossref API (`api.crossref.org`, no key needed) and every one was read back
+  and checked against the stored title before being written.
+
+### A wrong link found doing this
+
+`Dissemination, Publication, and Impact of Finance Research` pointed at
+`10.1093/rof/rfac024`, which is *Political Networks and Stock Price Comovement* —
+a different paper by other people, in a different volume. The right record is
+`10.1093/rof/rfac018` (Review of Finance 27(1), 79–141), which matches the volume
+already on file. Both `url` and `doi` now point there.
+
+`Market Efficiency When Machines Access Information` went online at Management
+Science on 30 December 2026 as `10.1287/mnsc.2025.00442`. The row still says
+*forthcoming* and still links to SSRN for the full text; only the chip points at
+the publisher. Change `status` to `Published` once it has a volume and pages.

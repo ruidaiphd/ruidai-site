@@ -19,6 +19,7 @@ papers:
   - Tālis Putniņš
   - Anthony Saunders
   url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3783221
+  doi: 10.1287/mnsc.2025.00442
   notes:
   - NYU Yuki Arai Prize
   - AFA 2022
@@ -37,13 +38,14 @@ papers:
   - Rui Duan
   - Lilian Ng
   url: https://doi.org/10.1287/mnsc.2023.00600
+  doi: 10.1287/mnsc.2023.00600
   notes:
   - NFA 2021
   - CICF 2021
 - title: Revealing or Concealing? The Competitive Landscape of Bad News Disclosure
   year: 2026
   venue: Journal of Corporate Finance
-  volume: 'Vol. 97, 102930'
+  volume: Vol. 97, 102930
   status: Published
   lists: []
   topics:
@@ -52,6 +54,7 @@ papers:
   - Rui Duan
   - Lilian Ng
   url: https://www.sciencedirect.com/science/article/abs/pii/S0929119925001981
+  doi: 10.1016/j.jcorpfin.2025.102930
   notes:
   - CICF 2019
 - title: 'Global Zombie Companies: Measurements, Determinants, and Outcomes'
@@ -68,6 +71,7 @@ papers:
   - Edward Altman
   - Wei Wang
   url: https://doi.org/10.1057/s41267-024-00689-4
+  doi: 10.1057/s41267-024-00689-4
   notes:
   - Bloomberg News
   - Turnaround Time Podcast
@@ -85,6 +89,7 @@ papers:
   - Lilian Ng
   - Zihang Peng
   url: https://onlinelibrary.wiley.com/doi/10.1111/jbfa.12773
+  doi: 10.1111/jbfa.12773
   notes:
   - AFAANZ 2021 best paper
 - title: 'Dissemination, Publication, and Impact of Finance Research: When Novelty Meets Conventionality'
@@ -100,7 +105,8 @@ papers:
   - Lawrence Donohue
   - Qingyi Drechsler
   - Wei Jiang
-  url: https://doi.org/10.1093/rof/rfac024
+  url: https://doi.org/10.1093/rof/rfac018
+  doi: 10.1093/rof/rfac018
   notes:
   - Interactive online appendix
   - Corpus data release
@@ -116,6 +122,7 @@ papers:
   - Lilian Ng
   - Nataliya Zaiats
   url: https://doi.org/10.1016/j.jcorpfin.2021.102149
+  doi: 10.1016/j.jcorpfin.2021.102149
   notes: []
 - title: Socially Responsible Corporate Customers
   year: 2021
@@ -132,6 +139,7 @@ papers:
   - Hao Liang
   - Lilian Ng
   url: https://doi.org/10.1016/j.jfineco.2020.01.003
+  doi: 10.1016/j.jfineco.2020.01.003
   notes:
   - Moskowitz Prize 2019
   - Mirae Asset Daewoo Award
@@ -149,6 +157,7 @@ papers:
   - Anthony Saunders
   - John Wald
   url: https://onlinelibrary.wiley.com/doi/10.1111/jmcb.12850
+  doi: 10.1111/jmcb.12850
   notes:
   - Dealscan–Worldscope crosswalk
 - title: Do Short Sellers Anticipate Late Filings?
@@ -164,6 +173,7 @@ papers:
   - Nataliya Zaiats
   - Xinlei Zhao
   url: https://doi.org/10.1016/j.jcorpfin.2021.102045
+  doi: 10.1016/j.jcorpfin.2021.102045
   notes: []
 - title: Form 10-Q Itemization
   year: 2021
@@ -179,6 +189,7 @@ papers:
   - Yujie Sun
   - Lawrence Donohue
   url: https://doi.org/10.1145/3459637.3481989
+  doi: 10.1145/3459637.3481989
   notes: []
 - title: 'Hedge Funds in M&A Deals: Is There Exploitation of Insider Information?'
   year: 2017
@@ -193,9 +204,10 @@ papers:
   - Debarshi Nandy
   - Anthony Saunders
   url: https://doi.org/10.1016/j.jcorpfin.2017.08.001
+  doi: 10.1016/j.jcorpfin.2017.08.001
   notes: []
 working:
-- title: 'When AI-Washing Meets Initial Public Offerings'
+- title: When AI-Washing Meets Initial Public Offerings
   year: 2026
   venue: Working paper
   volume: ''
@@ -209,7 +221,7 @@ working:
   - Bohui Zhang
   url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7388279
   notes: []
-- title: 'Buying Green or Being Seen? Social Image, Impact, and Beliefs in Rooftop Solar'
+- title: Buying Green or Being Seen? Social Image, Impact, and Beliefs in Rooftop Solar
   year: 2026
   venue: Working paper
   volume: ''

@@ -27,12 +27,12 @@ TOPICS = site['topics']
 LISTS  = site['lists']
 
 KEYMAP = {'title':'t','year':'y','venue':'j','volume':'v','status':'s',
-          'lists':'L','topics':'k','coauthors':'a','url':'u','notes':'n'}
+          'lists':'L','topics':'k','coauthors':'a','url':'u','notes':'n','doi':'d'}
 
 def compact(p):
     """long field names in YAML -> short keys the page script expects"""
     o = {KEYMAP[k]: v for k, v in p.items() if k in KEYMAP}
-    o.setdefault('v', ''); o.setdefault('L', []); o.setdefault('n', [])
+    o.setdefault('v', ''); o.setdefault('L', []); o.setdefault('n', []); o.setdefault('d', '')
     o['L'] = o['L'] or []; o['n'] = o['n'] or []
     return o
 
@@ -48,6 +48,8 @@ for p in papers + working:
         if l not in LISTS: fatal.append(f"unknown list {l!r} in {p['t'][:44]!r}")
     if not str(p.get('u', '')).startswith(('http', '#')):
         warn.append(f"missing or odd url in {p['t'][:44]!r}")
+    if p['d'] and not re.match(r'^10\.\d{4,9}/\S+$', str(p['d'])):
+        fatal.append(f"doi {p['d']!r} in {p['t'][:44]!r} is not a DOI (expected 10.xxxx/yyy, no URL prefix)")
     if p['s'] not in ('Published', 'Forthcoming', 'Working paper'):
         fatal.append(f"status {p['s']!r} in {p['t'][:44]!r} (use Published/Forthcoming/Working paper)")
 ROLES = ('Presenter', 'Discussant', 'Chair', 'Attendee')
@@ -100,6 +102,14 @@ def row(p, n):
         f'onclick="setF(\'topic\',\'{k}\')">{TOPICS[k]["name"]}</button>' for k in p['k'])
     auth = ', '.join(f'<button type="button" class="ui" onclick="setF(\'author\',&quot;{esc(a)}&quot;)">{esc(a)}</button>' for a in p['a'])
     notes = ''.join(f'<span class="badge">{esc(x)}</span>' for x in p['n'])
+    # DOI chip, bottom right: reads just "DOI", opens the publisher's page for the
+    # article. Only where there is one — working papers do not have a DOI.
+    if p['d']:
+        lab = f'DOI {p["d"]} \u2014 opens the publisher page in a new tab'
+        doi = (f'<a class="doi" href="https://doi.org/{esc(p["d"])}" target="_blank" rel="noopener" '
+               f'title="{esc(p["d"])}" aria-label="{esc(lab)}">DOI</a>')
+    else:
+        doi = ''
     vol = f", {esc(p['v'])}" if p['v'] else ''
     fc = ', forthcoming' if p['s'] == 'Forthcoming' else ''
     return (f'<div class="item"><div class="num">{n}</div><div class="bd">'
@@ -107,7 +117,8 @@ def row(p, n):
             f'<div class="au">{auth}</div>'
             f'<div class="ven">{esc(p["j"])}{vol} <em>({p["y"]}{fc})</em></div>'
             f'<div class="marks">{marks}{tags}</div>'
-            + (f'<div>{notes}</div>' if notes else '') + '</div></div>')
+            + (f'<div class="foot"><div class="notes">{notes}</div>{doi}</div>'
+               if (notes or doi) else '') + '</div></div>')
 
 def projects(md_text, start=0):
     """markdown -> alternating text/panel blocks"""
