@@ -418,3 +418,35 @@ rather than scroll. `templates/research.html` only.
 
 Verified by dispatching scroll events at each section offset: the matching rail
 item takes `.on` and `aria-current`, and the rail is hidden at the top.
+
+### It was a `<nav>`, and that was a bug (31 December 2026)
+
+The top bar is styled off a bare `nav` type selector — `position: fixed; left: 0;
+right: 0; height: 50px; background: rgba(16,19,26,.9)`. The rail was also a
+`<nav>`, so it inherited every one of those, and `.rail` only overrode `top`,
+`opacity` and `display`. The result was a dark 50px band straight across the
+middle of the page, fixed, at every scroll position. It is a `<div>` with
+`role="navigation"` now. **Do not add a second `<nav>` to these templates**
+without first giving the top bar a class of its own.
+
+### Second pass: bigger, and it moves (31 December 2026)
+
+Labels 13px → 15px, dots 9px → 11px, rows 8px → 12px of padding. Added:
+
+- **A progress line through the dots.** `.rail .track` is the hairline, `.rail
+  .fill` the accent part. The script measures the dot centres themselves and
+  writes `--t0`/`--th`, so the track still starts and ends on a dot after a font
+  swap or a zoom. The fill advances *through* the current section, not dot to
+  dot, so the rail moves while you read rather than only at the seams.
+- **Labels on hover between 1100 and 1400px**, where there is no room to show
+  them standing. They sit absolutely positioned, so nothing shifts.
+- The rail slides in 12px as it fades in.
+
+**Testing note, worth the time it will save you:** headless Chrome here never
+advances a CSS transition — no rAF — so `getComputedStyle` returns the *start*
+value and screenshots show the untransitioned state. An active dot looked
+unstyled for three rounds before this was the answer. Inject
+`*{transition:none!important}` into the page before measuring or shooting. The
+same wrapper trick as for scrolling applies: put the page in a 1440x900
+`<iframe>` and scroll `contentWindow`, because a screenshot taken after
+`window.scrollTo` on the top-level document comes out blank.
