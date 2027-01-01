@@ -470,6 +470,24 @@ It opens `https://doi.org/<doi>` in a new tab.
   Crossref API (`api.crossref.org`, no key needed) and every one was read back
   and checked against the stored title before being written.
 
+### Title links go to SSRN, the chip goes to the publisher
+
+Two different destinations on purpose: the paper title opens the SSRN page,
+which anyone can read, and the DOI chip opens the version of record behind the
+publisher's paywall. Every `url:` in papers.yml is an SSRN abstract page, and
+every `doi:` is the publisher's.
+
+The abstract ids were read off Rui's own SSRN author page (the live links, not
+typed by hand). Four of them sit under the SSRN working-paper title rather than
+the published one — *Lender Laws and International Lending*, *Does Global
+Outsourcing Affect Corporate Customers' Voluntary Disclosure?*, *Global Zombie
+Companies*, and *...Private Information* for the M&A paper. Same papers,
+retitled before publication; do not "fix" these to match the site titles.
+
+**One exception: Form 10-Q Itemization has no SSRN version.** It is an ACM CIKM
+paper, and its title link is the ACM DOI, so for that one row the title and the
+chip go to the same place. If it ever goes up on SSRN, give it a `url:` there.
+
 ### A wrong link found doing this
 
 `Dissemination, Publication, and Impact of Finance Research` pointed at

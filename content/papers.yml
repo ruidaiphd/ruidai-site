@@ -37,7 +37,7 @@ papers:
   coauthors:
   - Rui Duan
   - Lilian Ng
-  url: https://doi.org/10.1287/mnsc.2023.00600
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3746138
   doi: 10.1287/mnsc.2023.00600
   notes:
   - NFA 2021
@@ -53,7 +53,7 @@ papers:
   coauthors:
   - Rui Duan
   - Lilian Ng
-  url: https://www.sciencedirect.com/science/article/abs/pii/S0929119925001981
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3345300
   doi: 10.1016/j.jcorpfin.2025.102930
   notes:
   - CICF 2019
@@ -70,7 +70,7 @@ papers:
   coauthors:
   - Edward Altman
   - Wei Wang
-  url: https://doi.org/10.1057/s41267-024-00689-4
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3970332
   doi: 10.1057/s41267-024-00689-4
   notes:
   - Bloomberg News
@@ -88,7 +88,7 @@ papers:
   - Lili Dai
   - Lilian Ng
   - Zihang Peng
-  url: https://onlinelibrary.wiley.com/doi/10.1111/jbfa.12773
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3674690
   doi: 10.1111/jbfa.12773
   notes:
   - AFAANZ 2021 best paper
@@ -105,7 +105,7 @@ papers:
   - Lawrence Donohue
   - Qingyi Drechsler
   - Wei Jiang
-  url: https://doi.org/10.1093/rof/rfac018
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3803654
   doi: 10.1093/rof/rfac018
   notes:
   - Interactive online appendix
@@ -121,7 +121,7 @@ papers:
   coauthors:
   - Lilian Ng
   - Nataliya Zaiats
-  url: https://doi.org/10.1016/j.jcorpfin.2021.102149
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2944477
   doi: 10.1016/j.jcorpfin.2021.102149
   notes: []
 - title: Socially Responsible Corporate Customers
@@ -138,7 +138,7 @@ papers:
   coauthors:
   - Hao Liang
   - Lilian Ng
-  url: https://doi.org/10.1016/j.jfineco.2020.01.003
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3111073
   doi: 10.1016/j.jfineco.2020.01.003
   notes:
   - Moskowitz Prize 2019
@@ -156,7 +156,7 @@ papers:
   - Mehdi Beyhaghi
   - Anthony Saunders
   - John Wald
-  url: https://onlinelibrary.wiley.com/doi/10.1111/jmcb.12850
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3168972
   doi: 10.1111/jmcb.12850
   notes:
   - Dealscan–Worldscope crosswalk
@@ -172,7 +172,7 @@ papers:
   - Ting Li
   - Nataliya Zaiats
   - Xinlei Zhao
-  url: https://doi.org/10.1016/j.jcorpfin.2021.102045
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2729052
   doi: 10.1016/j.jcorpfin.2021.102045
   notes: []
 - title: Form 10-Q Itemization
@@ -203,7 +203,7 @@ papers:
   - Nadia Massoud
   - Debarshi Nandy
   - Anthony Saunders
-  url: https://doi.org/10.1016/j.jcorpfin.2017.08.001
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1742641
   doi: 10.1016/j.jcorpfin.2017.08.001
   notes: []
 working:
